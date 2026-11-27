@@ -6,6 +6,7 @@ import '../../data/component_repository.dart';
 import '../../data/field_spec.dart';
 import '../../models/pc_component.dart';
 import '../../theme/design_tokens.dart';
+import '../../widgets/visual.dart';
 
 /// Formulir tambah dan ubah komponen (spesifikasi §8.7).
 ///
@@ -186,7 +187,8 @@ class _AdminFormKomponenScreenState extends State<AdminFormKomponenScreen> {
                 runSpacing: RgSpace.s2,
                 children: [
                   for (final t in ComponentType.values)
-                    _Chip(
+                    ChipSaring(
+                      aktifTerang: true,
                       label: t.label,
                       aktif: t == _tipe,
                       onTap: _ubah ? null : () => _gantiTipe(t),
@@ -326,41 +328,4 @@ class _Field extends StatelessWidget {
   }
 }
 
-class _Chip extends StatelessWidget {
-  const _Chip({required this.label, required this.aktif, this.onTap});
-  final String label;
-  final bool aktif;
-  final VoidCallback? onTap;
 
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      selected: aktif,
-      button: true,
-      child: Material(
-        color: aktif ? RgColors.accent : Colors.transparent,
-        borderRadius: BorderRadius.circular(RgRadius.xs),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(RgRadius.xs),
-          child: Container(
-            height: RgSize.chipHeight,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(RgRadius.xs),
-            border: Border.all(
-                color: aktif ? RgColors.accent : RgColors.borderStrong,
-              ),
-            ),
-            child: Text(
-              label,
-              style: RgType.label.copyWith(
-                color: aktif ? RgColors.onAccent : RgColors.textSecondary,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}

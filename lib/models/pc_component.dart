@@ -181,6 +181,29 @@ class PcComponent {
   String get teksCari =>
       '$nama ${type.label} ${specRingkas.join(' ')}'.toLowerCase();
 
+  /// Merek untuk saringan. Diambil dari kata pertama nama, dengan pengecualian
+  /// merek yang memang terdiri atas dua kata.
+  String get merek {
+    const duaKata = [
+      'be quiet',
+      'Cooler Master',
+      'Fractal Design',
+      'Team Group',
+      'Silicon Power',
+      'Western Digital',
+      'G.Skill',
+      'Thermal Grizzly',
+      'Arctic Cooling',
+    ];
+    final n = nama.trim();
+    final kecil = n.toLowerCase();
+    for (final d in duaKata) {
+      if (kecil.startsWith(d.toLowerCase())) return d;
+    }
+    final kata = n.split(RegExp(r'\s+'));
+    return kata.isEmpty ? '' : kata.first;
+  }
+
   Map<String, dynamic> toJson() => {
         'id': id,
         'type': type.name,

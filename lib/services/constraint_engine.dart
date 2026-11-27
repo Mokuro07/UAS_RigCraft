@@ -11,8 +11,15 @@ class ConstraintEngine {
   /// Daya dasar sistem untuk motherboard, memori, penyimpanan, dan kipas.
   static const int dayaDasarWatt = 80;
 
-  /// Faktor margin keamanan daya (30 persen).
-  static const double alpha = 1.3;
+  /// Batas cadangan daya (headroom) catu daya terhadap daya terpakai.
+  ///
+  /// Cadangan = (kapasitas - daya terpakai) / daya terpakai. Rentang 20-35
+  /// persen adalah sasaran; sampai 50 persen masih wajar untuk ruang upgrade;
+  /// di bawah 15 persen dinilai mepet.
+  static const double marginMepet = 0.15;
+  static const double marginIdealMin = 0.20;
+  static const double marginIdealMaks = 0.35;
+  static const double marginMaks = 0.50;
 
   /// Ambang peringatan ruang bebas panjang kartu grafis.
   static const int deltaMm = 15;
@@ -205,11 +212,31 @@ class ConstraintEngine {
   int dayaTotal({PcComponent? cpu, PcComponent? gpu}) =>
       (cpu?.peakTdpWatt ?? 0) + (gpu?.tdpWatt ?? 0) + dayaDasarWatt;
 
-  /// rekomendasi = 130 x ceil(alpha x daya_total / 130).
+  /// rekomendasi = daya terpakai + cadangan minimum 20 persen, dibulatkan ke
+  /// atas pada kelipatan 50 W. Dengan begitu catu daya yang dipilih selalu
+  /// menyisakan ruang listrik, bukan sekadar pas.
   int rekomendasiPsu(int dayaTotal) =>
-      130 * (alpha * dayaTotal / 130).ceil();
+      50 * ((dayaTotal * (1 + marginIdealMin)) / 50).ceil();
+
+  /// Cadangan daya relatif terhadap daya terpakai.
+  double cadanganDaya(int kapasitas, int daya) =>
+      daya <= 0 ? 0 : (kapasitas - daya) / daya;
+
+  /// Keterangan singkat cadangan daya, dipakai pada ringkasan rakitan.
+  String labelCadangan(int kapasitas, int daya) {
+    if (daya <= 0 || kapasitas <= 0) return 'Belum dihitung';
+    final persen = (cadanganDaya(kapasitas, daya) * 100).round();
+    if (persen < marginMepet * 100) return 'Mepet, cadangan $persen%';
+    if (persen < marginIdealMin * 100) return 'Cadangan tipis $persen%';
+    if (persen <= marginIdealMaks * 100) return 'Ideal, cadangan $persen%';
+    if (persen <= marginMaks * 100) return 'Siap upgrade, cadangan $persen%';
+    return 'Berlebihan, cadangan $persen%';
+  }
 
   /// Status catu daya: aman, peringatan, atau tidak layak.
+  ///
+  /// Tiga zona peringatan: kapasitas di bawah kebutuhan (fatal), cadangan di
+  /// bawah 15 persen (mepet), dan cadangan di atas 50 persen (berlebihan).
   ConstraintResult periksaPsu(PcComponent psu, int dayaTotal, int rekomendasi) {
     final int kapasitas = psu.wattage ?? 0;
     if (kapasitas < dayaTotal) {
@@ -223,19 +250,51 @@ class ConstraintEngine {
         ),
       ]);
     }
-    if (kapasitas < rekomendasi) {
-      final int margin = ((kapasitas - dayaTotal) / dayaTotal * 100).round();
+
+    final double cadangan = cadanganDaya(kapasitas, dayaTotal);
+    final int persen = (cadangan * 100).round();
+
+    if (cadangan < marginMepet) {
       return ConstraintResult(CompatStatus.peringatan, alasan: [
         ConstraintReason(
           kode: 'R6',
-          pesan: 'Cadangan daya $margin%',
-          terperinci: 'Kebutuhan $dayaTotal W masih tertutup, tetapi margin $margin% '
-              'berada di bawah ambang aman 30%. Rekomendasi $rekomendasi W.',
-          saran: 'Pilih catu daya minimal $rekomendasi W agar efisiensi tetap tinggi.',
+          pesan: 'Cadangan daya mepet ($persen%)',
+          terperinci: 'Kebutuhan $dayaTotal W tertutup, tetapi sisa daya hanya '
+              '$persen persen. Saat kartu grafis menarik daya puncak, catu daya '
+              'bekerja mendekati batas dan kipasnya berbunyi lebih keras.',
+          saran: 'Pilih catu daya minimal $rekomendasi W agar ada ruang 20-35 persen.',
           fatal: false,
         ),
       ]);
     }
+
+    if (cadangan < marginIdealMin) {
+      return ConstraintResult(CompatStatus.peringatan, alasan: [
+        ConstraintReason(
+          kode: 'R6',
+          pesan: 'Cadangan tipis ($persen%)',
+          terperinci: 'Kebutuhan $dayaTotal W tertutup, tetapi cadangan $persen '
+              'persen masih di bawah sasaran 20 persen.',
+          saran: 'Naik ke $rekomendasi W bila ingin ruang yang lebih lega.',
+          fatal: false,
+        ),
+      ]);
+    }
+
+    if (cadangan > marginMaks) {
+      return ConstraintResult(CompatStatus.peringatan, alasan: [
+        ConstraintReason(
+          kode: 'R6',
+          pesan: 'Daya berlebihan ($persen%)',
+          terperinci: 'Kebutuhan hanya $dayaTotal W, sedangkan catu daya '
+              '$kapasitas W menyisakan $persen persen. Selisih sebesar itu '
+              'jarang terpakai dan biasanya lebih mahal tanpa manfaat.',
+          saran: 'Catu daya $rekomendasi W sudah cukup dengan cadangan yang sehat.',
+          fatal: false,
+        ),
+      ]);
+    }
+
     return const ConstraintResult(CompatStatus.kompatibel);
   }
 

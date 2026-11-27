@@ -3,11 +3,9 @@ import 'package:provider/provider.dart';
 
 import '../providers/auth_provider.dart';
 import '../theme/design_tokens.dart';
+import 'daftar_screen.dart';
 
-/// Layar masuk. Dua peran disediakan: pengguna biasa dan admin.
-///
-/// Akun contoh ditulis di layar karena aplikasi belum tersambung ke peladen;
-/// verifikasinya tetap terpusat di [AuthProvider.masuk].
+/// Layar masuk. Tidak menampilkan kredensial apa pun di layar.
 class MasukScreen extends StatefulWidget {
   const MasukScreen({super.key});
 
@@ -38,16 +36,19 @@ class _MasukScreenState extends State<MasukScreen> {
     }
   }
 
-  void _isiCepat(String nama, String sandi) {
-    setState(() {
-      _nama.text = nama;
-      _sandi.text = sandi;
-    });
+  Future<void> _bukaDaftar() async {
+    final pengguna = await Navigator.of(context).push<String>(
+      MaterialPageRoute(builder: (_) => const DaftarScreen()),
+    );
+    if (pengguna != null && mounted) {
+      _nama.text = pengguna;
+      _sandi.clear();
+      setState(() {});
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final galat = context.select<AuthProvider, String?>((a) => a.pesanGalat);
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -95,7 +96,7 @@ class _MasukScreenState extends State<MasukScreen> {
                       textInputAction: TextInputAction.next,
                       autocorrect: false,
                       enableSuggestions: false,
-                      decoration: const InputDecoration(hintText: 'user atau admin'),
+                      decoration: const InputDecoration(hintText: 'Nama pengguna'),
                       validator: (v) =>
                           (v == null || v.trim().isEmpty) ? 'Wajib diisi.' : null,
                     ),
@@ -110,7 +111,8 @@ class _MasukScreenState extends State<MasukScreen> {
                       decoration: InputDecoration(
                         hintText: '••••••',
                         suffixIcon: IconButton(
-                          tooltip: _lihatSandi ? 'Sembunyikan sandi' : 'Lihat sandi',
+                          tooltip:
+                              _lihatSandi ? 'Sembunyikan sandi' : 'Lihat sandi',
                           icon: Icon(
                             _lihatSandi
                                 ? Icons.visibility_off_outlined
@@ -124,88 +126,29 @@ class _MasukScreenState extends State<MasukScreen> {
                       validator: (v) =>
                           (v == null || v.isEmpty) ? 'Wajib diisi.' : null,
                     ),
-                    if (galat != null) ...[
-                      const SizedBox(height: RgSpace.s3),
-                      Row(
-                        children: [
-                          const Icon(Icons.error_outline,
-                              size: 16, color: RgColors.danger),
-                          const SizedBox(width: 6),
-                          Expanded(
-                            child: Text(
-                              galat,
-                              style: RgType.caption
-                                  .copyWith(color: RgColors.danger),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
                     const SizedBox(height: RgSpace.s5),
                     FilledButton(onPressed: _kirim, child: const Text('Masuk')),
-                    const SizedBox(height: RgSpace.s3),
+                    const SizedBox(height: RgSpace.s2),
                     OutlinedButton(
                       onPressed: () => context.read<AuthProvider>().masukTamu(),
-                      child: const Text('Lihat sebagai tamu'),
+                      child: const Text('Masuk sebagai Guest'),
                     ),
-                    const SizedBox(height: RgSpace.s6),
-                    const Divider(height: 1),
-                    const SizedBox(height: RgSpace.s4),
-                    Text('AKUN CONTOH', style: RgType.overline),
-                    const SizedBox(height: RgSpace.s2),
-                    _AkunContoh(
-                      label: 'Pengguna',
-                      pengguna: 'user',
-                      sandi: 'user123',
-                      onPilih: () => _isiCepat('user', 'user123'),
-                    ),
-                    _AkunContoh(
-                      label: 'Admin',
-                      pengguna: 'admin',
-                      sandi: 'admin123',
-                      onPilih: () => _isiCepat('admin', 'admin123'),
+                    const SizedBox(height: RgSpace.s5),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text('Belum punya akun?', style: RgType.caption),
+                        TextButton(
+                          onPressed: _bukaDaftar,
+                          child: const Text('Daftar'),
+                        ),
+                      ],
                     ),
                   ],
                 ),
               ),
             ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _AkunContoh extends StatelessWidget {
-  const _AkunContoh({
-    required this.label,
-    required this.pengguna,
-    required this.sandi,
-    required this.onPilih,
-  });
-
-  final String label;
-  final String pengguna;
-  final String sandi;
-  final VoidCallback onPilih;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onPilih,
-      borderRadius: BorderRadius.circular(RgRadius.xs),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        child: Row(
-          children: [
-            Expanded(child: Text(label, style: RgType.label)),
-            Text('$pengguna / $sandi', style: RgType.numeric.copyWith(
-              fontSize: 13,
-              color: RgColors.textSecondary,
-            )),
-            const SizedBox(width: 8),
-            const Icon(Icons.arrow_forward, size: 14, color: RgColors.accent),
-          ],
         ),
       ),
     );

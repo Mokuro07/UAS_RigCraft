@@ -7,9 +7,10 @@ import '../providers/configurator_provider.dart';
 import '../theme/design_tokens.dart';
 import '../utils/currency_formatter.dart';
 import '../widgets/daftar_komponen.dart';
+import '../widgets/visual.dart';
 import 'ringkasan_screen.dart';
 
-/// Penyusun rakitan langkah demi langkah (spesifikasi §9.3).
+/// Penyusun rakitan langkah demi langkah.
 class PenyusunScreen extends StatelessWidget {
   const PenyusunScreen({super.key});
 
@@ -19,18 +20,21 @@ class PenyusunScreen extends StatelessWidget {
     final tipe = prov.tipeSaatIni;
     final langkah = prov.langkah;
     final total = prov.langkahAktif.length;
+    final psuTerkunci = tipe == ComponentType.psu && !prov.bolehPilihPsu;
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          tooltip: 'Kembali',
-          icon: const Icon(Icons.arrow_back),
+        leadingWidth: 200,
+        leading: TextButton.icon(
           onPressed: () => Navigator.of(context).pop(),
+          icon: const Icon(Icons.arrow_back, size: RgSize.iconMd),
+          label: const Text('Kembali ke dashboard'),
+          style: TextButton.styleFrom(
+            foregroundColor: RgColors.textPrimary,
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+          ),
         ),
-        title: Text(
-          'LANGKAH ${langkah + 1} DARI $total',
-          style: RgType.overline.copyWith(color: RgColors.textSecondary),
-        ),
+        title: const SizedBox.shrink(),
         actions: [
           TextButton(
             onPressed: () => _konfirmasiBersihkan(context, prov),
@@ -44,10 +48,13 @@ class PenyusunScreen extends StatelessWidget {
           _KepalaLangkah(prov: prov, tipe: tipe, langkah: langkah, total: total),
           const Divider(height: 1),
           Expanded(
-            child: DaftarKomponen(
-              tipe: tipe,
-              paddingBawah: RgSpace.s4,
-            ),
+            child: psuTerkunci
+                ? _PsuTerkunci(prov: prov)
+                : DaftarKomponen(
+                    key: ValueKey(tipe),
+                    tipe: tipe,
+                    paddingBawah: RgSpace.s4,
+                  ),
           ),
         ],
       ),
@@ -85,6 +92,47 @@ class PenyusunScreen extends StatelessWidget {
   }
 }
 
+/// Keadaan ketika langkah catu daya belum boleh diisi.
+class _PsuTerkunci extends StatelessWidget {
+  const _PsuTerkunci({required this.prov});
+  final ConfiguratorProvider prov;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = prov.config;
+    final belum = <String>[
+      if (c.casing == null) 'casing',
+      if (c.cpu == null) 'prosesor',
+      if (c.motherboard == null) 'motherboard',
+      if (c.gpu == null) 'kartu grafis',
+      if (c.cooler == null) 'pendingin',
+      if (c.ram.isEmpty) 'memori',
+      if (c.storage.isEmpty) 'penyimpanan',
+    ];
+    return ListView(
+      padding: const EdgeInsets.all(RgSpace.s4),
+      children: [
+        KeadaanKosong(
+          ikon: Icons.bolt_outlined,
+          judul: 'Catu daya belum bisa dipilih',
+          pesan: 'Lengkapi ${belum.join(', ')} lebih dulu. Kebutuhan daya baru '
+              'bisa dihitung setelah komponen lain terpasang.',
+        ),
+        const SizedBox(height: RgSpace.s4),
+        KotakPesan(
+          pesan: 'Rekomendasi memakai cadangan daya 20-35 persen dari daya '
+              'terpakai, supaya catu daya tidak bekerja mendekati batas.',
+        ),
+        const SizedBox(height: RgSpace.s4),
+        OutlinedButton(
+          onPressed: () => prov.keLangkah(0),
+          child: const Text('Kembali ke langkah pertama'),
+        ),
+      ],
+    );
+  }
+}
+
 class _KepalaLangkah extends StatelessWidget {
   const _KepalaLangkah({
     required this.prov,
@@ -113,9 +161,7 @@ class _KepalaLangkah extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(
-                child: Text('Pilih ${tipe.label}', style: RgType.title),
-              ),
+              Expanded(child: Text('Pilih ${tipe.label}', style: RgType.title)),
               _ChipMode(prov: prov),
             ],
           ),
@@ -125,9 +171,7 @@ class _KepalaLangkah extends StatelessWidget {
               height: 18,
               child: ListView(
                 scrollDirection: Axis.horizontal,
-                children: [
-                  Text(syarat.join('  ·  '), style: RgType.caption),
-                ],
+                children: [Text(syarat.join('  ·  '), style: RgType.caption)],
               ),
             ),
           ],
@@ -196,11 +240,13 @@ class _KepalaLangkah extends StatelessWidget {
             'Panjang maks ${c.casing!.maxGpuLengthMm} mm',
         ],
       ComponentType.casing => [
-          if (c.motherboard?.formFactor != null) 'Papan ${c.motherboard!.formFactor}',
+          if (c.motherboard?.formFactor != null)
+            'Papan ${c.motherboard!.formFactor}',
           if (c.gpu?.lengthMm != null) 'GPU ${c.gpu!.lengthMm} mm',
           if (c.cooler?.heightMm != null) 'Cooler ${c.cooler!.heightMm} mm',
         ],
       ComponentType.psu => [
+          'Terpakai ${prov.totalDaya} W',
           'Butuh ${prov.rekomendasiPsu} W',
         ],
       _ => const [],
@@ -243,6 +289,7 @@ class _ChipMode extends StatelessWidget {
   }
 }
 
+/// Bilah bawah berisi tiga tombol: Lewati, Kembali, Lanjut.
 class _BarBawah extends StatelessWidget {
   const _BarBawah({required this.prov, required this.tipe});
   final ConfiguratorProvider prov;
@@ -250,9 +297,9 @@ class _BarBawah extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final terpilih = prov.config.slot(tipe) != null;
-    final terakhir = prov.langkah >= prov.langkahAktif.length - 1;
     final bawah = MediaQuery.of(context).padding.bottom;
+    final pertama = prov.langkah == 0;
+    final terakhir = prov.langkah >= prov.langkahAktif.length - 1;
 
     return Container(
       padding: EdgeInsets.fromLTRB(
@@ -265,30 +312,59 @@ class _BarBawah extends StatelessWidget {
         color: RgColors.surface,
         border: Border(top: BorderSide(color: RgColors.border)),
       ),
-      child: Row(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text('TOTAL', style: RgType.overline),
-                const SizedBox(height: 2),
-                Text(Fmt.rupiah(prov.totalHarga), style: RgType.numericLg),
-              ],
-            ),
-          ),
-          if (!terpilih)
-            Padding(
-              padding: const EdgeInsets.only(right: RgSpace.s2),
-              child: OutlinedButton(
-                onPressed: () => _lanjut(context, terakhir),
-                child: const Text('Lewati'),
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text('TOTAL', style: RgType.overline),
+                    const SizedBox(height: 2),
+                    Text(Fmt.rupiah(prov.totalHarga), style: RgType.numericLg),
+                  ],
+                ),
               ),
-            ),
-          FilledButton(
-            onPressed: () => _lanjut(context, terakhir),
-            child: Text(terakhir ? 'Lihat ringkasan' : 'Lanjut'),
+              Text(
+                '${prov.langkah + 1}/${prov.langkahAktif.length}',
+                style: RgType.numeric.copyWith(color: RgColors.textSecondary),
+              ),
+            ],
+          ),
+          const SizedBox(height: RgSpace.s3),
+          Row(
+            children: [
+              SizedBox(
+                width: 88,
+                child: OutlinedButton(
+                  onPressed: terakhir ? null : () => prov.maju(),
+                  style: OutlinedButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    foregroundColor: RgColors.textSecondary,
+                  ),
+                  child: const Text('Lewati'),
+                ),
+              ),
+              const SizedBox(width: RgSpace.s2),
+              SizedBox(
+                width: 88,
+                child: OutlinedButton(
+                  onPressed: pertama ? null : () => prov.mundur(),
+                  style: OutlinedButton.styleFrom(padding: EdgeInsets.zero),
+                  child: const Text('Kembali'),
+                ),
+              ),
+              const SizedBox(width: RgSpace.s2),
+              Expanded(
+                child: FilledButton(
+                  onPressed: () => _lanjut(context, terakhir),
+                  child: Text(terakhir ? 'Lihat ringkasan' : 'Lanjut'),
+                ),
+              ),
+            ],
           ),
         ],
       ),

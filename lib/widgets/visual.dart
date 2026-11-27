@@ -233,6 +233,7 @@ class KartuKomponen extends StatelessWidget {
     required this.terpilih,
     required this.onTap,
     this.onLihatAlasan,
+    this.onKetukStatus,
   });
 
   final PcComponent komponen;
@@ -240,6 +241,9 @@ class KartuKomponen extends StatelessWidget {
   final bool terpilih;
   final VoidCallback onTap;
   final VoidCallback? onLihatAlasan;
+
+  /// Mengetuk lencana status membuka penjelasan, tanpa memilih komponen.
+  final VoidCallback? onKetukStatus;
 
   @override
   Widget build(BuildContext context) {
@@ -317,7 +321,28 @@ class KartuKomponen extends StatelessWidget {
                                 style: RgType.numeric,
                               ),
                             ),
-                            StatusInline(status: status.status),
+                            if (onKetukStatus != null &&
+                                status.status != CompatStatus.kompatibel)
+                              InkWell(
+                                onTap: onKetukStatus,
+                                borderRadius:
+                                    BorderRadius.circular(RgRadius.xs),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 2, vertical: 2),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      StatusInline(status: status.status),
+                                      const Icon(Icons.info_outline,
+                                          size: 12,
+                                          color: RgColors.textSecondary),
+                                    ],
+                                  ),
+                                ),
+                              )
+                            else
+                              StatusInline(status: status.status),
                           ],
                         ),
                       ],
@@ -517,6 +542,88 @@ class KotakPesan extends StatelessWidget {
 }
 
 enum JenisPesan { info, sukses, peringatan, bahaya }
+
+/// Chip saring yang dipakai di semua layar.
+///
+/// Teks diletakkan di dalam [Center] dengan `widthFactor: 1` supaya benar-benar
+/// berada di tengah kotak tanpa memaksa chip melebar memenuhi induk. Memakai
+/// `alignment` pada Container akan membuat chip selebar layar; membiarkannya
+/// tanpa perataan membuat teks menempel di atas.
+class ChipSaring extends StatelessWidget {
+  const ChipSaring({
+    super.key,
+    required this.label,
+    required this.aktif,
+    required this.onTap,
+    this.ikon,
+    this.aktifTerang = false,
+  });
+
+  final String label;
+  final bool aktif;
+
+  /// Null membuat chip tidak dapat ditekan (mis. jenis komponen saat menyunting).
+  final VoidCallback? onTap;
+  final IconData? ikon;
+
+  /// Benar bila chip aktif memakai latar aksen penuh (bukan hanya garis).
+  final bool aktifTerang;
+
+  @override
+  Widget build(BuildContext context) {
+    final latar = aktif
+        ? (aktifTerang ? RgColors.accent : RgColors.surfaceRaised)
+        : Colors.transparent;
+    final teks = aktif
+        ? (aktifTerang ? RgColors.onAccent : RgColors.textPrimary)
+        : RgColors.textSecondary;
+
+    return Semantics(
+      selected: aktif,
+      button: true,
+      child: Material(
+        color: latar,
+        borderRadius: BorderRadius.circular(RgRadius.xs),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(RgRadius.xs),
+          splashColor: RgColors.ripple,
+          child: Container(
+            height: RgSize.chipHeight,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(RgRadius.xs),
+              border: Border.all(
+                color: aktif
+                    ? (aktifTerang ? RgColors.accent : RgColors.accent)
+                    : RgColors.borderStrong,
+                width: aktif ? 1.5 : 1,
+              ),
+            ),
+            child: Center(
+              widthFactor: 1,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (ikon != null) ...[
+                    Icon(ikon, size: 13, color: teks),
+                    const SizedBox(width: 5),
+                  ],
+                  Text(
+                    label,
+                    maxLines: 1,
+                    style: RgType.label.copyWith(color: teks),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 
 /// Baris label dan nilai dengan titik penuntun, seperti daftar isi manual.
 class BarisTitik extends StatelessWidget {

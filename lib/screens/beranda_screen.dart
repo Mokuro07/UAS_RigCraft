@@ -11,8 +11,9 @@ import '../theme/design_tokens.dart';
 import '../utils/currency_formatter.dart';
 import '../widgets/visual.dart';
 import 'bundle_screen.dart';
-import 'katalog_screen.dart';
+import 'jelajah_screen.dart';
 import 'penyusun_screen.dart';
+import 'rakitan_screen.dart';
 
 /// Beranda pengguna: rakitan berjalan, jalan masuk cepat, kategori, riwayat.
 class BerandaScreen extends StatelessWidget {
@@ -34,19 +35,17 @@ class BerandaScreen extends StatelessWidget {
             Text('RIGCRAFT', style: RgType.overline),
             const SizedBox(height: 2),
             Text(
-              'Halo, ${auth.nama.isEmpty ? 'Tamu' : auth.nama}.',
+              'Halo, ${auth.nama.isEmpty ? 'Guest' : auth.nama}.',
               style: RgType.title.copyWith(fontSize: 20),
             ),
           ],
         ),
         actions: [
           IconButton(
-            tooltip: 'Cari komponen',
+            tooltip: 'Jelajah komponen',
             icon: const Icon(Icons.search),
             onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => const KatalogScreen(tipe: ComponentType.cpu),
-              ),
+              MaterialPageRoute(builder: (_) => const JelajahScreen()),
             ),
           ),
           const SizedBox(width: 4),
@@ -60,10 +59,9 @@ class BerandaScreen extends StatelessWidget {
           RgSpace.s6,
         ),
         children: [
-          // ---------------------------------------------------- rakitan aktif
-          if (adaIsi) ...[
-            _KartuRakitanAktif(prov: prov),
-          ] else
+          if (adaIsi)
+            _KartuRakitanAktif(prov: prov)
+          else
             Container(
               padding: const EdgeInsets.all(RgSpace.s5),
               decoration: BoxDecoration(
@@ -92,9 +90,6 @@ class BerandaScreen extends StatelessWidget {
               ),
             ),
           const SizedBox(height: RgSpace.s5),
-
-          // ---------------------------------------------------------- mulai
-          const JudulBagian('Mulai', nomor: '01'),
           OutlinedButton.icon(
             onPressed: () {
               prov.gantiMode(BuildMode.cpuFirst);
@@ -115,9 +110,6 @@ class BerandaScreen extends StatelessWidget {
             label: const Text('Pilih dari bundle'),
           ),
           const SizedBox(height: RgSpace.s5),
-
-          // ------------------------------------------------------- kategori
-          const JudulBagian('Kategori', nomor: '02'),
           GridView.count(
             crossAxisCount: 2,
             shrinkWrap: true,
@@ -127,64 +119,37 @@ class BerandaScreen extends StatelessWidget {
             childAspectRatio: 2.6,
             children: [
               for (final t in ComponentType.values)
-                _KartuKategori(
-                  tipe: t,
-                  jumlah: repo.jumlahPerTipe[t] ?? 0,
-                ),
+                _KartuKategori(tipe: t, jumlah: repo.jumlahPerTipe[t] ?? 0),
             ],
           ),
-          const SizedBox(height: RgSpace.s5),
+          const SizedBox(height: RgSpace.s6),
 
-          // -------------------------------------------------------- riwayat
-          JudulBagian(
-            'Rakitan tersimpan',
-            nomor: '03',
-            aksi: repo.riwayat.isEmpty
-                ? null
-                : TextButton(
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => const _DaftarRakitanScreen(),
-                      ),
-                    ),
-                    child: const Text('Lihat semua'),
-                  ),
+          // ------------------------------------------ rakitan tersimpan
+          Center(
+            child: Text(
+              'Rakitan Yang Tersimpan',
+              style: RgType.subtitle.copyWith(color: RgColors.textPrimary),
+            ),
           ),
-          if (repo.riwayat.isEmpty)
-            Text(
-              'Belum ada rakitan tersimpan. Simpan rakitan pertama dari layar '
-              'ringkasan.',
+          const SizedBox(height: RgSpace.s2),
+          Center(
+            child: Text(
+              repo.riwayat.isEmpty
+                  ? 'Belum ada rakitan yang kamu simpan.'
+                  : '${repo.riwayat.length} rakitan tersimpan.',
               style: RgType.caption,
-            )
-          else
-            for (final b in repo.riwayat.take(2))
-              Container(
-                margin: const EdgeInsets.only(bottom: RgSpace.s2),
-                padding: const EdgeInsets.all(RgSpace.s3),
-                decoration: BoxDecoration(
-                  color: RgColors.surface,
-                  borderRadius: BorderRadius.circular(RgRadius.sm),
-                  border: Border.all(color: RgColors.border),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(b.nama, style: RgType.label),
-                          const SizedBox(height: 2),
-                          Text(
-                            '${b.config.jumlahTerpilih} komponen',
-                            style: RgType.caption,
-                          ),
-                        ],
-                      ),
-                    ),
-                    Text(Fmt.rupiah(b.totalHarga), style: RgType.numeric),
-                  ],
-                ),
+              textAlign: TextAlign.center,
+            ),
+          ),
+          const SizedBox(height: RgSpace.s3),
+          Center(
+            child: OutlinedButton(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const RakitanScreen()),
               ),
+              child: const Text('Lihat selengkapnya'),
+            ),
+          ),
         ],
       ),
     );
@@ -213,10 +178,7 @@ class _KartuRakitanAktif extends StatelessWidget {
           const SizedBox(height: RgSpace.s2),
           Text(c.mode.label, style: RgType.subtitle),
           const SizedBox(height: RgSpace.s3),
-          _BlokProgres(
-            jumlah: c.jumlahTerpilih,
-            total: c.jumlahWajib,
-          ),
+          _BlokProgres(jumlah: c.jumlahTerpilih, total: c.jumlahWajib),
           const SizedBox(height: RgSpace.s3),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
@@ -300,7 +262,7 @@ class _KartuKategori extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(RgRadius.sm),
         onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => KatalogScreen(tipe: tipe)),
+          MaterialPageRoute(builder: (_) => JelajahScreen(tipeAwal: tipe)),
         ),
         child: Container(
           padding: const EdgeInsets.all(RgSpace.s3),
@@ -332,57 +294,6 @@ class _KartuKategori extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-/// Daftar seluruh rakitan tersimpan.
-class _DaftarRakitanScreen extends StatelessWidget {
-  const _DaftarRakitanScreen();
-
-  @override
-  Widget build(BuildContext context) {
-    final repo = context.watch<ComponentRepository>();
-    final prov = context.read<ConfiguratorProvider>();
-    return Scaffold(
-      appBar: AppBar(title: const Text('Rakitan Saya')),
-      body: repo.riwayat.isEmpty
-          ? const KeadaanKosong(
-              ikon: Icons.inventory_2_outlined,
-              judul: 'Belum ada rakitan',
-              pesan: 'Rakitan yang kamu simpan akan muncul di sini.',
-            )
-          : ListView.separated(
-              itemCount: repo.riwayat.length,
-              separatorBuilder: (_, _) => const Divider(height: 1),
-              itemBuilder: (ctx, i) {
-                final b = repo.riwayat[i];
-                return ListTile(
-                  title: Text(b.nama, style: RgType.label),
-                  subtitle: Text(
-                    '${b.config.jumlahTerpilih} komponen · '
-                    '${b.totalDayaWatt} W · PSU ${b.rekomendasiPsuWatt} W',
-                    style: RgType.caption,
-                  ),
-                  trailing: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(Fmt.rupiah(b.totalHarga), style: RgType.numeric),
-                      IconButton(
-                        tooltip: 'Hapus rakitan ${b.nama}',
-                        icon: const Icon(Icons.delete_outline,
-                            size: RgSize.iconMd, color: RgColors.danger),
-                        onPressed: () => repo.hapus(b.nama),
-                      ),
-                    ],
-                  ),
-                  onTap: () {
-                    prov.muatRakitan(b.config);
-                    Navigator.of(context).pop();
-                  },
-                );
-              },
-            ),
     );
   }
 }

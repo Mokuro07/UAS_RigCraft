@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:rigcraft/data/component_repository.dart';
 import 'package:rigcraft/data/field_spec.dart';
@@ -86,6 +87,10 @@ Widget bungkus({
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
   group('Kartu komponen', () {
     testWidgets('menampilkan nama, harga, dan status', (tester) async {
       final k = katalogUji().first;
@@ -134,17 +139,35 @@ void main() {
       expect(find.text('Nama pengguna atau kata sandi salah.'), findsWidgets);
     });
 
-    testWidgets('masuk sebagai pengguna membuka beranda', (tester) async {
-      await tester.pumpWidget(bungkus(anak: const Kerangka()));
+    testWidgets('akun hasil daftar bisa masuk dan membuka beranda',
+        (tester) async {
+      final auth = AuthProvider();
+      final galat = await auth.daftar(
+        nama: 'Seva',
+        pengguna: 'seva',
+        sandi: 'rahasia1',
+        ulangiSandi: 'rahasia1',
+      );
+      expect(galat, isNull, reason: 'pendaftaran harus berhasil');
 
-      await tester.enterText(find.byType(TextFormField).at(0), 'user');
-      await tester.enterText(find.byType(TextFormField).at(1), 'user123');
+      await tester.pumpWidget(bungkus(anak: const Kerangka(), auth: auth));
+
+      await tester.enterText(find.byType(TextFormField).at(0), 'seva');
+      await tester.enterText(find.byType(TextFormField).at(1), 'rahasia1');
       await tester.tap(find.widgetWithText(FilledButton, 'Masuk'));
       await tester.pumpAndSettle();
 
       expect(find.text('Beranda'), findsOneWidget);
       expect(find.text('Rakit'), findsOneWidget);
       expect(find.text('Siap Pakai'), findsOneWidget);
+    });
+
+    testWidgets('layar masuk tidak menampilkan kredensial apa pun',
+        (tester) async {
+      await tester.pumpWidget(bungkus(anak: const Kerangka()));
+      expect(find.text('AKUN CONTOH'), findsNothing);
+      expect(find.textContaining('user123'), findsNothing);
+      expect(find.textContaining('admin123'), findsNothing);
     });
 
     testWidgets('masuk sebagai admin membuka dasbor admin', (tester) async {
@@ -163,7 +186,7 @@ void main() {
 
     testWidgets('tamu tidak melihat menu admin', (tester) async {
       await tester.pumpWidget(bungkus(anak: const Kerangka()));
-      await tester.tap(find.widgetWithText(OutlinedButton, 'Lihat sebagai tamu'));
+      await tester.tap(find.widgetWithText(OutlinedButton, 'Masuk sebagai Guest'));
       await tester.pumpAndSettle();
 
       expect(find.text('Beranda'), findsOneWidget);

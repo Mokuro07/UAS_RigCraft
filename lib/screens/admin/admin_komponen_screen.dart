@@ -89,14 +89,16 @@ class _AdminKomponenScreenState extends State<AdminKomponenScreen> {
                 vertical: RgSpace.s2,
               ),
               children: [
-                _Chip(
+                ChipSaring(
+                  aktifTerang: true,
                   label: 'Semua',
                   aktif: _tipe == null,
                   onTap: () => setState(() => _tipe = null),
                 ),
                 for (final t in ComponentType.values) ...[
                   const SizedBox(width: RgSpace.s2),
-                  _Chip(
+                  ChipSaring(
+                    aktifTerang: true,
                     label: t.label,
                     aktif: _tipe == t,
                     onTap: () => setState(() => _tipe = t),
@@ -272,41 +274,4 @@ class _Baris extends StatelessWidget {
   }
 }
 
-class _Chip extends StatelessWidget {
-  const _Chip({required this.label, required this.aktif, required this.onTap});
-  final String label;
-  final bool aktif;
-  final VoidCallback onTap;
 
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      selected: aktif,
-      button: true,
-      child: Material(
-        color: aktif ? RgColors.accent : Colors.transparent,
-        borderRadius: BorderRadius.circular(RgRadius.xs),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(RgRadius.xs),
-          child: Container(
-            height: RgSize.chipHeight,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(RgRadius.xs),
-            border: Border.all(
-                color: aktif ? RgColors.accent : RgColors.borderStrong,
-              ),
-            ),
-            child: Text(
-              label,
-              style: RgType.label.copyWith(
-                color: aktif ? RgColors.onAccent : RgColors.textSecondary,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}

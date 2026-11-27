@@ -8,6 +8,19 @@ import '../services/constraint_engine.dart';
 import '../services/price_calculator.dart';
 import '../services/thermal_analyzer.dart';
 
+/// Pilihan urutan pada bilah saring daftar komponen.
+enum UrutanKomponen {
+  semua('Semua'),
+  hargaTerendah('Harga terendah'),
+  hargaTertinggi('Harga tertinggi'),
+  bestSeller('Best seller'),
+  cocok('Cocok'),
+  pertimbangan('Pertimbangan');
+
+  const UrutanKomponen(this.label);
+  final String label;
+}
+
 /// ConfiguratorState: satu sumber kebenaran untuk seluruh pilihan rakitan.
 /// Setiap perubahan memicu validasi ulang Constraint Engine dan
 /// pemberitahuan kepada widget pendengar (notifyListeners).
@@ -54,6 +67,92 @@ class ConfiguratorProvider extends ChangeNotifier {
   String get statusTermal => termal.statusTermal(_config);
 
   List<PcComponent> kandidat(ComponentType t) => repo.byType(t);
+
+  // ------------------------------------------------------ saringan dan urutan
+
+  UrutanKomponen _urutan = UrutanKomponen.semua;
+  UrutanKomponen get urutan => _urutan;
+
+  String? _merek;
+  String? get merekAktif => _merek;
+
+  void aturUrutan(UrutanKomponen u) {
+    if (_urutan == u) return;
+    _urutan = u;
+    notifyListeners();
+  }
+
+  void aturMerek(String? m) {
+    if (_merek == m) return;
+    _merek = m;
+    notifyListeners();
+  }
+
+  /// Merek yang benar-benar ada pada satu jenis komponen.
+  List<String> merekTersedia(ComponentType t) {
+    final set = <String>{for (final k in repo.byType(t)) k.merek};
+    set.removeWhere((e) => e.isEmpty);
+    return set.toList()..sort();
+  }
+
+  int _jumlahDiBundle(PcComponent k) =>
+      repo.bundles.where((b) => b.komponenIds.contains(k.id)).length;
+
+  /// Kandidat setelah disaring merek dan diurutkan.
+  ///
+  /// "Best seller" di sini berarti paling sering dipakai pada rakitan siap
+  /// pakai buatan admin, karena katalog belum punya data penjualan.
+  List<PcComponent> kandidatTerfilter(ComponentType t) {
+    final list = repo.byType(t).where((k) {
+      if (_merek != null && k.merek != _merek) return false;
+      return true;
+    }).toList();
+
+    int peringkat(PcComponent k) => switch (status(k).status) {
+          CompatStatus.kompatibel || CompatStatus.terpilih => 0,
+          CompatStatus.peringatan => 1,
+          CompatStatus.tidakKompatibel => 2,
+        };
+
+    switch (_urutan) {
+      case UrutanKomponen.semua:
+      case UrutanKomponen.hargaTerendah:
+        list.sort((a, b) => a.harga.compareTo(b.harga));
+      case UrutanKomponen.hargaTertinggi:
+        list.sort((a, b) => b.harga.compareTo(a.harga));
+      case UrutanKomponen.bestSeller:
+        list.sort((a, b) {
+          final d = _jumlahDiBundle(b).compareTo(_jumlahDiBundle(a));
+          return d != 0 ? d : a.harga.compareTo(b.harga);
+        });
+      case UrutanKomponen.cocok:
+        list.sort((a, b) {
+          final d = peringkat(a).compareTo(peringkat(b));
+          return d != 0 ? d : a.harga.compareTo(b.harga);
+        });
+      case UrutanKomponen.pertimbangan:
+        list.sort((a, b) {
+          final d = peringkat(b).compareTo(peringkat(a));
+          return d != 0 ? d : a.harga.compareTo(b.harga);
+        });
+    }
+    return list;
+  }
+
+  /// Catu daya hanya dapat dipilih setelah seluruh komponen lain terpasang.
+  ///
+  /// Alasannya: kebutuhan daya baru diketahui setelah prosesor dan kartu grafis
+  /// dipilih, sehingga daftar catu daya tanpa angka kebutuhan hanya menebak.
+  bool get bolehPilihPsu {
+    final c = _config;
+    return c.casing != null &&
+        c.cpu != null &&
+        c.motherboard != null &&
+        c.gpu != null &&
+        c.cooler != null &&
+        c.ram.isNotEmpty &&
+        c.storage.isNotEmpty;
+  }
 
   ConstraintResult status(PcComponent k) => engine.periksa(k, _config);
 

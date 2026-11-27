@@ -154,27 +154,39 @@ void main() {
       expect(e.dayaTotal(cpu: c('cpu-03'), gpu: c('gpu-01')), 535);
     });
 
-    test('rekomendasi PSU 130 x ceil(1,3 x 535 / 130) = 780 W', () {
-      expect(e.rekomendasiPsu(535), 780);
+    test('rekomendasi PSU = daya terpakai + cadangan 20 persen', () {
+      expect(e.rekomendasiPsu(535), 650, reason: '535 x 1,2 = 642 -> 650');
+      expect(e.rekomendasiPsu(1000), 1200);
+      expect(e.rekomendasiPsu(0), 0);
     });
 
-    test('catu daya 750 W berstatus peringatan terhadap kebutuhan 535 W', () {
-      final r = e.periksaPsu(c('psu-01'), 535, 780);
-      expect(r.status, CompatStatus.peringatan);
-      expect(r.alasanUtama!.pesan, 'Cadangan daya 40%');
+    test('catu daya 650 W untuk kebutuhan 535 W berada di rentang ideal', () {
+      final r = e.periksaPsu(c('psu-03'), 535, 650);
+      expect(r.status, CompatStatus.kompatibel, reason: 'cadangan 21 persen');
+      expect(e.labelCadangan(650, 535), 'Ideal, cadangan 21%');
     });
 
-    test('catu daya 800 W dinyatakan kompatibel', () {
-      expect(e.periksaPsu(c('psu-02'), 535, 780).status, CompatStatus.kompatibel);
+    test('catu daya 750 W masih wajar sebagai ruang upgrade', () {
+      final r = e.periksaPsu(c('psu-01'), 535, 650);
+      expect(r.status, CompatStatus.kompatibel, reason: 'cadangan 40 persen');
+      expect(e.labelCadangan(750, 535), 'Siap upgrade, cadangan 40%');
     });
 
-    test('catu daya 650 W berstatus peringatan bila kebutuhan 535 W', () {
-      final r = e.periksaPsu(c('psu-03'), 535, 780);
-      expect(r.status, CompatStatus.peringatan, reason: '535 <= 650 < 780');
+    test('cadangan di bawah 15 persen diberi peringatan mepet', () {
+      final r = e.periksaPsu(c('psu-03'), 600, 720);
+      expect(r.status, CompatStatus.peringatan, reason: 'cadangan 8 persen');
+      expect(r.alasanUtama!.pesan.toLowerCase(), contains('mepet'));
+      expect(r.alasanUtama!.fatal, isFalse);
     });
 
-    test('catu daya 650 W tidak layak bila kebutuhan 700 W', () {
-      final r = e.periksaPsu(c('psu-03'), 700, 910);
+    test('cadangan di atas 50 persen diberi peringatan berlebihan', () {
+      final r = e.periksaPsu(c('psu-03'), 400, 480);
+      expect(r.status, CompatStatus.peringatan, reason: 'cadangan 63 persen');
+      expect(r.alasanUtama!.pesan.toLowerCase(), contains('berlebihan'));
+    });
+
+    test('catu daya di bawah kebutuhan tidak layak', () {
+      final r = e.periksaPsu(c('psu-03'), 700, 840);
       expect(r.status, CompatStatus.tidakKompatibel, reason: '650 < 700');
     });
 
@@ -267,7 +279,7 @@ void main() {
       final b = p.riwayat.first;
       expect(b.totalHarga, p.totalHarga);
       expect(b.totalDayaWatt, 88 + 285 + 80);
-      expect(b.rekomendasiPsuWatt, 130 * (1.3 * (88 + 285 + 80) / 130).ceil());
+      expect(b.rekomendasiPsuWatt, e.rekomendasiPsu(88 + 285 + 80));
       expect(b.nama, 'Rakitan Uji');
     });
 

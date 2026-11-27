@@ -19,7 +19,7 @@ class RigCraftApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => AuthProvider()),
+        ChangeNotifierProvider(create: (_) => AuthProvider()..muat()),
         ChangeNotifierProvider(create: (_) => ComponentRepository()..muat()),
         ChangeNotifierProvider(
           create: (ctx) =>

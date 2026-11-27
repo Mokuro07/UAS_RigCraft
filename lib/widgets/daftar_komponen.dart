@@ -1,29 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../models/constraint_result.dart';
 import '../models/pc_component.dart';
 import '../providers/configurator_provider.dart';
 import '../theme/design_tokens.dart';
+import '../utils/currency_formatter.dart';
 import 'sheet_alasan.dart';
 import 'visual.dart';
 
-/// Daftar komponen satu jenis beserta kotak cari dan penyaring.
+/// Daftar komponen dengan dua lapis saringan.
 ///
-/// Dipakai layar katalog maupun langkah penyusun rakitan, supaya aturan
-/// pengurutan dan cara membuka alasan penolakan hanya ditulis sekali.
+/// Lapis pertama menyaring merek, lapis kedua mengatur urutan. Dipakai di dua
+/// mode: [modeJelajah] untuk melihat katalog (tanpa status kecocokan) dan mode
+/// perakitan (dengan status, alasan, dan pemilihan).
 class DaftarKomponen extends StatefulWidget {
   const DaftarKomponen({
     super.key,
     required this.tipe,
+    this.modeJelajah = false,
     this.onPilih,
     this.paddingBawah = RgSpace.s6,
     this.header,
   });
 
   final ComponentType tipe;
-
-  /// Bila null, memilih komponen langsung diteruskan ke ConfiguratorProvider.
+  final bool modeJelajah;
   final ValueChanged<PcComponent>? onPilih;
   final double paddingBawah;
   final Widget? header;
@@ -35,7 +36,6 @@ class DaftarKomponen extends StatefulWidget {
 class _DaftarKomponenState extends State<DaftarKomponen> {
   final _cari = TextEditingController();
   String _kueri = '';
-  bool _hanyaCocok = false;
 
   @override
   void dispose() {
@@ -45,89 +45,96 @@ class _DaftarKomponenState extends State<DaftarKomponen> {
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<ConfiguratorProvider>();
-    final semua = provider.kandidat(widget.tipe);
-
-    final hasil = semua.where((k) {
-      if (_kueri.isNotEmpty && !k.teksCari.contains(_kueri.toLowerCase())) {
-        return false;
-      }
-      if (_hanyaCocok && !provider.status(k).bolehDipilih) return false;
-      return true;
-    }).toList()
-      ..sort((a, b) {
-        final sa = provider.status(a).bolehDipilih ? 0 : 1;
-        final sb = provider.status(b).bolehDipilih ? 0 : 1;
-        if (sa != sb) return sa.compareTo(sb);
-        return a.harga.compareTo(b.harga);
-      });
+    final prov = context.watch<ConfiguratorProvider>();
+    final semua = prov.kandidatTerfilter(widget.tipe);
+    final hasil = _kueri.isEmpty
+        ? semua
+        : semua.where((k) => k.teksCari.contains(_kueri.toLowerCase())).toList();
+    final merek = prov.merekTersedia(widget.tipe);
 
     return Column(
       children: [
         if (widget.header != null) widget.header!,
         Padding(
-          padding: const EdgeInsets.fromLTRB(RgSpace.s4, RgSpace.s3, RgSpace.s4, 0),
+          padding: const EdgeInsets.fromLTRB(
+              RgSpace.s4, RgSpace.s3, RgSpace.s4, 0),
           child: _KotakCari(
             controller: _cari,
             onUbah: (v) => setState(() => _kueri = v),
           ),
         ),
-        SizedBox(
-          height: 52,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(
-              horizontal: RgSpace.s4,
-              vertical: RgSpace.s2,
-            ),
+
+        // ------------------------------------------------ lapis 1: merek
+        if (merek.length > 1) ...[
+          const SizedBox(height: RgSpace.s2),
+          _BarisChip(
+            judul: 'Merek',
             children: [
-              _Chip(
+              ChipSaring(
                 label: 'Semua',
-                aktif: !_hanyaCocok,
-                onTap: () => setState(() => _hanyaCocok = false),
+                aktif: prov.merekAktif == null,
+                aktifTerang: true,
+                onTap: () => prov.aturMerek(null),
               ),
-              const SizedBox(width: RgSpace.s2),
-              _Chip(
-                label: 'Hanya cocok',
-                aktif: _hanyaCocok,
-                onTap: () => setState(() => _hanyaCocok = true),
-              ),
+              for (final m in merek)
+                ChipSaring(
+                  label: m,
+                  aktif: prov.merekAktif == m,
+                  onTap: () => prov.aturMerek(prov.merekAktif == m ? null : m),
+                ),
             ],
           ),
+        ],
+
+        // ------------------------------------------------ lapis 2: urutan
+        const SizedBox(height: RgSpace.s1),
+        _BarisChip(
+          judul: 'Urutkan',
+          children: [
+            for (final u in UrutanKomponen.values)
+              if (!widget.modeJelajah ||
+                  (u != UrutanKomponen.cocok &&
+                      u != UrutanKomponen.pertimbangan))
+                ChipSaring(
+                  label: u.label,
+                  aktif: prov.urutan == u,
+                  onTap: () => prov.aturUrutan(u),
+                ),
+          ],
         ),
+
         Padding(
-          padding: const EdgeInsets.fromLTRB(RgSpace.s4, 0, RgSpace.s4, RgSpace.s2),
-          child: Row(
-            children: [
-              Text(
-                '${hasil.length} komponen · urut harga terendah',
-                style: RgType.caption,
-              ),
-            ],
+          padding:
+              const EdgeInsets.fromLTRB(RgSpace.s4, RgSpace.s2, RgSpace.s4, 0),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: Text(
+              '${hasil.length} komponen'
+              '${prov.merekAktif != null ? ' · ${prov.merekAktif}' : ''}',
+              style: RgType.caption,
+            ),
           ),
         ),
+        const SizedBox(height: RgSpace.s2),
         const Divider(height: 1),
+
         Expanded(
           child: hasil.isEmpty
               ? KeadaanKosong(
                   ikon: Icons.search_off,
                   judul: 'Tidak ada hasil',
                   pesan: _kueri.isEmpty
-                      ? 'Belum ada komponen pada kategori ini.'
-                      : 'Tidak ada komponen yang cocok dengan «$_kueri». '
-                          'Coba kata yang lebih pendek.',
-                  aksi: _kueri.isEmpty
-                      ? null
-                      : TextButton(
-                          onPressed: () {
-                            _cari.clear();
-                            setState(() {
-                              _kueri = '';
-                              _hanyaCocok = false;
-                            });
-                          },
-                          child: const Text('Hapus filter'),
-                        ),
+                      ? 'Belum ada komponen pada saringan ini.'
+                      : 'Tidak ada yang cocok dengan «$_kueri».',
+                  aksi: TextButton(
+                    onPressed: () {
+                      _cari.clear();
+                      prov.aturMerek(null);
+                      prov.aturUrutan(UrutanKomponen.semua);
+                      setState(() => _kueri = '');
+                    },
+                    child: const Text('Hapus filter'),
+                  ),
                 )
               : ListView.separated(
                   padding: EdgeInsets.fromLTRB(
@@ -140,22 +147,222 @@ class _DaftarKomponenState extends State<DaftarKomponen> {
                   separatorBuilder: (_, _) => const SizedBox(height: RgSpace.s3),
                   itemBuilder: (ctx, i) {
                     final k = hasil[i];
-                    final status = provider.status(k);
+                    if (widget.modeJelajah) {
+                      return _KartuJelajah(
+                        komponen: k,
+                        onTap: () => _bukaRincian(ctx, k),
+                      );
+                    }
+                    final status = prov.status(k);
                     return KartuKomponen(
                       komponen: k,
                       status: status,
-                      terpilih: provider.config.slot(widget.tipe)?.id == k.id,
-                      onTap: () => (widget.onPilih ?? provider.pilih)(k),
+                      terpilih: prov.config.slot(widget.tipe)?.id == k.id,
+                      onTap: () => (widget.onPilih ?? prov.pilih)(k),
                       onLihatAlasan: () => tampilkanAlasan(
                         ctx,
                         komponen: k,
                         alasan: status.alasan,
                       ),
+                      onKetukStatus: status.alasan.isEmpty
+                          ? null
+                          : () => tampilkanAlasan(
+                                ctx,
+                                komponen: k,
+                                alasan: status.alasan,
+                              ),
                     );
                   },
                 ),
         ),
       ],
+    );
+  }
+
+  void _bukaRincian(BuildContext context, PcComponent k) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      barrierColor: RgColors.scrim,
+      builder: (ctx) => _SheetRincian(komponen: k),
+    );
+  }
+}
+
+class _BarisChip extends StatelessWidget {
+  const _BarisChip({required this.judul, required this.children});
+
+  final String judul;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 44,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: RgSpace.s4, vertical: 4),
+        itemCount: children.length,
+        separatorBuilder: (_, _) => const SizedBox(width: RgSpace.s2),
+        itemBuilder: (_, i) => children[i],
+      ),
+    );
+  }
+}
+
+/// Kartu komponen versi jelajah: tanpa status kecocokan, hanya spesifikasi dan
+/// harga. Dipakai dari ikon pencarian di beranda.
+class _KartuJelajah extends StatelessWidget {
+  const _KartuJelajah({required this.komponen, required this.onTap});
+
+  final PcComponent komponen;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: '${komponen.nama}, ${Fmt.rupiah(komponen.harga)}',
+      child: Material(
+        color: RgColors.surface,
+        borderRadius: BorderRadius.circular(RgRadius.sm),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(RgRadius.sm),
+          splashColor: RgColors.ripple,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: RgSize.componentCardMin),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(RgRadius.sm),
+              border: Border.all(color: RgColors.border),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                GambarKomponen(komponen: komponen),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        komponen.nama,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: RgType.subtitle.copyWith(fontSize: 15),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        komponen.specRingkas.join(' · '),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: RgType.caption,
+                      ),
+                      const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              Fmt.rupiah(komponen.harga),
+                              style: RgType.numeric,
+                            ),
+                          ),
+                          Text(
+                            komponen.hargaSumber == 'dataset'
+                                ? 'harga toko'
+                                : 'estimasi',
+                            style: RgType.micro,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SheetRincian extends StatelessWidget {
+  const _SheetRincian({required this.komponen});
+  final PcComponent komponen;
+
+  @override
+  Widget build(BuildContext context) {
+    final tinggi = MediaQuery.of(context).size.height;
+    final rincian = <(String, String)>[
+      ('Jenis', komponen.type.label),
+      for (final s in komponen.specRingkas) ('Spesifikasi', s),
+      ('Harga', Fmt.rupiah(komponen.harga)),
+      (
+        'Sumber harga',
+        komponen.hargaSumber == 'dataset' ? 'Harga toko' : 'Estimasi katalog'
+      ),
+    ];
+
+    return Container(
+      constraints: BoxConstraints(maxHeight: tinggi * 0.8),
+      decoration: const BoxDecoration(
+        color: RgColors.surfaceRaised,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(RgRadius.md)),
+        border: Border(top: BorderSide(color: RgColors.border)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: 8),
+            Container(
+              width: 32,
+              height: 4,
+              decoration: BoxDecoration(
+                color: RgColors.border,
+                borderRadius: BorderRadius.circular(RgRadius.pill),
+              ),
+            ),
+            Flexible(
+              child: ListView(
+                shrinkWrap: true,
+                padding: const EdgeInsets.all(RgSpace.s4),
+                children: [
+                  Row(
+                    children: [
+                      GambarKomponen(komponen: komponen, ukuran: 72),
+                      const SizedBox(width: RgSpace.s3),
+                      Expanded(
+                        child: Text(komponen.nama, style: RgType.subtitle),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: RgSpace.s4),
+                  const Divider(height: 1),
+                  for (final (label, nilai) in rincian)
+                    BarisTitik(label: label, nilai: nilai),
+                ],
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.all(RgSpace.s4),
+              decoration: const BoxDecoration(
+                border: Border(top: BorderSide(color: RgColors.border)),
+              ),
+              child: SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: const Text('Tutup'),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -198,80 +405,4 @@ class _KotakCariState extends State<_KotakCari> {
       ),
     );
   }
-}
-
-class _Chip extends StatelessWidget {
-  const _Chip({required this.label, required this.aktif, required this.onTap});
-  final String label;
-  final bool aktif;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      selected: aktif,
-      button: true,
-      child: Material(
-        color: aktif ? RgColors.accent : Colors.transparent,
-        borderRadius: BorderRadius.circular(RgRadius.xs),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(RgRadius.xs),
-          child: Container(
-            height: RgSize.chipHeight,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(RgRadius.xs),
-            border: Border.all(
-                color: aktif ? RgColors.accent : RgColors.borderStrong,
-              ),
-            ),
-            child: Text(
-              label,
-              style: RgType.label.copyWith(
-                color: aktif ? RgColors.onAccent : RgColors.textSecondary,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Chip yang dapat dipakai ulang di layar lain.
-class ChipSaring extends StatelessWidget {
-  const ChipSaring({
-    super.key,
-    required this.label,
-    required this.aktif,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool aktif;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) =>
-      _Chip(label: label, aktif: aktif, onTap: onTap);
-}
-
-/// Ringkasan status satu komponen untuk dipakai di layar ringkasan.
-class RingkasStatus extends StatelessWidget {
-  const RingkasStatus({super.key, required this.status, required this.jumlah});
-  final CompatStatus status;
-  final String jumlah;
-
-  @override
-  Widget build(BuildContext context) => StripStatus(
-        status: status,
-        judul: switch (status) {
-          CompatStatus.kompatibel => 'Semua komponen cocok',
-          CompatStatus.peringatan => 'Ada yang perlu diperhatikan',
-          CompatStatus.tidakKompatibel => 'Ada komponen tidak cocok',
-          CompatStatus.terpilih => 'Rakitan siap',
-        },
-        keterangan: jumlah,
-      );
 }

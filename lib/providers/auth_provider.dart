@@ -1,8 +1,11 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Peran pengguna yang didukung aplikasi.
 enum Peran {
-  tamu('Tamu'),
+  tamu('Guest'),
   user('Pengguna'),
   admin('Admin');
 
@@ -12,36 +15,110 @@ enum Peran {
   bool get bisaAdmin => this == Peran.admin;
 }
 
-/// Status sesi masuk.
+/// Satu akun yang terdaftar di perangkat ini.
+class Akun {
+  const Akun({
+    required this.nama,
+    required this.pengguna,
+    required this.sandi,
+    required this.peran,
+  });
+
+  final String nama;
+  final String pengguna;
+  final String sandi;
+  final Peran peran;
+
+  Map<String, dynamic> toJson() => {
+        'nama': nama,
+        'pengguna': pengguna,
+        'sandi': sandi,
+        'peran': peran.name,
+      };
+
+  factory Akun.fromJson(Map<String, dynamic> j) => Akun(
+        nama: j['nama'] as String? ?? '',
+        pengguna: j['pengguna'] as String? ?? '',
+        sandi: j['sandi'] as String? ?? '',
+        peran: Peran.values.firstWhere(
+          (e) => e.name == j['peran'],
+          orElse: () => Peran.user,
+        ),
+      );
+}
+
+/// Status sesi masuk dan daftar akun lokal.
 ///
-/// Tahap MVP memakai akun contoh yang ditulis di layar masuk, karena aplikasi
-/// belum tersambung ke peladen. Verifikasi kata sandi tetap dilakukan di satu
-/// tempat ([masuk]) supaya penggantian ke autentikasi daring tidak mengubah
-/// layar.
+/// Aplikasi belum tersambung ke peladen, jadi akun disimpan di perangkat.
+/// Kata sandi disimpan apa adanya karena ini demo mata kuliah; pada aplikasi
+/// sungguhan nilai ini wajib di-hash di sisi peladen, bukan di perangkat.
 class AuthProvider extends ChangeNotifier {
   AuthProvider({Peran awal = Peran.tamu}) : _peran = awal;
+
+  static const String _kunciAkun = 'rigcraft.akun';
+
+  /// Akun admin bawaan. Sengaja tidak ditampilkan di layar masuk.
+  static const Akun _adminBawaan = Akun(
+    nama: 'Admin RigCraft',
+    pengguna: 'admin',
+    sandi: 'admin123',
+    peran: Peran.admin,
+  );
 
   Peran _peran;
   String _nama = '';
   String? _pesanGalat;
   bool _aktif = false;
+  List<Akun> _akun = [];
+  bool _siap = false;
 
   Peran get peran => _peran;
   String get nama => _nama;
   String? get pesanGalat => _pesanGalat;
-
-  /// Tamu juga dianggap sudah masuk: ia memakai aplikasi dengan hak lihat saja.
   bool get sudahMasuk => _aktif;
   bool get admin => _peran == Peran.admin;
+  bool get siap => _siap;
 
-  /// Akun contoh. Kata sandi sengaja sederhana karena ini demo mata kuliah.
-  static const Map<String, ({String sandi, Peran peran, String nama})> _akun = {
-    'user': (sandi: 'user123', peran: Peran.user, nama: 'Seva'),
-    'admin': (sandi: 'admin123', peran: Peran.admin, nama: 'Admin RigCraft'),
-  };
+  /// Memuat akun yang pernah didaftarkan di perangkat ini.
+  Future<void> muat() async {
+    try {
+      final sp = await SharedPreferences.getInstance();
+      final mentah = sp.getString(_kunciAkun);
+      if (mentah != null) {
+        _akun = (jsonDecode(mentah) as List)
+            .map((e) => Akun.fromJson(e as Map<String, dynamic>))
+            .toList();
+      }
+    } catch (e) {
+      debugPrint('Akun lokal gagal dimuat: $e');
+    }
+    _siap = true;
+    notifyListeners();
+  }
+
+  Future<void> _simpan() async {
+    try {
+      final sp = await SharedPreferences.getInstance();
+      await sp.setString(
+        _kunciAkun,
+        jsonEncode(_akun.map((e) => e.toJson()).toList()),
+      );
+    } catch (e) {
+      debugPrint('Akun lokal gagal disimpan: $e');
+    }
+  }
+
+  Akun? _cari(String pengguna) {
+    final p = pengguna.trim().toLowerCase();
+    if (p == _adminBawaan.pengguna) return _adminBawaan;
+    for (final a in _akun) {
+      if (a.pengguna.toLowerCase() == p) return a;
+    }
+    return null;
+  }
 
   bool masuk(String namaPengguna, String sandi) {
-    final akun = _akun[namaPengguna.trim().toLowerCase()];
+    final akun = _cari(namaPengguna);
     if (akun == null || akun.sandi != sandi) {
       _pesanGalat = 'Nama pengguna atau kata sandi salah.';
       notifyListeners();
@@ -55,10 +132,34 @@ class AuthProvider extends ChangeNotifier {
     return true;
   }
 
-  /// Masuk sebagai tamu, hanya boleh melihat katalog.
+  /// Mendaftarkan akun baru. Mengembalikan null bila berhasil, atau pesan galat.
+  Future<String?> daftar({
+    required String nama,
+    required String pengguna,
+    required String sandi,
+    required String ulangiSandi,
+  }) async {
+    final n = nama.trim();
+    final p = pengguna.trim();
+    if (n.isEmpty) return 'Nama lengkap wajib diisi.';
+    if (p.isEmpty) return 'Nama pengguna wajib diisi.';
+    if (p.length < 3) return 'Nama pengguna minimal 3 karakter.';
+    if (p.contains(' ')) return 'Nama pengguna tidak boleh mengandung spasi.';
+    if (sandi.length < 6) return 'Kata sandi minimal 6 karakter.';
+    if (sandi != ulangiSandi) return 'Kata sandi dan ulangannya tidak sama.';
+    if (_cari(p) != null) return 'Nama pengguna sudah dipakai.';
+
+    _akun = [..._akun, Akun(nama: n, pengguna: p, sandi: sandi, peran: Peran.user)];
+    _pesanGalat = null;
+    notifyListeners();
+    await _simpan();
+    return null;
+  }
+
+  /// Masuk sebagai guest: bisa melihat dan menyusun, tidak bisa menyimpan.
   void masukTamu() {
     _peran = Peran.tamu;
-    _nama = 'Tamu';
+    _nama = 'Guest';
     _pesanGalat = null;
     _aktif = true;
     notifyListeners();

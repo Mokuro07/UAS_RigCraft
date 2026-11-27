@@ -77,12 +77,16 @@ class _BundleScreenState extends State<BundleScreen> {
                                       : RgColors.borderStrong,
                                 ),
                               ),
-                              child: Text(
-                                k,
-                                style: RgType.label.copyWith(
-                                  color: aktif
-                                      ? RgColors.onAccent
-                                      : RgColors.textSecondary,
+                              child: Center(
+                                widthFactor: 1,
+                                child: Text(
+                                  k,
+                                  maxLines: 1,
+                                  style: RgType.label.copyWith(
+                                    color: aktif
+                                        ? RgColors.onAccent
+                                        : RgColors.textSecondary,
+                                  ),
                                 ),
                               ),
                             ),
