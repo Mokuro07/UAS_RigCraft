@@ -15,10 +15,13 @@ Kelompok 2: Seva Rasya Alifi · Sigit Permana · Zayyid Hasani.
 
 | Berkas | Fungsi |
 |---|---|
-| `run-emulator.bat` | menjalankan aplikasi pada emulator Android |
-| `run-chrome.bat` | menjalankan aplikasi di peramban (paling cepat, tanpa emulator) |
 | `test.bat` | `flutter analyze` lalu `flutter test` |
 | `build-apk.bat` | membangun berkas APK rilis |
+
+Berkas bantu untuk menjalankan aplikasi (`run-chrome.bat`, `run-emulator.bat`)
+dan mengunggah (`push-github.bat`) sengaja tidak disertakan di repositori karena
+memuat setelan khusus laptop pengembang. Buat sendiri bila perlu, isinya cukup
+`flutter run -d chrome` atau `flutter run -d emulator-5554`.
 
 ### Lewat terminal / VS Code
 
