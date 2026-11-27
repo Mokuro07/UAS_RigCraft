@@ -11,7 +11,7 @@ enum ComponentType {
         ComponentType.cooler => 'Pendingin CPU',
         ComponentType.ram => 'Memori',
         ComponentType.storage => 'Penyimpanan',
-        ComponentType.psu => 'Catu Daya',
+        ComponentType.psu => 'PSU',
       };
 
   static ComponentType fromName(String name) => ComponentType.values.firstWhere(
@@ -77,6 +77,13 @@ class PcComponent {
   /// supaya aplikasi tidak menyajikan estimasi seolah harga pasar.
   final String? hargaSumber;
 
+  /// Status stok di toko: "Tersedia", "PO", atau "Habis".
+  final String ketersediaan;
+
+  /// Spesifikasi teknis lengkap, urutan kolom dipertahankan seperti di berkas.
+  /// Kunci sudah berupa label yang enak dibaca, mis. "CAS latency".
+  final Map<String, String> spesifikasiLengkap;
+
   const PcComponent({
     required this.type,
     required this.id,
@@ -112,6 +119,8 @@ class PcComponent {
     this.kategoriId,
     this.imageAsset,
     this.hargaSumber,
+    this.ketersediaan = 'Tersedia',
+    this.spesifikasiLengkap = const {},
   });
 
   List<String> get formFactors =>
@@ -285,6 +294,11 @@ class PcComponent {
         kategoriId: _s(j['kategoriId']),
         imageAsset: _s(j['imageAsset']),
         hargaSumber: _s(j['hargaSumber']),
+        ketersediaan: _s(j['ketersediaan']) ?? 'Tersedia',
+        spesifikasiLengkap: <String, String>{
+          for (final e in ((j['spesifikasi'] as Map?) ?? const {}).entries)
+            e.key.toString(): (e.value ?? '').toString(),
+        },
       );
 
   /// Menyalin komponen dengan sebagian kolom diganti. Kolom bertipe nullable
@@ -365,6 +379,8 @@ class PcComponent {
       kategoriId: kategoriId,
       imageAsset: pilih('imageAsset', imageAsset, this.imageAsset),
       hargaSumber: hargaSumber,
+      ketersediaan: ketersediaan,
+      spesifikasiLengkap: spesifikasiLengkap,
     );
   }
 }

@@ -185,11 +185,15 @@ void main() {
     });
 
     testWidgets('tamu tidak melihat menu admin', (tester) async {
-      await tester.pumpWidget(bungkus(anak: const Kerangka()));
-      await tester.tap(find.widgetWithText(OutlinedButton, 'Masuk sebagai Guest'));
+      final auth = AuthProvider()..masukTamu();
+      await tester.pumpWidget(bungkus(anak: const Kerangka(), auth: auth));
       await tester.pumpAndSettle();
 
+      // Guest hanya mendapat dua tab: Beranda dan Profil.
       expect(find.text('Beranda'), findsOneWidget);
+      expect(find.text('Profil'), findsOneWidget);
+      expect(find.text('Rakit'), findsNothing);
+      expect(find.text('Siap Pakai'), findsNothing);
       expect(find.text('Ringkasan'), findsNothing);
     });
   });

@@ -59,8 +59,8 @@ class BuildConfig {
     ComponentType.ram,
     ComponentType.gpu,
     ComponentType.storage,
-    ComponentType.psu,
     ComponentType.casing,
+    ComponentType.psu,
   ];
 
   List<ComponentType> get langkah =>

@@ -156,12 +156,25 @@ class AuthProvider extends ChangeNotifier {
     return null;
   }
 
-  /// Masuk sebagai guest: bisa melihat dan menyusun, tidak bisa menyimpan.
+  /// Masuk sebagai guest: hanya boleh melihat beranda dan profil.
   void masukTamu() {
     _peran = Peran.tamu;
     _nama = 'Guest';
     _pesanGalat = null;
     _aktif = true;
+    notifyListeners();
+  }
+
+  bool get tamu => _peran == Peran.tamu;
+
+  /// Guest mencoba memulai rakitan: sesi guest ditutup dan layar masuk dibuka.
+  /// Tombol guest sudah tidak ada di layar masuk, jadi tidak bisa berputar balik.
+  void tolakTamu(String yangDiminta) {
+    _peran = Peran.tamu;
+    _nama = '';
+    _aktif = false;
+    _pesanGalat = 'Masuk dulu untuk $yangDiminta. Akun guest hanya bisa melihat '
+        'beranda dan profil.';
     notifyListeners();
   }
 

@@ -125,7 +125,9 @@ void main() {
       expect(find.text('AKUN CONTOH'), findsNothing);
       expect(find.textContaining('user123'), findsNothing);
       expect(find.textContaining('admin123'), findsNothing);
-      expect(find.text('Masuk sebagai Guest'), findsOneWidget);
+      // Tombol guest dicabut: guest yang mencoba merakit dipulangkan ke sini,
+      // jadi tombolnya tidak boleh ada lagi supaya tidak berputar balik.
+      expect(find.text('Masuk sebagai Guest'), findsNothing);
       expect(find.text('Daftar'), findsOneWidget);
       expect(find.text('Belum punya akun?'), findsOneWidget);
     });
@@ -347,7 +349,7 @@ void main() {
       prov.keLangkah(prov.langkahAktif.length - 1);
       await tester.pumpAndSettle();
 
-      expect(find.text('CATU DAYA BELUM BISA DIPILIH'), findsOneWidget);
+      expect(find.text('PSU BELUM BISA DIPILIH'), findsOneWidget);
     });
   });
 

@@ -128,11 +128,6 @@ class _MasukScreenState extends State<MasukScreen> {
                     ),
                     const SizedBox(height: RgSpace.s5),
                     FilledButton(onPressed: _kirim, child: const Text('Masuk')),
-                    const SizedBox(height: RgSpace.s2),
-                    OutlinedButton(
-                      onPressed: () => context.read<AuthProvider>().masukTamu(),
-                      child: const Text('Masuk sebagai Guest'),
-                    ),
                     const SizedBox(height: RgSpace.s5),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,

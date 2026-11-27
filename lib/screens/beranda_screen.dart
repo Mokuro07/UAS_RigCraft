@@ -81,9 +81,7 @@ class BerandaScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: RgSpace.s4),
                   FilledButton(
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const PenyusunScreen()),
-                    ),
+                    onPressed: () => bukaRakit(context, const PenyusunScreen()),
                     child: const Text('Mulai rakit'),
                   ),
                 ],
@@ -92,20 +90,20 @@ class BerandaScreen extends StatelessWidget {
           const SizedBox(height: RgSpace.s5),
           OutlinedButton.icon(
             onPressed: () {
+              if (context.read<AuthProvider>().tamu) {
+                context.read<AuthProvider>().tolakTamu('memulai rakitan');
+                return;
+              }
               prov.gantiMode(BuildMode.cpuFirst);
               prov.bersihkan();
-              Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const PenyusunScreen()),
-              );
+              bukaRakit(context, const PenyusunScreen());
             },
             icon: const Icon(Icons.tune, size: RgSize.iconMd),
             label: const Text('Rakit dari nol'),
           ),
           const SizedBox(height: RgSpace.s2),
           OutlinedButton.icon(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const BundleScreen()),
-            ),
+            onPressed: () => bukaRakit(context, const BundleScreen()),
             icon: const Icon(Icons.inventory_2_outlined, size: RgSize.iconMd),
             label: const Text('Pilih dari bundle'),
           ),
@@ -213,9 +211,7 @@ class _KartuRakitanAktif extends StatelessWidget {
           ),
           const SizedBox(height: RgSpace.s3),
           FilledButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const PenyusunScreen()),
-            ),
+            onPressed: () => bukaRakit(context, const PenyusunScreen()),
             child: const Text('Lanjut merakit'),
           ),
         ],
@@ -296,4 +292,15 @@ class _KartuKategori extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Guest yang mencoba memulai rakitan langsung dipulangkan ke layar masuk.
+/// Tombol guest sudah dihapus dari layar masuk, jadi tidak ada jalan memutar.
+void bukaRakit(BuildContext context, Widget layar) {
+  final auth = context.read<AuthProvider>();
+  if (auth.tamu) {
+    auth.tolakTamu('memulai rakitan');
+    return;
+  }
+  Navigator.of(context).push(MaterialPageRoute(builder: (_) => layar));
 }

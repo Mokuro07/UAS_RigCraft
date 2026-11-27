@@ -114,7 +114,7 @@ class _PsuTerkunci extends StatelessWidget {
       children: [
         KeadaanKosong(
           ikon: Icons.bolt_outlined,
-          judul: 'Catu daya belum bisa dipilih',
+          judul: 'PSU belum bisa dipilih',
           pesan: 'Lengkapi ${belum.join(', ')} lebih dulu. Kebutuhan daya baru '
               'bisa dihitung setelah komponen lain terpasang.',
         ),
@@ -128,6 +128,15 @@ class _PsuTerkunci extends StatelessWidget {
           onPressed: () => prov.keLangkah(0),
           child: const Text('Kembali ke langkah pertama'),
         ),
+        const SizedBox(height: RgSpace.s2),
+        if (prov.langkahBelumTerisi >= 0)
+          TextButton(
+            onPressed: () => prov.keLangkah(prov.langkahBelumTerisi),
+            child: Text(
+              'Kembali ke halaman yang belum diisi '
+              '(langkah ${prov.langkahBelumTerisi + 1})',
+            ),
+          ),
       ],
     );
   }

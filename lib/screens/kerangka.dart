@@ -45,6 +45,7 @@ class _NavShellState extends State<_NavShell> {
   @override
   Widget build(BuildContext context) {
     final admin = context.select<AuthProvider, bool>((a) => a.admin);
+    final tamu = context.select<AuthProvider, bool>((a) => a.tamu);
     final item = admin
         ? <_Item>[
             _Item('Ringkasan', Icons.dashboard_outlined, Icons.dashboard,
@@ -56,7 +57,14 @@ class _NavShellState extends State<_NavShell> {
             _Item('Profil', Icons.person_outline, Icons.person,
                 () => const ProfilScreen()),
           ]
-        : <_Item>[
+        : tamu
+            ? <_Item>[
+                _Item('Beranda', Icons.home_outlined, Icons.home,
+                    () => const BerandaScreen()),
+                _Item('Profil', Icons.person_outline, Icons.person,
+                    () => const ProfilScreen()),
+              ]
+            : <_Item>[
             _Item('Beranda', Icons.home_outlined, Icons.home,
                 () => const BerandaScreen()),
             _Item('Rakit', Icons.tune, Icons.tune, () => const PenyusunScreen()),

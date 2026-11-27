@@ -164,6 +164,7 @@ class _DaftarKomponenState extends State<DaftarKomponen> {
                         komponen: k,
                         alasan: status.alasan,
                       ),
+                      onDetail: () => _bukaRincian(ctx, k),
                       onKetukStatus: status.alasan.isEmpty
                           ? null
                           : () => tampilkanAlasan(
@@ -268,14 +269,11 @@ class _KartuJelajah extends StatelessWidget {
                               style: RgType.numeric,
                             ),
                           ),
-                          Text(
-                            komponen.hargaSumber == 'dataset'
-                                ? 'harga toko'
-                                : 'estimasi',
-                            style: RgType.micro,
-                          ),
+                          LencanaStok(status: komponen.ketersediaan),
                         ],
                       ),
+                      const SizedBox(height: 6),
+                      const LabelDetail(),
                     ],
                   ),
                 ),
@@ -297,11 +295,15 @@ class _SheetRincian extends StatelessWidget {
     final tinggi = MediaQuery.of(context).size.height;
     final rincian = <(String, String)>[
       ('Jenis', komponen.type.label),
-      for (final s in komponen.specRingkas) ('Spesifikasi', s),
+      if (komponen.spesifikasiLengkap.isEmpty)
+        for (final s in komponen.specRingkas) ('Spesifikasi', s)
+      else
+        for (final e in komponen.spesifikasiLengkap.entries) (e.key, e.value),
       ('Harga', Fmt.rupiah(komponen.harga)),
+      ('Ketersediaan', komponen.ketersediaan),
       (
         'Sumber harga',
-        komponen.hargaSumber == 'dataset' ? 'Harga toko' : 'Estimasi katalog'
+        komponen.hargaSumber == 'toko' ? 'Harga toko' : 'Estimasi katalog'
       ),
     ];
 

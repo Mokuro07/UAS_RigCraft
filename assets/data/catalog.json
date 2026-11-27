@@ -75,7 +75,9 @@
   "koreksiDiterapkan": 52,
   "koreksiSumber": "Verifikasi terhadap halaman resmi produsen, 28 November 2026 (lihat docs/verifikasi-spesifikasi.md)",
   "sumberHarga": "Viraindo dan Rakitan, diambil 28 November 2026. Setiap harga toko menyertakan URL bukti pada kolom hargaUrl.",
-  "dibuangTanpaHarga": 81
+  "dibuangTanpaHarga": 81,
+  "sumberKetersediaan": "Status stok dari rakitan.com dan viraindo.com, 28 November 2026. Komponen dianggap Tersedia bila salah satu toko masih menjualnya.",
+  "sumberSpesifikasi": "Spesifikasi teknis dari halaman resmi produsen; 122 item keyakinan tinggi, 21 dari retailer. Lihat docs/spesifikasi-komponen.md."
  },
  "komponen": [
   {
@@ -96,7 +98,21 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-ryzen-5-9600x.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Zen 5",
+    "Jumlah core": "6",
+    "Jumlah thread": "12",
+    "Clock dasar (GHz)": "3.9",
+    "Clock boost (GHz)": "5.4",
+    "Cache L3 (MB)": "32",
+    "Socket": "AM5",
+    "TDP (W)": "65",
+    "Memori didukung": "DDR5-5600",
+    "PCIe": "PCIe 5.0",
+    "Grafis terintegrasi": "AMD Radeon Graphics"
+   }
   },
   {
    "id": "cpu-ryzen-7-9700x",
@@ -116,7 +132,21 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-ryzen-7-9700x.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Zen 5",
+    "Jumlah core": "8",
+    "Jumlah thread": "16",
+    "Clock dasar (GHz)": "3.8",
+    "Clock boost (GHz)": "5.5",
+    "Cache L3 (MB)": "32",
+    "Socket": "AM5",
+    "TDP (W)": "65",
+    "Memori didukung": "DDR5-5600",
+    "PCIe": "PCIe 5.0",
+    "Grafis terintegrasi": "AMD Radeon Graphics"
+   }
   },
   {
    "id": "cpu-ryzen-7-9800x3d",
@@ -136,7 +166,21 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-ryzen-7-9800x3d.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Zen 5",
+    "Jumlah core": "8",
+    "Jumlah thread": "16",
+    "Clock dasar (GHz)": "4.7",
+    "Clock boost (GHz)": "5.2",
+    "Cache L3 (MB)": "96",
+    "Socket": "AM5",
+    "TDP (W)": "120",
+    "Memori didukung": "DDR5-5600",
+    "PCIe": "PCIe 5.0",
+    "Grafis terintegrasi": "AMD Radeon Graphics"
+   }
   },
   {
    "id": "cpu-ryzen-9-9900x",
@@ -156,7 +200,21 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-ryzen-9-9900x.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Zen 5",
+    "Jumlah core": "12",
+    "Jumlah thread": "24",
+    "Clock dasar (GHz)": "4.4",
+    "Clock boost (GHz)": "5.6",
+    "Cache L3 (MB)": "64",
+    "Socket": "AM5",
+    "TDP (W)": "120",
+    "Memori didukung": "DDR5-5600",
+    "PCIe": "PCIe 5.0",
+    "Grafis terintegrasi": "AMD Radeon Graphics"
+   }
   },
   {
    "id": "cpu-core-i5-14600k",
@@ -176,7 +234,22 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-core-i5-14600k.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Raptor Lake",
+    "Jumlah core": "14",
+    "Jumlah thread": "20",
+    "Clock dasar (GHz)": "3.5",
+    "Clock boost (GHz)": "5.3",
+    "Cache L3 (MB)": "24",
+    "Socket": "LGA 1700",
+    "TDP (W)": "125",
+    "Daya turbo maks (W)": "181",
+    "Memori didukung": "DDR5-5600",
+    "PCIe": "PCIe 5.0",
+    "Grafis terintegrasi": "Intel UHD Graphics 770"
+   }
   },
   {
    "id": "cpu-core-ultra-7-265k",
@@ -196,7 +269,19 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-core-ultra-7-265k.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Arrow Lake",
+    "Jumlah core": "20",
+    "Jumlah thread": "20",
+    "Clock dasar (GHz)": "3.9",
+    "Clock boost (GHz)": "5.5",
+    "Socket": "LGA 1851",
+    "Memori didukung": "DDR5-6400",
+    "PCIe": "PCIe 5.0",
+    "Grafis terintegrasi": "Intel Graphics"
+   }
   },
   {
    "id": "cpu-ryzen-9-9950x3d2-dual-edition",
@@ -216,7 +301,21 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-ryzen-9-9950x3d2-dual-edition.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Zen 5",
+    "Jumlah core": "16",
+    "Jumlah thread": "32",
+    "Clock dasar (GHz)": "4.3",
+    "Clock boost (GHz)": "5.6",
+    "Cache L3 (MB)": "192",
+    "Socket": "AM5",
+    "TDP (W)": "200",
+    "Memori didukung": "DDR5-5600",
+    "PCIe": "PCIe 5.0",
+    "Grafis terintegrasi": "AMD Radeon Graphics"
+   }
   },
   {
    "id": "cpu-ryzen-9-9950x3d",
@@ -236,7 +335,21 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-ryzen-9-9950x3d.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Zen 5",
+    "Jumlah core": "16",
+    "Jumlah thread": "32",
+    "Clock dasar (GHz)": "4.3",
+    "Clock boost (GHz)": "5.7",
+    "Cache L3 (MB)": "128",
+    "Socket": "AM5",
+    "TDP (W)": "170",
+    "Memori didukung": "DDR5-5600",
+    "PCIe": "PCIe 5.0",
+    "Grafis terintegrasi": "AMD Radeon Graphics"
+   }
   },
   {
    "id": "cpu-ryzen-9-9950x",
@@ -256,7 +369,21 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-ryzen-9-9950x.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Zen 5",
+    "Jumlah core": "16",
+    "Jumlah thread": "32",
+    "Clock dasar (GHz)": "4.3",
+    "Clock boost (GHz)": "5.7",
+    "Cache L3 (MB)": "64",
+    "Socket": "AM5",
+    "TDP (W)": "170",
+    "Memori didukung": "DDR5-5600",
+    "PCIe": "PCIe 5.0",
+    "Grafis terintegrasi": "AMD Radeon Graphics"
+   }
   },
   {
    "id": "cpu-ryzen-9-9900x3d",
@@ -276,7 +403,21 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-ryzen-9-9900x3d.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Zen 5",
+    "Jumlah core": "12",
+    "Jumlah thread": "24",
+    "Clock dasar (GHz)": "4.4",
+    "Clock boost (GHz)": "5.5",
+    "Cache L3 (MB)": "128",
+    "Socket": "AM5",
+    "TDP (W)": "120",
+    "Memori didukung": "DDR5-5600",
+    "PCIe": "PCIe 5.0",
+    "Grafis terintegrasi": "AMD Radeon Graphics"
+   }
   },
   {
    "id": "cpu-ryzen-7-9850x3d",
@@ -296,7 +437,21 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-ryzen-7-9850x3d.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Zen 5",
+    "Jumlah core": "8",
+    "Jumlah thread": "16",
+    "Clock dasar (GHz)": "4.7",
+    "Clock boost (GHz)": "5.6",
+    "Cache L3 (MB)": "96",
+    "Socket": "AM5",
+    "TDP (W)": "120",
+    "Memori didukung": "DDR5-5600",
+    "PCIe": "PCIe 5.0",
+    "Grafis terintegrasi": "AMD Radeon Graphics with 2.2 GHz base and maximum dynamic frequency"
+   }
   },
   {
    "id": "cpu-core-ultra-9-285k",
@@ -316,7 +471,22 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-core-ultra-9-285k.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Arrow Lake",
+    "Jumlah core": "24",
+    "Jumlah thread": "24",
+    "Clock dasar (GHz)": "3.7",
+    "Clock boost (GHz)": "5.7",
+    "Cache L3 (MB)": "36",
+    "Socket": "LGA 1851",
+    "TDP (W)": "125",
+    "Daya turbo maks (W)": "250",
+    "Memori didukung": "DDR5-6400",
+    "PCIe": "PCIe 5.0",
+    "Grafis terintegrasi": "Intel Graphics"
+   }
   },
   {
    "id": "cpu-core-ultra-7-265kf",
@@ -336,7 +506,18 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-core-ultra-7-265kf.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Arrow Lake",
+    "Jumlah core": "20",
+    "Jumlah thread": "20",
+    "Clock dasar (GHz)": "3.9",
+    "Clock boost (GHz)": "5.5",
+    "Socket": "LGA 1851",
+    "Memori didukung": "DDR5-6400",
+    "PCIe": "PCIe 5.0"
+   }
   },
   {
    "id": "cpu-core-ultra-5-245kf",
@@ -356,7 +537,21 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-core-ultra-5-245kf.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Arrow Lake",
+    "Jumlah core": "14",
+    "Jumlah thread": "14",
+    "Clock dasar (GHz)": "4.2",
+    "Clock boost (GHz)": "5.2",
+    "Cache L3 (MB)": "24",
+    "Socket": "LGA 1851",
+    "TDP (W)": "125",
+    "Daya turbo maks (W)": "159",
+    "Memori didukung": "DDR5-6400",
+    "PCIe": "PCIe 5.0"
+   }
   },
   {
    "id": "cpu-core-ultra-5-225f",
@@ -376,7 +571,21 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-core-ultra-5-225f.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Arrow Lake",
+    "Jumlah core": "10",
+    "Jumlah thread": "10",
+    "Clock dasar (GHz)": "3.3",
+    "Clock boost (GHz)": "4.9",
+    "Cache L3 (MB)": "20",
+    "Socket": "LGA 1851",
+    "TDP (W)": "65",
+    "Daya turbo maks (W)": "121",
+    "Memori didukung": "DDR5-6400",
+    "PCIe": "PCIe 5.0"
+   }
   },
   {
    "id": "cpu-core-ultra-5-225",
@@ -396,7 +605,22 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-core-ultra-5-225.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Arrow Lake",
+    "Jumlah core": "10",
+    "Jumlah thread": "10",
+    "Clock dasar (GHz)": "3.3",
+    "Clock boost (GHz)": "4.9",
+    "Cache L3 (MB)": "20",
+    "Socket": "LGA 1851",
+    "TDP (W)": "65",
+    "Daya turbo maks (W)": "121",
+    "Memori didukung": "DDR5-6400",
+    "PCIe": "PCIe 5.0",
+    "Grafis terintegrasi": "Intel Graphics"
+   }
   },
   {
    "id": "cpu-core-i7-14700k",
@@ -416,7 +640,22 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-core-i7-14700k.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Raptor Lake",
+    "Jumlah core": "20",
+    "Jumlah thread": "28",
+    "Clock dasar (GHz)": "3.4",
+    "Clock boost (GHz)": "5.6",
+    "Cache L3 (MB)": "33",
+    "Socket": "LGA 1700",
+    "TDP (W)": "125",
+    "Daya turbo maks (W)": "253",
+    "Memori didukung": "DDR5-5600",
+    "PCIe": "PCIe 5.0",
+    "Grafis terintegrasi": "Intel UHD Graphics 770"
+   }
   },
   {
    "id": "cpu-core-i7-14700kf",
@@ -436,7 +675,21 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-core-i7-14700kf.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Raptor Lake",
+    "Jumlah core": "20",
+    "Jumlah thread": "28",
+    "Clock dasar (GHz)": "3.4",
+    "Clock boost (GHz)": "5.6",
+    "Cache L3 (MB)": "33",
+    "Socket": "LGA 1700",
+    "TDP (W)": "125",
+    "Daya turbo maks (W)": "253",
+    "Memori didukung": "DDR5-5600",
+    "PCIe": "PCIe 5.0"
+   }
   },
   {
    "id": "cpu-core-i9-14900k",
@@ -456,7 +709,22 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-core-i9-14900k.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Raptor Lake",
+    "Jumlah core": "24",
+    "Jumlah thread": "32",
+    "Clock dasar (GHz)": "3.2",
+    "Clock boost (GHz)": "6.0",
+    "Cache L3 (MB)": "36",
+    "Socket": "LGA 1700",
+    "TDP (W)": "125",
+    "Daya turbo maks (W)": "253",
+    "Memori didukung": "DDR5-5600",
+    "PCIe": "PCIe 5.0",
+    "Grafis terintegrasi": "Intel UHD Graphics 770"
+   }
   },
   {
    "id": "cpu-core-i9-14900kf",
@@ -476,7 +744,21 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-core-i9-14900kf.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Raptor Lake",
+    "Jumlah core": "24",
+    "Jumlah thread": "32",
+    "Clock dasar (GHz)": "3.2",
+    "Clock boost (GHz)": "6.0",
+    "Cache L3 (MB)": "36",
+    "Socket": "LGA 1700",
+    "TDP (W)": "125",
+    "Daya turbo maks (W)": "253",
+    "Memori didukung": "DDR5-5600",
+    "PCIe": "PCIe 5.0"
+   }
   },
   {
    "id": "cpu-ryzen-9-7950x3d",
@@ -496,7 +778,21 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-ryzen-9-7950x3d.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Zen 4",
+    "Jumlah core": "16",
+    "Jumlah thread": "32",
+    "Clock dasar (GHz)": "4.2",
+    "Clock boost (GHz)": "5.7",
+    "Cache L3 (MB)": "128",
+    "Socket": "AM5",
+    "TDP (W)": "120",
+    "Memori didukung": "DDR5-5200",
+    "PCIe": "PCIe 5.0",
+    "Grafis terintegrasi": "AMD Radeon Graphics"
+   }
   },
   {
    "id": "cpu-ryzen-9-7950x",
@@ -516,7 +812,21 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-ryzen-9-7950x.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Zen 4",
+    "Jumlah core": "16",
+    "Jumlah thread": "32",
+    "Clock dasar (GHz)": "4.5",
+    "Clock boost (GHz)": "5.7",
+    "Cache L3 (MB)": "64",
+    "Socket": "AM5",
+    "TDP (W)": "170",
+    "Memori didukung": "DDR5-5200",
+    "PCIe": "PCIe 5.0",
+    "Grafis terintegrasi": "AMD Radeon Graphics"
+   }
   },
   {
    "id": "cpu-ryzen-9-7900x",
@@ -536,7 +846,20 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-ryzen-9-7900x.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Zen 4",
+    "Jumlah core": "12",
+    "Jumlah thread": "24",
+    "Clock dasar (GHz)": "4.7",
+    "Clock boost (GHz)": "5.6",
+    "Cache L3 (MB)": "64",
+    "Socket": "AM5",
+    "TDP (W)": "170",
+    "Memori didukung": "DDR5-5200",
+    "Grafis terintegrasi": "AMD Radeon Graphics"
+   }
   },
   {
    "id": "cpu-ryzen-9-7900",
@@ -556,7 +879,21 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-ryzen-9-7900.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Zen 4",
+    "Jumlah core": "12",
+    "Jumlah thread": "24",
+    "Clock dasar (GHz)": "3.7",
+    "Clock boost (GHz)": "5.4",
+    "Cache L3 (MB)": "64",
+    "Socket": "AM5",
+    "TDP (W)": "65",
+    "Memori didukung": "DDR5-5200",
+    "PCIe": "PCIe 5.0",
+    "Grafis terintegrasi": "AMD Radeon Graphics"
+   }
   },
   {
    "id": "cpu-ryzen-7-7800x3d",
@@ -576,7 +913,20 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-ryzen-7-7800x3d.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Zen 4",
+    "Jumlah core": "8",
+    "Jumlah thread": "16",
+    "Clock dasar (GHz)": "4.2",
+    "Cache L3 (MB)": "96",
+    "Socket": "AM5",
+    "TDP (W)": "120",
+    "Memori didukung": "DDR5-5200",
+    "PCIe": "PCIe 5.0",
+    "Grafis terintegrasi": "AMD Radeon Graphics"
+   }
   },
   {
    "id": "cpu-ryzen-7-7700x",
@@ -596,7 +946,21 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-ryzen-7-7700x.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Zen 4",
+    "Jumlah core": "8",
+    "Jumlah thread": "16",
+    "Clock dasar (GHz)": "4.5",
+    "Clock boost (GHz)": "5.4",
+    "Cache L3 (MB)": "32",
+    "Socket": "AM5",
+    "TDP (W)": "105",
+    "Memori didukung": "DDR5-5200",
+    "PCIe": "PCIe 5.0",
+    "Grafis terintegrasi": "AMD Radeon Graphics"
+   }
   },
   {
    "id": "cpu-ryzen-5-7600x",
@@ -616,7 +980,21 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-ryzen-5-7600x.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Zen 4",
+    "Jumlah core": "6",
+    "Jumlah thread": "12",
+    "Clock dasar (GHz)": "4.7",
+    "Clock boost (GHz)": "5.3",
+    "Cache L3 (MB)": "32",
+    "Socket": "AM5",
+    "TDP (W)": "105",
+    "Memori didukung": "DDR5-5200",
+    "PCIe": "PCIe 5.0",
+    "Grafis terintegrasi": "AMD Radeon Graphics"
+   }
   },
   {
    "id": "cpu-ryzen-5-7600",
@@ -636,7 +1014,21 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-ryzen-5-7600.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Zen 4",
+    "Jumlah core": "6",
+    "Jumlah thread": "12",
+    "Clock dasar (GHz)": "3.8",
+    "Clock boost (GHz)": "5.1",
+    "Cache L3 (MB)": "32",
+    "Socket": "AM5",
+    "TDP (W)": "65",
+    "Memori didukung": "DDR5-5200",
+    "PCIe": "PCIe 5.0",
+    "Grafis terintegrasi": "AMD Radeon Graphics"
+   }
   },
   {
    "id": "cpu-ryzen-7-8700g",
@@ -656,7 +1048,21 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-ryzen-7-8700g.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Zen 4",
+    "Jumlah core": "8",
+    "Jumlah thread": "16",
+    "Clock dasar (GHz)": "4.2",
+    "Clock boost (GHz)": "5.1",
+    "Cache L3 (MB)": "16",
+    "Socket": "AM5",
+    "TDP (W)": "65",
+    "Memori didukung": "DDR5-5200",
+    "PCIe": "PCIe 4.0",
+    "Grafis terintegrasi": "AMD Radeon 780M"
+   }
   },
   {
    "id": "cpu-ryzen-5-8600g",
@@ -676,7 +1082,20 @@
    "hargaEur": 226.9,
    "imageAsset": "assets/images/komponen/cpu-ryzen-5-8600g.jpg",
    "hargaUrl": "https://viraindo.com/proc.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Arsitektur": "Zen 4",
+    "Jumlah core": "6",
+    "Jumlah thread": "12",
+    "Clock dasar (GHz)": "4.3",
+    "Cache L3 (MB)": "16",
+    "Socket": "AM5",
+    "TDP (W)": "65",
+    "Memori didukung": "DDR5-5200",
+    "PCIe": "PCIe 4.0",
+    "Grafis terintegrasi": "AMD Radeon 760M"
+   }
   },
   {
    "id": "gpu-rog-astral-rtx-5080-oc",
@@ -693,7 +1112,15 @@
    "hargaEur": 255.4,
    "imageAsset": "assets/images/komponen/gpu-rog-astral-rtx-5080-oc.jpg",
    "hargaUrl": "https://viraindo.com/vga.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "VRAM (GB)": "16",
+    "Jenis VRAM": "GDDR7",
+    "Bus memori (bit)": "256",
+    "Clock boost (MHz)": "2790",
+    "Panjang (mm)": "357.6"
+   }
   },
   {
    "id": "gpu-rog-astral-geforce-rtx-5090-32gb-gddr7-oc",
@@ -710,7 +1137,15 @@
    "hargaEur": 255.4,
    "imageAsset": "assets/images/komponen/gpu-rog-astral-geforce-rtx-5090-32gb-gddr7-oc.jpg",
    "hargaUrl": "https://viraindo.com/vga.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "VRAM (GB)": "32",
+    "Jenis VRAM": "GDDR7",
+    "Bus memori (bit)": "512",
+    "Clock boost (MHz)": "2610",
+    "Panjang (mm)": "357.6"
+   }
   },
   {
    "id": "gpu-prime-geforce-rtx-5070-12gb-gddr7-oc-editi",
@@ -727,7 +1162,16 @@
    "hargaEur": 255.4,
    "imageAsset": "assets/images/komponen/gpu-prime-geforce-rtx-5070-12gb-gddr7-oc-editi.jpg",
    "hargaUrl": "https://viraindo.com/vga.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "VRAM (GB)": "12",
+    "Jenis VRAM": "GDDR7",
+    "Bus memori (bit)": "192",
+    "Clock boost (MHz)": "2587",
+    "PCIe": "PCIe 5.0",
+    "Panjang (mm)": "304.0"
+   }
   },
   {
    "id": "gpu-tuf-gaming-geforce-rtx-5060-ti-8gb-gddr7-o",
@@ -744,7 +1188,16 @@
    "hargaEur": 255.4,
    "imageAsset": "assets/images/komponen/gpu-tuf-gaming-geforce-rtx-5060-ti-8gb-gddr7-o.jpg",
    "hargaUrl": "https://viraindo.com/vga.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "VRAM (GB)": "8",
+    "Jenis VRAM": "GDDR7",
+    "Bus memori (bit)": "128",
+    "Clock boost (MHz)": "2692",
+    "PCIe": "PCIe 5.0",
+    "Panjang (mm)": "302.0"
+   }
   },
   {
    "id": "gpu-dual-geforce-rtx-5060-ti-8gb-gddr7-oc-edit",
@@ -761,7 +1214,16 @@
    "hargaEur": 255.4,
    "imageAsset": "assets/images/komponen/gpu-dual-geforce-rtx-5060-ti-8gb-gddr7-oc-edit.jpg",
    "hargaUrl": "https://viraindo.com/vga.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "VRAM (GB)": "8",
+    "Jenis VRAM": "GDDR7",
+    "Bus memori (bit)": "128",
+    "Clock boost (MHz)": "2632",
+    "PCIe": "PCIe 5.0",
+    "Panjang (mm)": "229.0"
+   }
   },
   {
    "id": "gpu-dual-geforce-rtx-5060-8gb-gddr7-oc-edition",
@@ -778,7 +1240,16 @@
    "hargaEur": 255.4,
    "imageAsset": "assets/images/komponen/gpu-dual-geforce-rtx-5060-8gb-gddr7-oc-edition.jpg",
    "hargaUrl": "https://viraindo.com/vga.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "VRAM (GB)": "8",
+    "Jenis VRAM": "GDDR7",
+    "Bus memori (bit)": "128",
+    "Clock boost (MHz)": "2565",
+    "PCIe": "PCIe 5.0",
+    "Panjang (mm)": "228.0"
+   }
   },
   {
    "id": "gpu-dual-geforce-rtx-5050-8gb-gddr6",
@@ -795,7 +1266,16 @@
    "hargaEur": 255.4,
    "imageAsset": "assets/images/komponen/gpu-dual-geforce-rtx-5050-8gb-gddr6.jpg",
    "hargaUrl": "https://viraindo.com/vga.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "VRAM (GB)": "8",
+    "Jenis VRAM": "GDDR6",
+    "Bus memori (bit)": "128",
+    "Clock boost (MHz)": "2602",
+    "PCIe": "PCIe 5.0",
+    "Panjang (mm)": "203.0"
+   }
   },
   {
    "id": "gpu-prime-geforce-rtx-5050-8gb-gddr6-oc-editio",
@@ -812,7 +1292,16 @@
    "hargaEur": 255.4,
    "imageAsset": "assets/images/komponen/gpu-prime-geforce-rtx-5050-8gb-gddr6-oc-editio.jpg",
    "hargaUrl": "https://viraindo.com/vga.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "VRAM (GB)": "8",
+    "Jenis VRAM": "GDDR6",
+    "Bus memori (bit)": "128",
+    "Clock boost (MHz)": "2707",
+    "PCIe": "PCIe 5.0",
+    "Panjang (mm)": "268.3"
+   }
   },
   {
    "id": "gpu-pulse-radeon-rx-9070-xt-16gb-11348-03-20g",
@@ -829,7 +1318,18 @@
    "hargaEur": 255.4,
    "imageAsset": "assets/images/komponen/gpu-pulse-radeon-rx-9070-xt-16gb-11348-03-20g.jpg",
    "hargaUrl": "https://viraindo.com/vga.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "VRAM (GB)": "16",
+    "Bus memori (bit)": "256",
+    "Jenis VRAM": "GDDR6",
+    "Clock boost (MHz)": "2970",
+    "PCIe": "PCIe 5.0",
+    "Panjang (mm)": "320.0",
+    "Port keluaran": "2x HDMI®",
+    "Arsitektur": "RDNA 4"
+   }
   },
   {
    "id": "gpu-challenger-radeon-rx-9070-16gb-rx9070-cl-1",
@@ -846,7 +1346,12 @@
    "hargaEur": 255.4,
    "imageAsset": "assets/images/komponen/gpu-challenger-radeon-rx-9070-16gb-rx9070-cl-1.jpg",
    "hargaUrl": "https://viraindo.com/vga.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Bus memori (bit)": "256",
+    "Clock boost (MHz)": "2520"
+   }
   },
   {
    "id": "gpu-pulse-radeon-rx-9070-gre-oc-12gb-11354-01",
@@ -863,7 +1368,18 @@
    "hargaEur": 255.4,
    "imageAsset": "assets/images/komponen/gpu-pulse-radeon-rx-9070-gre-oc-12gb-11354-01.jpg",
    "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=SPVGAATI062X",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Habis",
+   "spesifikasi": {
+    "VRAM (GB)": "12",
+    "Bus memori (bit)": "192",
+    "Jenis VRAM": "GDDR6",
+    "Clock boost (MHz)": "2920",
+    "PCIe": "PCIe 5.0",
+    "Panjang (mm)": "280.0",
+    "Port keluaran": "2x HDMI® 2.1b",
+    "Arsitektur": "RDNA 4"
+   }
   },
   {
    "id": "gpu-pulse-radeon-rx-9060-xt-oc-8gb-11350-04-20",
@@ -880,7 +1396,18 @@
    "hargaEur": 255.4,
    "imageAsset": "assets/images/komponen/gpu-pulse-radeon-rx-9060-xt-oc-8gb-11350-04-20.jpg",
    "hargaUrl": "https://viraindo.com/vga.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "VRAM (GB)": "8",
+    "Bus memori (bit)": "128",
+    "Jenis VRAM": "GDDR6",
+    "Clock boost (MHz)": "3290",
+    "PCIe": "PCIe 5.0",
+    "Panjang (mm)": "244.0",
+    "Port keluaran": "2x HDMI®",
+    "Arsitektur": "RDNA 4"
+   }
   },
   {
    "id": "gpu-pulse-radeon-rx-7800-xt-16gb-11330-02-20g",
@@ -897,7 +1424,18 @@
    "hargaEur": 255.4,
    "imageAsset": "assets/images/komponen/gpu-pulse-radeon-rx-7800-xt-16gb-11330-02-20g.jpg",
    "hargaUrl": "https://viraindo.com/vga.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "VRAM (GB)": "16",
+    "Bus memori (bit)": "256",
+    "Jenis VRAM": "GDDR6",
+    "Clock boost (MHz)": "2430",
+    "PCIe": "PCIe 4.0",
+    "Panjang (mm)": "280.0",
+    "Port keluaran": "2x HDMI",
+    "Arsitektur": "RDNA 3"
+   }
   },
   {
    "id": "gpu-challenger-radeon-rx-7600-oc-8gb-rx7600-cl",
@@ -914,7 +1452,11 @@
    "hargaEur": 255.4,
    "imageAsset": "assets/images/komponen/gpu-challenger-radeon-rx-7600-oc-8gb-rx7600-cl.jpg",
    "hargaUrl": "https://viraindo.com/vga.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Clock boost (MHz)": "2695"
+   }
   },
   {
    "id": "gpu-challenger-intel-arc-b580-oc-12gb-b580-cl",
@@ -931,7 +1473,16 @@
    "hargaEur": 255.4,
    "imageAsset": "assets/images/komponen/gpu-challenger-intel-arc-b580-oc-12gb-b580-cl.jpg",
    "hargaUrl": "https://viraindo.com/vga.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "VRAM (GB)": "12",
+    "Bus memori (bit)": "192",
+    "Jenis VRAM": "GDDR6",
+    "Clock boost (MHz)": "2740",
+    "Port keluaran": "1x HDMI™ 2.1a",
+    "Arsitektur": "Xe2-HPG"
+   }
   },
   {
    "id": "gpu-challenger-intel-arc-b570-oc-10gb-b570-cl",
@@ -948,7 +1499,16 @@
    "hargaEur": 255.4,
    "imageAsset": "assets/images/komponen/gpu-challenger-intel-arc-b570-oc-10gb-b570-cl.jpg",
    "hargaUrl": "https://viraindo.com/vga.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "VRAM (GB)": "10",
+    "Bus memori (bit)": "160",
+    "Jenis VRAM": "GDDR6",
+    "Clock boost (MHz)": "2600",
+    "Port keluaran": "1x HDMI™ 2.1a",
+    "Arsitektur": "Xe2-HPG"
+   }
   },
   {
    "id": "gpu-radeon-rx-590",
@@ -964,7 +1524,12 @@
    "hargaEur": 255.4,
    "imageAsset": "assets/images/komponen/gpu-radeon-rx-590.jpg",
    "hargaUrl": "https://viraindo.com/vga.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Bus memori (bit)": "256",
+    "PCIe": "PCIe 3.0"
+   }
   },
   {
    "id": "mb-b650-tomahawk-wifi",
@@ -984,7 +1549,20 @@
    "hargaEur": 134.9,
    "imageAsset": "assets/images/komponen/mb-b650-tomahawk-wifi.jpg",
    "hargaUrl": "https://viraindo.com/motherboard.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Chipset": "AMD B650",
+    "Socket": "AM5",
+    "Tipe memori": "DDR5",
+    "Slot memori": "4",
+    "Memori maks (GB)": "256",
+    "Kecepatan memori maks (MT/s)": "7600",
+    "Slot M.2": "3",
+    "Generasi PCIe": "PCIe 4.0",
+    "Chip LAN": "Realtek RTL8125BG 2.5Gbps LAN",
+    "Wi-Fi": "Wi-Fi 6E"
+   }
   },
   {
    "id": "mb-rog-crosshair-x870e-hero",
@@ -1004,7 +1582,19 @@
    "hargaEur": 134.9,
    "imageAsset": "assets/images/komponen/mb-rog-crosshair-x870e-hero.jpg",
    "hargaUrl": "https://viraindo.com/motherboard.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Chipset": "AMD X870E",
+    "Socket": "AM5",
+    "Tipe memori": "DDR5",
+    "Memori maks (GB)": "256",
+    "Slot memori": "4",
+    "Slot M.2": "5",
+    "Generasi PCIe": "PCIe 5.0",
+    "Chip LAN": "1 x Intel 2.5Gb Ethernet",
+    "Wi-Fi": "Wi-Fi 7"
+   }
   },
   {
    "id": "mb-z890-tomahawk-wifi",
@@ -1024,7 +1614,19 @@
    "hargaEur": 134.9,
    "imageAsset": "assets/images/komponen/mb-z890-tomahawk-wifi.jpg",
    "hargaUrl": "https://viraindo.com/motherboard.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Chipset": "INTEL Z890",
+    "Socket": "LGA 1851",
+    "Tipe memori": "DDR5",
+    "Slot memori": "4",
+    "Kecepatan memori maks (MT/s)": "9200",
+    "Memori maks (GB)": "256",
+    "Slot M.2": "4",
+    "Generasi PCIe": "PCIe 5.0",
+    "Chip LAN": "Intel Killer E5000B 5Gbps LAN"
+   }
   },
   {
    "id": "mb-b860-pro-rs",
@@ -1044,7 +1646,17 @@
    "hargaEur": 134.9,
    "imageAsset": "assets/images/komponen/mb-b860-pro-rs.jpg",
    "hargaUrl": "https://viraindo.com/motherboard.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Chipset": "Intel B860",
+    "Socket": "LGA 1851",
+    "Faktor bentuk": "- ATX Form Factor: 12.0-in x 9.6-in, 30.5 cm x 24.4 cm",
+    "Tipe memori": "DDR5",
+    "Slot M.2": "1",
+    "Generasi PCIe": "PCIe 5.0",
+    "Chip LAN": "- 2.5 Gigabit LAN 10/100/1000/2500 Mb/s"
+   }
   },
   {
    "id": "mb-b860m-x-gen5-wifi",
@@ -1064,7 +1676,18 @@
    "hargaEur": 134.9,
    "imageAsset": "assets/images/komponen/mb-b860m-x-gen5-wifi.jpg",
    "hargaUrl": "https://viraindo.com/motherboard.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Chipset": "Intel B860",
+    "Socket": "LGA 1851",
+    "Faktor bentuk": "- Micro ATX Form Factor: 9.6-in x 8.6-in, 24.4 cm x 21.8 cm",
+    "Tipe memori": "DDR5",
+    "Slot M.2": "1",
+    "Generasi PCIe": "PCIe 5.0",
+    "Chip LAN": "- 2.5 Gigabit LAN 10/100/1000/2500 Mb/s",
+    "Wi-Fi": "- 802.11axe Wi-Fi 6E Module"
+   }
   },
   {
    "id": "mb-b860i-wifi",
@@ -1084,7 +1707,17 @@
    "hargaEur": 134.9,
    "imageAsset": "assets/images/komponen/mb-b860i-wifi.jpg",
    "hargaUrl": "https://viraindo.com/motherboard.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Chipset": "Intel B860",
+    "Socket": "LGA 1851",
+    "Faktor bentuk": "- Mini-ITX Form Factor: 6.7-in x 6.7-in, 17.0 cm x 17.0 cm",
+    "Tipe memori": "DDR5",
+    "Generasi PCIe": "PCIe 5.0",
+    "Chip LAN": "1 x 2.5 Gigabit LAN 10/100/1000/2500 Mb/s (Dragon RTL8125BG)",
+    "Wi-Fi": "- 802.11axe Wi-Fi 6E Module"
+   }
   },
   {
    "id": "mb-rog-strix-b860-i-gaming-wifi",
@@ -1104,7 +1737,18 @@
    "hargaEur": 134.9,
    "imageAsset": "assets/images/komponen/mb-rog-strix-b860-i-gaming-wifi.jpg",
    "hargaUrl": "https://viraindo.com/motherboard.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Chipset": "Intel B860",
+    "Tipe memori": "DDR5",
+    "Memori maks (GB)": "128",
+    "Slot memori": "2",
+    "Slot M.2": "2",
+    "Generasi PCIe": "PCIe 5.0",
+    "Chip LAN": "1 x Intel 2.5Gb Ethernet",
+    "Wi-Fi": "Wi-Fi 7"
+   }
   },
   {
    "id": "mb-prime-z890-p-wifi",
@@ -1124,7 +1768,20 @@
    "hargaEur": 134.9,
    "imageAsset": "assets/images/komponen/mb-prime-z890-p-wifi.jpg",
    "hargaUrl": "https://viraindo.com/motherboard.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Chipset": "Intel Z890",
+    "Socket": "LGA 1851",
+    "Faktor bentuk": "ATX Form Factor",
+    "Tipe memori": "DDR5",
+    "Memori maks (GB)": "256",
+    "Slot memori": "4",
+    "Slot M.2": "4",
+    "Generasi PCIe": "PCIe 5.0",
+    "Chip LAN": "1 x Realtek 2.5Gb Ethernet",
+    "Wi-Fi": "Wi-Fi 7"
+   }
   },
   {
    "id": "mb-tuf-gaming-x870-plus-wifi",
@@ -1144,7 +1801,20 @@
    "hargaEur": 134.9,
    "imageAsset": "assets/images/komponen/mb-tuf-gaming-x870-plus-wifi.jpg",
    "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=ASUMBAAM5027X",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Habis",
+   "spesifikasi": {
+    "Chipset": "AMD X870",
+    "Socket": "AM5",
+    "Faktor bentuk": "ATX Form Factor",
+    "Tipe memori": "DDR5",
+    "Memori maks (GB)": "256",
+    "Slot memori": "4",
+    "Slot M.2": "4",
+    "Generasi PCIe": "PCIe 5.0",
+    "Chip LAN": "1 x Realtek 2.5Gb Ethernet",
+    "Wi-Fi": "Wi-Fi 7"
+   }
   },
   {
    "id": "mb-tuf-gaming-b850-plus-wifi",
@@ -1164,7 +1834,20 @@
    "hargaEur": 134.9,
    "imageAsset": "assets/images/komponen/mb-tuf-gaming-b850-plus-wifi.jpg",
    "hargaUrl": "https://viraindo.com/motherboard.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Chipset": "AMD B850",
+    "Socket": "AM5",
+    "Faktor bentuk": "ATX Form Factor",
+    "Tipe memori": "DDR5",
+    "Memori maks (GB)": "256",
+    "Slot memori": "4",
+    "Slot M.2": "3",
+    "Generasi PCIe": "PCIe 5.0",
+    "Chip LAN": "1 x Realtek 2.5Gb Ethernet",
+    "Wi-Fi": "Wi-Fi 7"
+   }
   },
   {
    "id": "mb-rog-strix-b850-i-gaming-wifi",
@@ -1184,7 +1867,19 @@
    "hargaEur": 134.9,
    "imageAsset": "assets/images/komponen/mb-rog-strix-b850-i-gaming-wifi.jpg",
    "hargaUrl": "https://viraindo.com/motherboard.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Chipset": "AMD B850",
+    "Socket": "AM5",
+    "Tipe memori": "DDR5",
+    "Memori maks (GB)": "128",
+    "Slot memori": "2",
+    "Slot M.2": "2",
+    "Generasi PCIe": "PCIe 5.0",
+    "Chip LAN": "1 x Intel 2.5Gb Ethernet",
+    "Wi-Fi": "Wi-Fi 7"
+   }
   },
   {
    "id": "mb-rog-strix-b650-a-gaming-wifi",
@@ -1204,7 +1899,19 @@
    "hargaEur": 134.9,
    "imageAsset": "assets/images/komponen/mb-rog-strix-b650-a-gaming-wifi.jpg",
    "hargaUrl": "https://viraindo.com/motherboard.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Chipset": "AMD B650",
+    "Socket": "AM5",
+    "Slot memori": "4",
+    "Kecepatan memori maks (MT/s)": "7600",
+    "Memori maks (GB)": "192",
+    "Slot M.2": "3",
+    "Generasi PCIe": "PCIe 4.0",
+    "Chip LAN": "1 x Intel 2.5Gb Ethernet",
+    "Wi-Fi": "Wi-Fi 6E"
+   }
   },
   {
    "id": "mb-x670etmahawifi",
@@ -1223,7 +1930,16 @@
    "hargaEur": 134.9,
    "imageAsset": "assets/images/komponen/mb-x670etmahawifi.jpg",
    "hargaUrl": "https://viraindo.com/motherboard.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Chipset": "AMD X670E",
+    "Faktor bentuk": "ATX",
+    "Kecepatan memori maks (MT/s)": "5600",
+    "Generasi PCIe": "PCIe 5.0",
+    "Chip LAN": "1 x 2.5 Gb/s",
+    "Wi-Fi": "Wi-Fi 6E"
+   }
   },
   {
    "id": "mb-prime-x670-p",
@@ -1242,7 +1958,16 @@
    "hargaEur": 134.9,
    "imageAsset": "assets/images/komponen/mb-prime-x670-p.jpg",
    "hargaUrl": "https://viraindo.com/motherboard.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Chipset": "AMD X670",
+    "Faktor bentuk": "ATX",
+    "Kecepatan memori maks (MT/s)": "6000",
+    "Slot M.2": "3",
+    "Generasi PCIe": "PCIe 5.0",
+    "Chip LAN": "1 x 2.5 Gb/s"
+   }
   },
   {
    "id": "ram-trident-z5-neo-32gb-2x16gb-ddr5-6000-cl30",
@@ -1260,7 +1985,17 @@
    "hargaEur": 77.54,
    "imageAsset": "assets/images/komponen/ram-trident-z5-neo-32gb-2x16gb-ddr5-6000-cl30.jpg",
    "hargaUrl": "https://viraindo.com/memory.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Tipe memori": "DDR5",
+    "Konfigurasi kit": "2x16GB",
+    "Kapasitas (GB)": "32",
+    "Kecepatan (MT/s)": "6000",
+    "CAS latency": "30",
+    "Tegangan (V)": "1.35",
+    "Pencahayaan RGB": "False"
+   }
   },
   {
    "id": "ram-trident-z5-neo-64gb-2x32gb-ddr5-6000-cl30",
@@ -1278,7 +2013,17 @@
    "hargaEur": 77.54,
    "imageAsset": "assets/images/komponen/ram-trident-z5-neo-64gb-2x32gb-ddr5-6000-cl30.jpg",
    "hargaUrl": "https://viraindo.com/memory.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Tipe memori": "DDR5",
+    "Konfigurasi kit": "2x32GB",
+    "Kapasitas (GB)": "64",
+    "Kecepatan (MT/s)": "6000",
+    "CAS latency": "30",
+    "Tegangan (V)": "1.4",
+    "Pencahayaan RGB": "False"
+   }
   },
   {
    "id": "ram-vengeance-ddr5-32gb-2x16gb-6000mt-s-cl36-c",
@@ -1296,7 +2041,17 @@
    "hargaEur": 77.54,
    "imageAsset": "assets/images/komponen/ram-vengeance-ddr5-32gb-2x16gb-6000mt-s-cl36-c.jpg",
    "hargaUrl": "https://viraindo.com/memory.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Tipe memori": "DDR5",
+    "Konfigurasi kit": "2x16GB",
+    "Kapasitas (GB)": "32",
+    "Kecepatan (MT/s)": "6000",
+    "CAS latency": "36",
+    "Tegangan (V)": "1.35",
+    "Pencahayaan RGB": "False"
+   }
   },
   {
    "id": "ram-flare-x5-ddr5-32gb-2x16gb-6000mt-s-cl36-f5",
@@ -1314,7 +2069,17 @@
    "hargaEur": 77.54,
    "imageAsset": "assets/images/komponen/ram-flare-x5-ddr5-32gb-2x16gb-6000mt-s-cl36-f5.jpg",
    "hargaUrl": "https://viraindo.com/memory.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Tipe memori": "DDR5",
+    "Konfigurasi kit": "2x16GB",
+    "Kapasitas (GB)": "32",
+    "Kecepatan (MT/s)": "6000",
+    "CAS latency": "36",
+    "Tegangan (V)": "1.35",
+    "Pencahayaan RGB": "False"
+   }
   },
   {
    "id": "ram-t-force-delta-rgb-ddr5-32gb-2x16gb-6000mt",
@@ -1332,7 +2097,16 @@
    "hargaEur": 77.54,
    "imageAsset": "assets/images/komponen/ram-t-force-delta-rgb-ddr5-32gb-2x16gb-6000mt.jpg",
    "hargaUrl": "https://viraindo.com/memory.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Tipe memori": "DDR5",
+    "Konfigurasi kit": "2x16GB",
+    "Kapasitas (GB)": "32",
+    "Kecepatan (MT/s)": "6000",
+    "CAS latency": "30",
+    "Pencahayaan RGB": "True"
+   }
   },
   {
    "id": "ram-trident-z5-neo-rgb-ddr5-64gb-2x32gb-6000mt",
@@ -1350,7 +2124,17 @@
    "hargaEur": 77.54,
    "imageAsset": "assets/images/komponen/ram-trident-z5-neo-rgb-ddr5-64gb-2x32gb-6000mt.jpg",
    "hargaUrl": "https://viraindo.com/memory.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Tipe memori": "DDR5",
+    "Konfigurasi kit": "2x32GB",
+    "Kapasitas (GB)": "64",
+    "Kecepatan (MT/s)": "6000",
+    "CAS latency": "36",
+    "Tegangan (V)": "1.35",
+    "Pencahayaan RGB": "True"
+   }
   },
   {
    "id": "ram-flare-x5-ddr5-64gb-2x32gb-6000mt-s-cl30-f5",
@@ -1368,7 +2152,17 @@
    "hargaEur": 77.54,
    "imageAsset": "assets/images/komponen/ram-flare-x5-ddr5-64gb-2x32gb-6000mt-s-cl30-f5.jpg",
    "hargaUrl": "https://viraindo.com/memory.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Tipe memori": "DDR5",
+    "Konfigurasi kit": "2x32GB",
+    "Kapasitas (GB)": "64",
+    "Kecepatan (MT/s)": "6000",
+    "CAS latency": "30",
+    "Tegangan (V)": "1.4",
+    "Pencahayaan RGB": "False"
+   }
   },
   {
    "id": "ram-trident-z5-rgb-ddr5-96gb-2x48gb-6400mt-s-c",
@@ -1386,7 +2180,17 @@
    "hargaEur": 77.54,
    "imageAsset": "assets/images/komponen/ram-trident-z5-rgb-ddr5-96gb-2x48gb-6400mt-s-c.jpg",
    "hargaUrl": "https://viraindo.com/memory.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Tipe memori": "DDR5",
+    "Konfigurasi kit": "2x48GB",
+    "Kapasitas (GB)": "96",
+    "Kecepatan (MT/s)": "6400",
+    "CAS latency": "32",
+    "Tegangan (V)": "1.35",
+    "Pencahayaan RGB": "True"
+   }
   },
   {
    "id": "ram-trident-z5-neo-rgb-ddr5-96gb-2x48gb-6000mt",
@@ -1404,7 +2208,16 @@
    "hargaEur": 77.54,
    "imageAsset": "assets/images/komponen/ram-trident-z5-neo-rgb-ddr5-96gb-2x48gb-6000mt.jpg",
    "hargaUrl": "https://viraindo.com/memory.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Tipe memori": "DDR5",
+    "Konfigurasi kit": "2x48GB",
+    "Kapasitas (GB)": "96",
+    "Kecepatan (MT/s)": "6000",
+    "CAS latency": "28",
+    "Pencahayaan RGB": "True"
+   }
   },
   {
    "id": "ram-trident-z5-neo-rgb-ddr5-128gb-2x64gb-6000m",
@@ -1422,7 +2235,16 @@
    "hargaEur": 77.54,
    "imageAsset": "assets/images/komponen/ram-trident-z5-neo-rgb-ddr5-128gb-2x64gb-6000m.jpg",
    "hargaUrl": "https://viraindo.com/memory.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Tipe memori": "DDR5",
+    "Konfigurasi kit": "2x64GB",
+    "Kapasitas (GB)": "128",
+    "Kecepatan (MT/s)": "6000",
+    "CAS latency": "36",
+    "Pencahayaan RGB": "True"
+   }
   },
   {
    "id": "ram-ax5u7200c3416g-dclarwh",
@@ -1439,7 +2261,17 @@
    "hargaEur": 77.54,
    "imageAsset": "assets/images/komponen/ram-ax5u7200c3416g-dclarwh.jpg",
    "hargaUrl": "https://viraindo.com/memory.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Tipe memori": "DDR5",
+    "Konfigurasi kit": "2x16GB",
+    "Kapasitas (GB)": "32",
+    "Kecepatan (MT/s)": "7200",
+    "CAS latency": "34",
+    "Tegangan (V)": "1.4",
+    "Pencahayaan RGB": "False"
+   }
   },
   {
    "id": "ram-ax5u7200c3416g-dclarbk",
@@ -1456,7 +2288,16 @@
    "hargaEur": 77.54,
    "imageAsset": "assets/images/komponen/ram-ax5u7200c3416g-dclarbk.jpg",
    "hargaUrl": "https://viraindo.com/memory.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Tipe memori": "DDR5",
+    "Konfigurasi kit": "2x16GB",
+    "Kapasitas (GB)": "32",
+    "CAS latency": "34",
+    "Tegangan (V)": "1.4",
+    "Pencahayaan RGB": "False"
+   }
   },
   {
    "id": "storage-black-sn850x-2tb",
@@ -1473,7 +2314,12 @@
    "hargaEur": 97.64,
    "imageAsset": "assets/images/komponen/storage-black-sn850x-2tb.jpg",
    "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=WDSSDIM20045X",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Kapasitas (GB)": "2000",
+    "Jenis NAND": "TLC"
+   }
   },
   {
    "id": "storage-t705-2tb",
@@ -1490,7 +2336,12 @@
    "hargaEur": 97.64,
    "imageAsset": "assets/images/komponen/storage-t705-2tb.jpg",
    "hargaUrl": "https://viraindo.com/storage.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Kapasitas (GB)": "2000",
+    "Jenis NAND": "TLC"
+   }
   },
   {
    "id": "storage-black-sn850x-4tb",
@@ -1507,7 +2358,12 @@
    "hargaEur": 97.64,
    "imageAsset": "assets/images/komponen/storage-black-sn850x-4tb.jpg",
    "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=WDSSDIM20046X",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Kapasitas (GB)": "4000",
+    "Jenis NAND": "TLC"
+   }
   },
   {
    "id": "storage-9100-pro-1tb",
@@ -1524,7 +2380,17 @@
    "hargaEur": 97.64,
    "imageAsset": "assets/images/komponen/storage-9100-pro-1tb.jpg",
    "hargaUrl": "https://viraindo.com/storage.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Kapasitas (GB)": "1000",
+    "Antarmuka": "PCIe 5.0 x4, NVMe 2.0",
+    "Faktor bentuk": "M.2 (2280)",
+    "Jenis NAND": "V-NAND",
+    "Baca (MB/s)": "14700",
+    "Tulis (MB/s)": "13300",
+    "Ketahanan (TBW)": "600"
+   }
   },
   {
    "id": "storage-9100-pro-2tb",
@@ -1541,7 +2407,17 @@
    "hargaEur": 97.64,
    "imageAsset": "assets/images/komponen/storage-9100-pro-2tb.jpg",
    "hargaUrl": "https://viraindo.com/storage.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Kapasitas (GB)": "2000",
+    "Antarmuka": "PCIe 5.0 x4, NVMe 2.0",
+    "Faktor bentuk": "M.2 (2280)",
+    "Jenis NAND": "V-NAND",
+    "Baca (MB/s)": "14700",
+    "Tulis (MB/s)": "13400",
+    "Ketahanan (TBW)": "1200"
+   }
   },
   {
    "id": "storage-9100-pro-4tb",
@@ -1558,7 +2434,17 @@
    "hargaEur": 97.64,
    "imageAsset": "assets/images/komponen/storage-9100-pro-4tb.jpg",
    "hargaUrl": "https://viraindo.com/storage.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Kapasitas (GB)": "4000",
+    "Antarmuka": "PCIe 5.0 x4, NVMe 2.0",
+    "Faktor bentuk": "M.2 (2280)",
+    "Jenis NAND": "V-NAND",
+    "Baca (MB/s)": "14800",
+    "Tulis (MB/s)": "13400",
+    "Ketahanan (TBW)": "2400"
+   }
   },
   {
    "id": "storage-990-pro-1tb",
@@ -1575,7 +2461,16 @@
    "hargaEur": 97.64,
    "imageAsset": "assets/images/komponen/storage-990-pro-1tb.jpg",
    "hargaUrl": "https://viraindo.com/storage.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Kapasitas (GB)": "1000",
+    "Faktor bentuk": "M.2 (2280)",
+    "Jenis NAND": "V-NAND",
+    "Baca (MB/s)": "7450",
+    "Tulis (MB/s)": "6900",
+    "Ketahanan (TBW)": "600"
+   }
   },
   {
    "id": "storage-990-pro-4tb",
@@ -1592,7 +2487,13 @@
    "hargaEur": 97.64,
    "imageAsset": "assets/images/komponen/storage-990-pro-4tb.jpg",
    "hargaUrl": "https://viraindo.com/storage.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Kapasitas (GB)": "4000",
+    "Faktor bentuk": "M.2 (2280)",
+    "Jenis NAND": "V-NAND"
+   }
   },
   {
    "id": "storage-990-evo-plus-4tb",
@@ -1609,7 +2510,15 @@
    "hargaEur": 97.64,
    "imageAsset": "assets/images/komponen/storage-990-evo-plus-4tb.jpg",
    "hargaUrl": "https://viraindo.com/storage.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Kapasitas (GB)": "4000",
+    "Antarmuka": "PCIe 4.0 NVMe M.2 SSD",
+    "Faktor bentuk": "M.2 (2280)",
+    "Controller": "In-House Controller",
+    "Jenis NAND": "TLC"
+   }
   },
   {
    "id": "storage-870-evo-2tb",
@@ -1626,7 +2535,16 @@
    "hargaEur": 97.64,
    "imageAsset": "assets/images/komponen/storage-870-evo-2tb.jpg",
    "hargaUrl": "https://viraindo.com/storage.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Kapasitas (GB)": "2000",
+    "Antarmuka": "SATA 6 Gb/s Interface, compatible with SATA 3 Gb/s & SATA 1.5 Gb/s interface",
+    "Faktor bentuk": "2.5 inch",
+    "Controller": "Samsung MKX Controller",
+    "Jenis NAND": "V-NAND",
+    "Baca (MB/s)": "560"
+   }
   },
   {
    "id": "storage-wd-black-sn8100-2tb",
@@ -1643,7 +2561,13 @@
    "hargaEur": 97.64,
    "imageAsset": "assets/images/komponen/storage-wd-black-sn8100-2tb.jpg",
    "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=WDSSDIM20072X",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Kapasitas (GB)": "2000",
+    "Faktor bentuk": "M.2 2280",
+    "Jenis NAND": "TLC"
+   }
   },
   {
    "id": "storage-wd-black-sn8100-4tb",
@@ -1660,7 +2584,13 @@
    "hargaEur": 97.64,
    "imageAsset": "assets/images/komponen/storage-wd-black-sn8100-4tb.jpg",
    "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=WDSSDIM20073X",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Kapasitas (GB)": "4000",
+    "Faktor bentuk": "M.2 2280",
+    "Jenis NAND": "TLC"
+   }
   },
   {
    "id": "storage-wd-black-sn850x-8tb",
@@ -1677,7 +2607,13 @@
    "hargaEur": 97.64,
    "imageAsset": "assets/images/komponen/storage-wd-black-sn850x-8tb.jpg",
    "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=WDSSDIM20079X",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Habis",
+   "spesifikasi": {
+    "Kapasitas (GB)": "8000",
+    "Faktor bentuk": "M.2 2280",
+    "Jenis NAND": "TLC"
+   }
   },
   {
    "id": "storage-wd-black-sn7100-1tb",
@@ -1694,7 +2630,11 @@
    "hargaEur": 97.64,
    "imageAsset": "assets/images/komponen/storage-wd-black-sn7100-1tb.jpg",
    "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=WDSSDIM20064X",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Kapasitas (GB)": "1000"
+   }
   },
   {
    "id": "storage-xpg-sx8200-pro-1tb-3d-nand-pcie-gen3-nvme",
@@ -1710,7 +2650,13 @@
    "hargaEur": 97.64,
    "imageAsset": "assets/images/komponen/storage-xpg-sx8200-pro-1tb-3d-nand-pcie-gen3-nvme.jpg",
    "hargaUrl": "https://viraindo.com/storage.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Kapasitas (GB)": "1024",
+    "Faktor bentuk": "M.2 2280",
+    "Jenis NAND": "TLC"
+   }
   },
   {
    "id": "psu-rm750x-2024-750w-80-gold",
@@ -1728,7 +2674,16 @@
    "hargaMatch": "Corsair RM750X 750W 80 Plus Gold Modular Blanca",
    "imageAsset": "assets/images/komponen/psu-rm750x-2024-750w-80-gold.jpg",
    "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=CSPSUATX0015X",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Habis",
+   "spesifikasi": {
+    "Daya (W)": "750",
+    "Efisiensi": "Gold",
+    "Modular": "Fully",
+    "Versi ATX": "ATX 3.1",
+    "Konektor PCIe": "12V-2x6 Cable",
+    "Garansi": "10 tahun"
+   }
   },
   {
    "id": "psu-rm850x-2024-850w-80-gold",
@@ -1746,7 +2701,16 @@
    "hargaMatch": "Corsair RM850X 850W 80 Plus Gold Modular Blanca",
    "imageAsset": "assets/images/komponen/psu-rm850x-2024-850w-80-gold.jpg",
    "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=CSPSUATX069X",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Daya (W)": "850",
+    "Efisiensi": "Gold",
+    "Modular": "Fully",
+    "Versi ATX": "ATX 3.1",
+    "Konektor PCIe": "12V-2x6 Cable",
+    "Garansi": "10 tahun"
+   }
   },
   {
    "id": "psu-hx1000i-1000w-80-platinum",
@@ -1764,7 +2728,16 @@
    "hargaMatch": "Corsair HX1000i 1000W 80 Plus Platinum Modular",
    "imageAsset": "assets/images/komponen/psu-hx1000i-1000w-80-platinum.jpg",
    "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=CSPSUATX0022X",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Habis",
+   "spesifikasi": {
+    "Daya (W)": "1000",
+    "Efisiensi": "80 PLUS Platinum certified",
+    "Modular": "Fully",
+    "Versi ATX": "ATX 3.1",
+    "Konektor PCIe": "12V-2x6 600W cable, Type 4, RED/BLACK",
+    "Garansi": "10 tahun"
+   }
   },
   {
    "id": "psu-dark-power-13-750w",
@@ -1781,7 +2754,11 @@
    "hargaEur": 78.7,
    "imageAsset": "assets/images/komponen/psu-dark-power-13-750w.jpg",
    "hargaUrl": "https://viraindo.com/psu.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Daya (W)": "750"
+   }
   },
   {
    "id": "psu-toughpower-gt-850w",
@@ -1798,7 +2775,15 @@
    "hargaEur": 78.7,
    "imageAsset": "assets/images/komponen/psu-toughpower-gt-850w.jpg",
    "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=TTPSUATX094X",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Daya (W)": "850",
+    "Efisiensi": "Meet 80 PLUS Gold at 115Vac input.",
+    "Modular": "fully modular",
+    "Versi ATX": "ATX 3.1",
+    "Konektor PCIe": "12V-2x6 connector."
+   }
   },
   {
    "id": "psu-mwe-gold-850-v3-atx-3-1",
@@ -1815,7 +2800,15 @@
    "hargaEur": 78.7,
    "imageAsset": "assets/images/komponen/psu-mwe-gold-850-v3-atx-3-1.jpg",
    "hargaUrl": "https://viraindo.com/psu.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Daya (W)": "850",
+    "Modular": "Fully Modular",
+    "Versi ATX": "ATX 12V Ver. 3.1",
+    "Konektor PCIe": "12V-2x6 cable",
+    "Ukuran kipas (mm)": "120"
+   }
   },
   {
    "id": "psu-c1000-gold-atx-3-1",
@@ -1832,7 +2825,16 @@
    "hargaEur": 78.7,
    "imageAsset": "assets/images/komponen/psu-c1000-gold-atx-3-1.jpg",
    "hargaUrl": "https://viraindo.com/psu.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Daya (W)": "1000",
+    "Efisiensi": "80 PLUS Gold Fully",
+    "Modular": "Fully Modular",
+    "Versi ATX": "ATX 3.1",
+    "Konektor PCIe": "12V-2x6, 3x 8-pin (6+2) PCIe",
+    "Ukuran kipas (mm)": "135"
+   }
   },
   {
    "id": "psu-rog-strix-1000w-platinum",
@@ -1849,7 +2851,12 @@
    "hargaEur": 78.7,
    "imageAsset": "assets/images/komponen/psu-rog-strix-1000w-platinum.jpg",
    "hargaUrl": "https://viraindo.com/psu.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Daya (W)": "1000",
+    "Versi ATX": "80 PLUS Efficiency"
+   }
   },
   {
    "id": "psu-sp750-v2-gold-sp750g-b",
@@ -1866,7 +2873,15 @@
    "hargaEur": 78.7,
    "imageAsset": "assets/images/komponen/psu-sp750-v2-gold-sp750g-b.jpg",
    "hargaUrl": "https://viraindo.com/psu.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Daya (W)": "750",
+    "Efisiensi": "80 PLUS Gold certified",
+    "Modular": "Fully modular",
+    "Versi ATX": "ATX 3.1",
+    "Garansi": "10 tahun"
+   }
   },
   {
    "id": "psu-mpg-a850gs-pcie5",
@@ -1883,7 +2898,15 @@
    "hargaEur": 78.7,
    "imageAsset": "assets/images/komponen/psu-mpg-a850gs-pcie5.jpg",
    "hargaUrl": "https://viraindo.com/psu.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Daya (W)": "850",
+    "Efisiensi": "80 PLUS Gold",
+    "Modular": "Yes (full modular)",
+    "Konektor PCIe": "3",
+    "Ukuran kipas (mm)": "135"
+   }
   },
   {
    "id": "psu-smart-600",
@@ -1899,7 +2922,12 @@
    "hargaEur": 78.7,
    "imageAsset": "assets/images/komponen/psu-smart-600.jpg",
    "hargaUrl": "https://viraindo.com/psu.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Daya (W)": "600",
+    "Garansi": "5 tahun"
+   }
   },
   {
    "id": "case-h7-flow-2024",
@@ -1918,7 +2946,18 @@
    "hargaEur": 69.99,
    "imageAsset": "assets/images/komponen/case-h7-flow-2024.jpg",
    "hargaUrl": "https://viraindo.com/casing.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Faktor bentuk": "Mid-Tower",
+    "Dukungan faktor bentuk": "E-ATX (up to 277 mm (10.9 in))",
+    "Panjang GPU maks (mm)": "410",
+    "Tinggi pendingin maks (mm)": "185",
+    "Dimensi (mm)": "[468, 244, 544]",
+    "Material": "SGCC Steel",
+    "Berat (kg)": "11.13",
+    "Panel depan": "USB 3.2 Type-A"
+   }
   },
   {
    "id": "case-meshify-2-compact",
@@ -1937,7 +2976,17 @@
    "hargaEur": 69.99,
    "imageAsset": "assets/images/komponen/case-meshify-2-compact.jpg",
    "hargaUrl": "https://viraindo.com/casing.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Faktor bentuk": "mid-tower",
+    "Dukungan faktor bentuk": "ATX, Micro ATX, Mini ITX",
+    "Panjang GPU maks (mm)": "341",
+    "Tinggi pendingin maks (mm)": "169",
+    "Dukungan radiator": "120, 240",
+    "Berat (kg)": "8.1",
+    "Panel depan": "2x USB Type-A 5Gbps, 1x USB Type-C 20Gbps, 1x Audio Jack, 1x Microphone Jack, 1x Power Button, 1x Reset Button"
+   }
   },
   {
    "id": "case-pop-air-mini",
@@ -1956,7 +3005,16 @@
    "hargaEur": 69.99,
    "imageAsset": "assets/images/komponen/case-pop-air-mini.jpg",
    "hargaUrl": "https://viraindo.com/casing.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Dukungan faktor bentuk": "Micro ATX, Mini ITX",
+    "Panjang GPU maks (mm)": "365",
+    "Tinggi pendingin maks (mm)": "170",
+    "Dukungan radiator": "120, 240",
+    "Berat (kg)": "6.0",
+    "Panel depan": "2x USB Type-A 5Gbps, 1x Audio Jack, 1x Microphone Jack, 1x Power Button, 1x RGB Button"
+   }
   },
   {
    "id": "case-o11-dynamic-evo-rgb",
@@ -1975,7 +3033,16 @@
    "hargaEur": 69.99,
    "imageAsset": "assets/images/komponen/case-o11-dynamic-evo-rgb.jpg",
    "hargaUrl": "https://viraindo.com/casing.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Dukungan faktor bentuk": "E-ATX (Under 280mm)/ATX /M-ATX/MINI-ITX",
+    "Panjang GPU maks (mm)": "455",
+    "Tinggi pendingin maks (mm)": "167",
+    "Dukungan radiator": "Top: 240mm × 1 or 360mm × 1 or 420mm × 1",
+    "Dimensi (mm)": "[478.0, 290.0, 471.0]",
+    "Material": "4.0mm tempered glass、Aluminum 、Steel"
+   }
   },
   {
    "id": "case-frame-4000d-rs-argb",
@@ -1994,7 +3061,16 @@
    "hargaEur": 69.99,
    "imageAsset": "assets/images/komponen/case-frame-4000d-rs-argb.jpg",
    "hargaUrl": "https://viraindo.com/casing.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Faktor bentuk": "Mid-Tower",
+    "Panjang GPU maks (mm)": "430",
+    "Tinggi pendingin maks (mm)": "170",
+    "Dukungan radiator": "120mm,140mm,240mm,280mm,360mm",
+    "Material": "Steel,Tempered Glass,3D-Y Airflow Steel,Plastic",
+    "Berat (kg)": "10.0"
+   }
   },
   {
    "id": "case-h5-flow-2024-edition-cc-h52fb-01",
@@ -2013,7 +3089,17 @@
    "hargaEur": 69.99,
    "imageAsset": "assets/images/komponen/case-h5-flow-2024-edition-cc-h52fb-01.jpg",
    "hargaUrl": "https://viraindo.com/casing.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Faktor bentuk": "Compact Mid-Tower",
+    "Dukungan faktor bentuk": "- E-ATX (Up to 277 mm wide) - ATX - Micro-ATX - Mini-ITX",
+    "Panjang GPU maks (mm)": "410",
+    "Tinggi pendingin maks (mm)": "170",
+    "Dimensi (mm)": "[430, 225, 465]",
+    "Material": "- SGCC Steel - Ultra-Clear Tempered Glass (White) - Dark Tinted Tempered Glass (Black)",
+    "Berat (kg)": "7.28"
+   }
   },
   {
    "id": "case-view-270-plus-tg-argb-ca-1y7-00m1wn-01",
@@ -2032,7 +3118,14 @@
    "hargaEur": 69.99,
    "imageAsset": "assets/images/komponen/case-view-270-plus-tg-argb-ca-1y7-00m1wn-01.jpg",
    "hargaUrl": "https://viraindo.com/casing.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Faktor bentuk": "Mid Tower",
+    "Dukungan radiator": "Top: 1 x 360mm, 1 x 240mm, 1 x 120mm Rear: 1 x 120mm",
+    "Material": "SPCC",
+    "Berat (kg)": "6.35"
+   }
   },
   {
    "id": "case-xr-black",
@@ -2051,7 +3144,12 @@
    "hargaEur": 69.99,
    "imageAsset": "assets/images/komponen/case-xr-black.jpg",
    "hargaUrl": "https://viraindo.com/casing.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Dukungan radiator": "Top | 120 / 140 / 240 / 360mm",
+    "Panel depan": "Power Button / Reset Button / Mic*1 / Audio*1 / USB3.0*2 / Type-C*1"
+   }
   },
   {
    "id": "case-masterbox-q300l-mcb-q300l-kann-s00",
@@ -2070,7 +3168,15 @@
    "hargaEur": 69.99,
    "imageAsset": "assets/images/komponen/case-masterbox-q300l-mcb-q300l-kann-s00.jpg",
    "hargaUrl": "https://viraindo.com/casing.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Faktor bentuk": "Micro-ATX Tower",
+    "Dukungan faktor bentuk": "Micro ATX / Mini ITX",
+    "Panjang GPU maks (mm)": "360",
+    "Tinggi pendingin maks (mm)": "159",
+    "Material": "Exterior: Steel, Plastic"
+   }
   },
   {
    "id": "case-a3-matx-black-a3x-us",
@@ -2089,7 +3195,14 @@
    "hargaEur": 69.99,
    "imageAsset": "assets/images/komponen/case-a3-matx-black-a3x-us.jpg",
    "hargaUrl": "https://viraindo.com/casing.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Dukungan faktor bentuk": "M-ATX/ITX",
+    "Panjang GPU maks (mm)": "415",
+    "Dukungan radiator": "Top: 1 x 360/240mm",
+    "Material": "Steel"
+   }
   },
   {
    "id": "case-nr200-mcb-nr200-knnn-s00",
@@ -2108,7 +3221,11 @@
    "hargaEur": 69.99,
    "imageAsset": "assets/images/komponen/case-nr200-mcb-nr200-knnn-s00.jpg",
    "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=CMCHSMTWR00R032",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Tinggi pendingin maks (mm)": "130"
+   }
   },
   {
    "id": "case-ridge-black",
@@ -2127,7 +3244,16 @@
    "hargaEur": 69.99,
    "imageAsset": "assets/images/komponen/case-ridge-black.jpg",
    "hargaUrl": "https://viraindo.com/casing.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Faktor bentuk": "SFF",
+    "Dukungan faktor bentuk": "m-ITX",
+    "Panjang GPU maks (mm)": "335",
+    "Tinggi pendingin maks (mm)": "70",
+    "Berat (kg)": "4.3",
+    "Panel depan": "2x USB Type-A 5Gbps, 1x USB Type-C 20Gbps, 1x Audio/Microphone Combo Jack, 1x Power Button"
+   }
   },
   {
    "id": "case-terra-jade",
@@ -2146,7 +3272,16 @@
    "hargaEur": 69.99,
    "imageAsset": "assets/images/komponen/case-terra-jade.jpg",
    "hargaUrl": "https://viraindo.com/casing.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Faktor bentuk": "SFF",
+    "Dukungan faktor bentuk": "m-ITX",
+    "Panjang GPU maks (mm)": "322",
+    "Tinggi pendingin maks (mm)": "48",
+    "Berat (kg)": "3.1",
+    "Panel depan": "1x USB Type-A 5Gbps, 1x USB Type-C 20Gbps, 1x Power Button"
+   }
   },
   {
    "id": "case-h510",
@@ -2165,7 +3300,16 @@
    "hargaMatch": "NZXT H510 Alliance Edición Limitada Cristal Templado USB 3.1 Azul",
    "imageAsset": "assets/images/komponen/case-h510.jpg",
    "hargaUrl": "https://viraindo.com/casing.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Faktor bentuk": "Mid-Tower",
+    "Dukungan faktor bentuk": "Mini-ITX, MicroATX, and ATX",
+    "Panjang GPU maks (mm)": "381",
+    "Tinggi pendingin maks (mm)": "165",
+    "Material": "Tempered Glass, Steel",
+    "Berat (kg)": "6.6"
+   }
   },
   {
    "id": "case-h510-elite-premium-mid-tower-atx-case-pc-g",
@@ -2183,7 +3327,15 @@
    "hargaEur": 69.99,
    "imageAsset": "assets/images/komponen/case-h510-elite-premium-mid-tower-atx-case-pc-g.jpg",
    "hargaUrl": "https://viraindo.com/casing.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Faktor bentuk": "Mid-Tower",
+    "Dukungan faktor bentuk": "Mini-ITX, MicroATX, and ATX",
+    "Tinggi pendingin maks (mm)": "165",
+    "Material": "Tempered Glass, Steel",
+    "Berat (kg)": "7.5"
+   }
   },
   {
    "id": "case-h510-compact-atx-mid-tower-pc-gaming-case",
@@ -2201,7 +3353,16 @@
    "hargaEur": 69.99,
    "imageAsset": "assets/images/komponen/case-h510-compact-atx-mid-tower-pc-gaming-case.jpg",
    "hargaUrl": "https://viraindo.com/casing.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Faktor bentuk": "Mid-Tower",
+    "Dukungan faktor bentuk": "Mini-ITX, MicroATX, and ATX",
+    "Panjang GPU maks (mm)": "381",
+    "Tinggi pendingin maks (mm)": "165",
+    "Material": "Tempered Glass, Steel",
+    "Berat (kg)": "6.6"
+   }
   },
   {
    "id": "case-h510i-compact-atx-mid-tower-pc-gaming-case",
@@ -2219,7 +3380,16 @@
    "hargaEur": 69.99,
    "imageAsset": "assets/images/komponen/case-h510i-compact-atx-mid-tower-pc-gaming-case.jpg",
    "hargaUrl": "https://viraindo.com/casing.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Faktor bentuk": "Mid Tower",
+    "Dukungan faktor bentuk": "Mini-ITX, MicroATX, and ATX",
+    "Panjang GPU maks (mm)": "381",
+    "Tinggi pendingin maks (mm)": "165",
+    "Material": "Tempered Glass, Steel",
+    "Berat (kg)": "6.8"
+   }
   },
   {
    "id": "case-h510-elite",
@@ -2238,7 +3408,15 @@
    "hargaMatch": "NZXT H510 Elite Cristal Templado USB 3.1 RGB Negro Mate",
    "imageAsset": "assets/images/komponen/case-h510-elite.jpg",
    "hargaUrl": "https://viraindo.com/casing.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Faktor bentuk": "Mid-Tower",
+    "Dukungan faktor bentuk": "Mini-ITX, MicroATX, and ATX",
+    "Tinggi pendingin maks (mm)": "165",
+    "Material": "Tempered Glass, Steel",
+    "Berat (kg)": "7.5"
+   }
   },
   {
    "id": "case-h510i",
@@ -2257,7 +3435,16 @@
    "hargaMatch": "NZXT H510i Cristal Templado USB 3.1 RGB Negro Mate",
    "imageAsset": "assets/images/komponen/case-h510i.jpg",
    "hargaUrl": "https://viraindo.com/casing.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Faktor bentuk": "Mid-Tower",
+    "Dukungan faktor bentuk": "Mini-ITX, MicroATX, and ATX",
+    "Panjang GPU maks (mm)": "381",
+    "Tinggi pendingin maks (mm)": "165",
+    "Material": "Tempered Glass, Steel",
+    "Berat (kg)": "6.8"
+   }
   },
   {
    "id": "case-masterbox-q300l-micro-atx-tower-with-magne",
@@ -2275,7 +3462,15 @@
    "hargaEur": 69.99,
    "imageAsset": "assets/images/komponen/case-masterbox-q300l-micro-atx-tower-with-magne.jpg",
    "hargaUrl": "https://viraindo.com/casing.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Faktor bentuk": "Micro-ATX Tower",
+    "Panjang GPU maks (mm)": "360",
+    "Tinggi pendingin maks (mm)": "157",
+    "Material": "Steel, Plastic",
+    "Berat (kg)": "3.7"
+   }
   },
   {
    "id": "case-masterbox-q500l-micro-atx-tower-with-atx",
@@ -2294,7 +3489,14 @@
    "hargaMatch": "Cooler Master MasterBox Q500L USB 3.0 Negra",
    "imageAsset": "assets/images/komponen/case-masterbox-q500l-micro-atx-tower-with-atx.jpg",
    "hargaUrl": "https://viraindo.com/casing.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Faktor bentuk": "Micro-ATX Tower",
+    "Panjang GPU maks (mm)": "360",
+    "Tinggi pendingin maks (mm)": "160",
+    "Material": "Steel, Plastic"
+   }
   },
   {
    "id": "case-masterbox-td500-mesh-white-airflow-atx-mid",
@@ -2312,7 +3514,14 @@
    "hargaEur": 69.99,
    "imageAsset": "assets/images/komponen/case-masterbox-td500-mesh-white-airflow-atx-mid.jpg",
    "hargaUrl": "https://viraindo.com/casing.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Faktor bentuk": "Mid-Tower",
+    "Panjang GPU maks (mm)": "410",
+    "Material": "Tempered Glass, Steel, Plastic",
+    "Berat (kg)": "6.95"
+   }
   },
   {
    "id": "case-masterbox-td500-mesh-airflow-atx-mid-tower",
@@ -2330,7 +3539,14 @@
    "hargaEur": 69.99,
    "imageAsset": "assets/images/komponen/case-masterbox-td500-mesh-airflow-atx-mid-tower.jpg",
    "hargaUrl": "https://viraindo.com/casing.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Faktor bentuk": "Mid-Tower",
+    "Panjang GPU maks (mm)": "410",
+    "Material": "Tempered Glass, Steel, Plastic",
+    "Berat (kg)": "6.95"
+   }
   },
   {
    "id": "case-masterbox-mb311l-argb-airflow-micro-atx-to",
@@ -2348,7 +3564,15 @@
    "hargaEur": 69.99,
    "imageAsset": "assets/images/komponen/case-masterbox-mb311l-argb-airflow-micro-atx-to.jpg",
    "hargaUrl": "https://viraindo.com/casing.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Faktor bentuk": "Micro-ATX Tower",
+    "Panjang GPU maks (mm)": "344",
+    "Tinggi pendingin maks (mm)": "166",
+    "Material": "Tempered Glass, Steel, Plastic",
+    "Berat (kg)": "5.47"
+   }
   },
   {
    "id": "case-pure-base-500dx-white-mid-tower-atx-case-a",
@@ -2366,7 +3590,15 @@
    "hargaEur": 69.99,
    "imageAsset": "assets/images/komponen/case-pure-base-500dx-white-mid-tower-atx-case-a.jpg",
    "hargaUrl": "https://viraindo.com/casing.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Faktor bentuk": "Mid Tower",
+    "Panjang GPU maks (mm)": "369",
+    "Tinggi pendingin maks (mm)": "190",
+    "Material": "Tempered Glass, Steel, Plastic",
+    "Berat (kg)": "7.8"
+   }
   },
   {
    "id": "cooler-nh-d15-chromax-black",
@@ -2382,7 +3614,14 @@
    "hargaEur": 40.84,
    "imageAsset": "assets/images/komponen/cooler-nh-d15-chromax-black.jpg",
    "hargaUrl": "https://viraindo.com/cooler.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Jenis pendingin": "Air cooler",
+    "Ukuran kipas (mm)": "140",
+    "Putaran kipas (RPM)": "1500",
+    "Dukungan socket": "AM5, AM4, LGA1700, LGA1851, LGA1954, LGA1156, LGA1155, LGA1150, LGA1151, LGA1200"
+   }
   },
   {
    "id": "cooler-nh-u12s-redux",
@@ -2398,7 +3637,14 @@
    "hargaEur": 40.84,
    "imageAsset": "assets/images/komponen/cooler-nh-u12s-redux.jpg",
    "hargaUrl": "https://viraindo.com/cooler.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Jenis pendingin": "Air cooler",
+    "Ukuran kipas (mm)": "120",
+    "Putaran kipas (RPM)": "1700",
+    "Dukungan socket": "AM5, AM4, LGA1700, LGA1851, LGA1954, LGA1156, LGA1155, LGA1150, LGA1151, LGA1200"
+   }
   },
   {
    "id": "cooler-nh-l12s",
@@ -2414,7 +3660,14 @@
    "hargaEur": 40.84,
    "imageAsset": "assets/images/komponen/cooler-nh-l12s.jpg",
    "hargaUrl": "https://viraindo.com/cooler.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Jenis pendingin": "Air cooler",
+    "Ukuran kipas (mm)": "120",
+    "Putaran kipas (RPM)": "1850",
+    "Dukungan socket": "AM5, AM4, LGA1700, LGA1851, LGA1954, LGA1156, LGA1155, LGA1150, LGA1151, LGA1200"
+   }
   },
   {
    "id": "cooler-nh-l9i-17xx-chromax-black",
@@ -2430,7 +3683,14 @@
    "hargaEur": 40.84,
    "imageAsset": "assets/images/komponen/cooler-nh-l9i-17xx-chromax-black.jpg",
    "hargaUrl": "https://viraindo.com/cooler.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Jenis pendingin": "Air cooler",
+    "Ukuran kipas (mm)": "92",
+    "Putaran kipas (RPM)": "2500",
+    "Dukungan socket": "LGA1700, LGA1851, LGA1954"
+   }
   },
   {
    "id": "cooler-nh-l9x65",
@@ -2446,7 +3706,14 @@
    "hargaEur": 40.84,
    "imageAsset": "assets/images/komponen/cooler-nh-l9x65.jpg",
    "hargaUrl": "https://viraindo.com/cooler.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Jenis pendingin": "Air cooler",
+    "TDP maks (W)": "270",
+    "Putaran kipas (RPM)": "1500",
+    "Dukungan socket": "AM5 / AM4"
+   }
   },
   {
    "id": "cooler-dark-rock-pro-5",
@@ -2462,7 +3729,14 @@
    "hargaEur": 40.84,
    "imageAsset": "assets/images/komponen/cooler-dark-rock-pro-5.jpg",
    "hargaUrl": "https://viraindo.com/cooler.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Jenis pendingin": "Air cooler",
+    "TDP maks (W)": "270",
+    "Putaran kipas (RPM)": "1500",
+    "Dukungan socket": "AM5 / AM4"
+   }
   },
   {
    "id": "cooler-dark-rock-slim",
@@ -2478,7 +3752,14 @@
    "hargaEur": 40.84,
    "imageAsset": "assets/images/komponen/cooler-dark-rock-slim.jpg",
    "hargaUrl": "https://viraindo.com/cooler.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Jenis pendingin": "Air cooler",
+    "Ukuran kipas (mm)": "92",
+    "Putaran kipas (RPM)": "2500",
+    "Dukungan socket": "AM5, AM4, LGA1700, LGA1851, LGA1954, LGA1156, LGA1155, LGA1150, LGA1151, LGA1200"
+   }
   },
   {
    "id": "cooler-pure-rock-3-black",
@@ -2494,7 +3775,8 @@
    "hargaEur": 40.84,
    "imageAsset": "assets/images/komponen/cooler-pure-rock-3-black.jpg",
    "hargaUrl": "https://viraindo.com/cooler.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia"
   },
   {
    "id": "cooler-pure-rock-lp",
@@ -2510,7 +3792,11 @@
    "hargaEur": 40.84,
    "imageAsset": "assets/images/komponen/cooler-pure-rock-lp.jpg",
    "hargaUrl": "https://viraindo.com/cooler.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Jenis pendingin": "Air cooler"
+   }
   },
   {
    "id": "cooler-peerless-assassin-120-se",
@@ -2526,7 +3812,14 @@
    "hargaEur": 40.84,
    "imageAsset": "assets/images/komponen/cooler-peerless-assassin-120-se.jpg",
    "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=TRCLRACPU00U022X",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Habis",
+   "spesifikasi": {
+    "Jenis pendingin": "Air cooler",
+    "Putaran kipas (RPM)": "1550",
+    "Kebisingan (dBA)": "25.6",
+    "Dukungan socket": "AM4/AM5"
+   }
   },
   {
    "id": "cooler-phantom-spirit-120-se",
@@ -2542,7 +3835,14 @@
    "hargaEur": 40.84,
    "imageAsset": "assets/images/komponen/cooler-phantom-spirit-120-se.jpg",
    "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=TRCLRACPU025X",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Habis",
+   "spesifikasi": {
+    "Jenis pendingin": "Air cooler",
+    "Putaran kipas (RPM)": "1500",
+    "Kebisingan (dBA)": "25.6",
+    "Dukungan socket": "AM4/AM5"
+   }
   },
   {
    "id": "cooler-hyper-212-black",
@@ -2558,7 +3858,12 @@
    "hargaEur": 40.84,
    "imageAsset": "assets/images/komponen/cooler-hyper-212-black.jpg",
    "hargaUrl": "https://viraindo.com/cooler.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Jenis pendingin": "Air cooler",
+    "Dukungan socket": "LGA 1851 / 1700 / 1200 / 1151 / 1150 / 1155 / 1156 socket"
+   }
   },
   {
    "id": "cooler-hyper-212-rgb-black-edition",
@@ -2574,7 +3879,12 @@
    "hargaEur": 40.84,
    "imageAsset": "assets/images/komponen/cooler-hyper-212-rgb-black-edition.jpg",
    "hargaUrl": "https://viraindo.com/cooler.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Jenis pendingin": "Air cooler",
+    "Putaran kipas (RPM)": "2000"
+   }
   },
   {
    "id": "cooler-hyper-212-3dhp-black",
@@ -2590,7 +3900,13 @@
    "hargaEur": 40.84,
    "imageAsset": "assets/images/komponen/cooler-hyper-212-3dhp-black.jpg",
    "hargaUrl": "https://viraindo.com/cooler.html",
-   "hargaCocok": "persis"
+   "hargaCocok": "persis",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Jenis pendingin": "Air cooler",
+    "Putaran kipas (RPM)": "2050",
+    "Dukungan socket": "LGA 1851 / 1700 / 1200 / 1151 / 1150 / 1155 / 1156 socket"
+   }
   },
   {
    "id": "cooler-h7",
@@ -2606,7 +3922,11 @@
    "hargaEur": 40.84,
    "imageAsset": "assets/images/komponen/cooler-h7.jpg",
    "hargaUrl": "https://viraindo.com/cooler.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Jenis pendingin": "Air cooler"
+   }
   },
   {
    "id": "cooler-shadow-rock-3",
@@ -2622,7 +3942,15 @@
    "hargaEur": 40.84,
    "imageAsset": "assets/images/komponen/cooler-shadow-rock-3.jpg",
    "hargaUrl": "https://viraindo.com/cooler.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Jenis pendingin": "CPU Air Cooler",
+    "TDP maks (W)": "190",
+    "Ukuran kipas (mm)": "120",
+    "Putaran kipas (RPM)": "1600",
+    "Kebisingan (dBA)": "24.4"
+   }
   },
   {
    "id": "cooler-shadow-rock-lp",
@@ -2638,7 +3966,13 @@
    "hargaEur": 40.84,
    "imageAsset": "assets/images/komponen/cooler-shadow-rock-lp.jpg",
    "hargaUrl": "https://viraindo.com/cooler.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Jenis pendingin": "Air cooler",
+    "TDP maks (W)": "130",
+    "Putaran kipas (RPM)": "1500"
+   }
   },
   {
    "id": "cooler-dark-rock-4",
@@ -2654,7 +3988,15 @@
    "hargaEur": 40.84,
    "imageAsset": "assets/images/komponen/cooler-dark-rock-4.jpg",
    "hargaUrl": "https://viraindo.com/cooler.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Jenis pendingin": "CPU Air Cooler",
+    "TDP maks (W)": "200",
+    "Ukuran kipas (mm)": "135",
+    "Putaran kipas (RPM)": "1400",
+    "Kebisingan (dBA)": "21.4"
+   }
   },
   {
    "id": "cooler-pure-rock-2",
@@ -2670,7 +4012,15 @@
    "hargaEur": 40.84,
    "imageAsset": "assets/images/komponen/cooler-pure-rock-2.jpg",
    "hargaUrl": "https://viraindo.com/cooler.html",
-   "hargaCocok": "mirip"
+   "hargaCocok": "mirip",
+   "ketersediaan": "Tersedia",
+   "spesifikasi": {
+    "Jenis pendingin": "CPU Air Cooler",
+    "TDP maks (W)": "150",
+    "Ukuran kipas (mm)": "120",
+    "Putaran kipas (RPM)": "1500",
+    "Kebisingan (dBA)": "26.8"
+   }
   }
  ],
  "bundle": [

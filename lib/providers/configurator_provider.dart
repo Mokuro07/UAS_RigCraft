@@ -203,7 +203,33 @@ class ConfiguratorProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Ketuk ulang komponen yang sudah terpasang pada slotnya = lepaskan pilihan.
+  bool sudahDipilih(PcComponent komponen) =>
+      _config.slot(komponen.type)?.id == komponen.id;
+
+  /// Melepas komponen dari slotnya tanpa menggeser langkah.
+  void lepas(ComponentType tipe) {
+    _config = switch (tipe) {
+      ComponentType.casing => _config.copyWith(hapusCasing: true),
+      ComponentType.cpu => _config.copyWith(hapusCpu: true),
+      ComponentType.motherboard => _config.copyWith(hapusMotherboard: true),
+      ComponentType.gpu => _config.copyWith(hapusGpu: true),
+      ComponentType.cooler => _config.copyWith(hapusCooler: true),
+      ComponentType.psu => _config.copyWith(hapusPsu: true),
+      ComponentType.ram => _config.copyWith(ram: const []),
+      ComponentType.storage => _config.copyWith(storage: const []),
+    };
+    _notifikasi = '${tipe.label} dilepas dari rakitan.';
+    notifyListeners();
+  }
+
+  /// Ketuk komponen: memilih, atau membatalkan bila komponen itu sudah terpilih.
+  /// Langkah TIDAK berpindah sendiri; perpindahan hanya lewat tombol Lanjut.
   void pilih(PcComponent komponen) {
+    if (sudahDipilih(komponen)) {
+      lepas(komponen.type);
+      return;
+    }
     final hasil = engine.periksa(komponen, _config);
     if (!hasil.bolehDipilih) {
       _notifikasi = hasil.alasanUtama?.pesan ?? 'Komponen tidak kompatibel.';
@@ -228,16 +254,27 @@ class ConfiguratorProvider extends ChangeNotifier {
       case ComponentType.psu:
         _config = _config.copyWith(psu: komponen);
     }
-    _jalankanAutoReset();
-    _majuLangkah();
+    if (!_jalankanAutoReset()) {
+      _notifikasi =
+          '${komponen.nama} dipilih. Tekan Lanjut untuk ke langkah berikutnya.';
+    }
     notifyListeners();
   }
 
+  /// Indeks langkah pertama yang slotnya masih kosong, atau -1 bila semua terisi.
+  int get langkahBelumTerisi {
+    for (var i = 0; i < langkahAktif.length; i++) {
+      if (_config.slot(langkahAktif[i]) == null) return i;
+    }
+    return -1;
+  }
+
   /// Aturan 7: validasi ulang komponen hilir setelah komponen hulu berubah.
-  void _jalankanAutoReset() {
+  /// Mengembalikan true bila ada slot hilir yang direset.
+  bool _jalankanAutoReset() {
     final List<({ComponentType slot, String pesan})> reset =
         engine.resolusiKonflik(_config);
-    if (reset.isEmpty) return;
+    if (reset.isEmpty) return false;
     var kerja = _config;
     for (final r in reset) {
       kerja = switch (r.slot) {
@@ -251,12 +288,7 @@ class ConfiguratorProvider extends ChangeNotifier {
     }
     _config = kerja;
     _notifikasi = reset.map((e) => e.pesan).join('  |  ');
-  }
-
-  void _majuLangkah() {
-    if (_langkah < langkahAktif.length - 1 && _config.slot(tipeSaatIni) != null) {
-      _langkah++;
-    }
+    return true;
   }
 
   void keLangkah(int i) {

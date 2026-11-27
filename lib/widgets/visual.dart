@@ -224,6 +224,59 @@ class MeterDaya extends StatelessWidget {
   }
 }
 
+/// Lencana status stok: Tersedia, PO, atau Habis.
+class LencanaStok extends StatelessWidget {
+  const LencanaStok({super.key, required this.status});
+
+  final String status;
+
+  @override
+  Widget build(BuildContext context) {
+    final (warna, tint) = switch (status.toLowerCase()) {
+      'habis' => (RgColors.danger, RgColors.dangerTint),
+      'po' => (RgColors.warning, RgColors.warningTint),
+      _ => (RgColors.success, RgColors.successTint),
+    };
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: tint,
+        borderRadius: BorderRadius.circular(RgRadius.xs),
+        border: Border.all(color: warna.withValues(alpha: 0.55)),
+      ),
+      child: Text(
+        status,
+        style: RgType.micro.copyWith(color: warna, fontWeight: FontWeight.w600),
+      ),
+    );
+  }
+}
+
+/// Penanda bahwa kartu bisa diketuk untuk melihat spesifikasi lengkap.
+class LabelDetail extends StatelessWidget {
+  const LabelDetail({super.key, this.teks = 'Detail spesifikasi'});
+
+  final String teks;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          teks,
+          style: RgType.micro.copyWith(
+            color: RgColors.accent,
+            decoration: TextDecoration.underline,
+            decorationColor: RgColors.accent,
+          ),
+        ),
+        const Icon(Icons.chevron_right, size: 14, color: RgColors.accent),
+      ],
+    );
+  }
+}
+
 /// Kartu komponen pada daftar pemilihan (spesifikasi §8.1).
 class KartuKomponen extends StatelessWidget {
   const KartuKomponen({
@@ -234,12 +287,14 @@ class KartuKomponen extends StatelessWidget {
     required this.onTap,
     this.onLihatAlasan,
     this.onKetukStatus,
+    this.onDetail,
   });
 
   final PcComponent komponen;
   final ConstraintResult status;
   final bool terpilih;
   final VoidCallback onTap;
+  final VoidCallback? onDetail;
   final VoidCallback? onLihatAlasan;
 
   /// Mengetuk lencana status membuka penjelasan, tanpa memilih komponen.
@@ -345,6 +400,17 @@ class KartuKomponen extends StatelessWidget {
                               StatusInline(status: status.status),
                           ],
                         ),
+                        if (onDetail != null) ...[
+                          const SizedBox(height: 6),
+                          InkWell(
+                            onTap: onDetail,
+                            borderRadius: BorderRadius.circular(RgRadius.xs),
+                            child: const Padding(
+                              padding: EdgeInsets.symmetric(vertical: 2),
+                              child: LabelDetail(),
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                   ),
