@@ -2,7 +2,7 @@
  "meta": {
   "dibuatPada": "2026-11-27T20:47:56+07:00",
   "versi": "1.0.0",
-  "jumlahTotal": 224,
+  "jumlahTotal": 143,
   "jumlahPerTipe": {
    "casing": 30,
    "cpu": 30,
@@ -24,7 +24,7 @@
    "harga": "thedevastator_pc-component-prices-comparison (harga EUR toko Spanyol)",
    "cooler": "spesifikasi produsen/retailer per produk (lihat sumberSpesifikasi tiap item)"
   },
-  "metodeHarga": "Harga yang namanya cocok dengan dataset harga memakai nilai nyata (hargaSumber=dataset). Sisanya memakai median kategori Kaggle yang diskalakan menurut kelas performa komponen dalam kategorinya. faktor 0.50x sampai 1.70x median (hargaSumber=model-kelas). Kurs tetap 1 EUR = 19.500 IDR. dibulatkan ke atas kelipatan 5.000.",
+  "metodeHarga": "hargaSumber='toko' berarti harga nyata dari toko daring Indonesia dengan URL bukti. hargaSumber='estimasi-toko' berarti komponen tidak ditemukan di toko, nilainya diperkirakan dari tangga harga toko pada kategori yang sama menurut kelas performa.",
   "gambar": {
    "total": 224,
    "asli": 159,
@@ -71,9 +71,11 @@
    "casing.psuFormFactor untuk board sumber utama: dugaan dari form factor case bila tidak ada di sumber - lihat catatanPsu",
    "cooler: hanya tipe Udara. AIO tidak disertakan karena tidak ada sumber yang mencantumkan maxTdpWatt/pump height (Lian Li bahkan menulis 'Cooling capacity (TDP): Not specified')"
   ],
-  "catatanHarga": "Angka ini estimasi untuk pemodelan, bukan harga toko terkini.",
+  "catatanHarga": "Hanya komponen yang harganya terverifikasi di toko daring Indonesia yang dipakai. 81 komponen tanpa harga terverifikasi dikeluarkan dari katalog dan disimpan di catalog-lengkap-224.json; daftarnya ada di docs/sumber-data-katalog.md.",
   "koreksiDiterapkan": 52,
-  "koreksiSumber": "Verifikasi terhadap halaman resmi produsen, 28 November 2026 (lihat docs/verifikasi-spesifikasi.md)"
+  "koreksiSumber": "Verifikasi terhadap halaman resmi produsen, 28 November 2026 (lihat docs/verifikasi-spesifikasi.md)",
+  "sumberHarga": "Viraindo dan Rakitan, diambil 28 November 2026. Setiap harga toko menyertakan URL bukti pada kolom hargaUrl.",
+  "dibuangTanpaHarga": 81
  },
  "komponen": [
   {
@@ -89,10 +91,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-5-9600x.html",
    "lastVerified": "2026-07-24",
-   "harga": 2210000,
-   "hargaSumber": "model-kelas",
+   "harga": 4100000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-ryzen-5-9600x.jpg"
+   "imageAsset": "assets/images/komponen/cpu-ryzen-5-9600x.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-ryzen-7-9700x",
@@ -107,10 +111,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700x.html",
    "lastVerified": "2026-07-24",
-   "harga": 2945000,
-   "hargaSumber": "model-kelas",
+   "harga": 5900000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-ryzen-7-9700x.jpg"
+   "imageAsset": "assets/images/komponen/cpu-ryzen-7-9700x.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-ryzen-7-9800x3d",
@@ -125,10 +131,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html",
    "lastVerified": "2026-07-24",
-   "harga": 3495000,
-   "hargaSumber": "model-kelas",
+   "harga": 8600000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-ryzen-7-9800x3d.jpg"
+   "imageAsset": "assets/images/komponen/cpu-ryzen-7-9800x3d.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-ryzen-9-9900x",
@@ -143,10 +151,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9900x.html",
    "lastVerified": "2026-07-24",
-   "harga": 4595000,
-   "hargaSumber": "model-kelas",
+   "harga": 7900000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-ryzen-9-9900x.jpg"
+   "imageAsset": "assets/images/komponen/cpu-ryzen-9-9900x.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-core-i5-14600k",
@@ -161,10 +171,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.intel.com/content/www/us/en/products/sku/236799/intel-core-i5-processor-14600k-24m-cache-up-to-5-30-ghz/specifications.html",
    "lastVerified": "2026-06-09",
-   "harga": 5325000,
-   "hargaSumber": "model-kelas",
+   "harga": 4500000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-core-i5-14600k.jpg"
+   "imageAsset": "assets/images/komponen/cpu-core-i5-14600k.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-core-ultra-7-265k",
@@ -179,10 +191,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.intel.com/content/www/us/en/products/sku/241063/intel-core-ultra-7-processor-265k-30m-cache-up-to-5-50-ghz/specifications.html",
    "lastVerified": "2026-06-09",
-   "harga": 6425000,
-   "hargaSumber": "model-kelas",
+   "harga": 5700000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-core-ultra-7-265k.jpg"
+   "imageAsset": "assets/images/komponen/cpu-core-ultra-7-265k.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-ryzen-9-9950x3d2-dual-edition",
@@ -197,10 +211,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/amd-ryzen-9-9950x3d2-ryzen-9-9000-series-granite-ridge-socket-am5-desktop-cpu-processor/p/N82E16819113938",
    "lastVerified": "2026-07-29",
-   "harga": 6240000,
-   "hargaSumber": "model-kelas",
+   "harga": 17500000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-ryzen-9-9950x3d2-dual-edition.jpg"
+   "imageAsset": "assets/images/komponen/cpu-ryzen-9-9950x3d2-dual-edition.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-ryzen-9-9950x3d",
@@ -215,10 +231,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/amd-ryzen-9-9000-series-ryzen-9-9950x3d-granite-ridge-socket-am5-desktop-cpu-processor/p/N82E16819113884",
    "lastVerified": "2026-07-29",
-   "harga": 5690000,
-   "hargaSumber": "model-kelas",
+   "harga": 12900000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-ryzen-9-9950x3d.jpg"
+   "imageAsset": "assets/images/komponen/cpu-ryzen-9-9950x3d.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-ryzen-9-9950x",
@@ -233,10 +251,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/amd-ryzen-9-9000-series-ryzen-9-9950x-granite-ridge-socket-am5-desktop-cpu-processor/p/N82E16819113841",
    "lastVerified": "2026-07-29",
-   "harga": 5875000,
-   "hargaSumber": "model-kelas",
+   "harga": 11100000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-ryzen-9-9950x.jpg"
+   "imageAsset": "assets/images/komponen/cpu-ryzen-9-9950x.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-ryzen-9-9900x3d",
@@ -251,10 +271,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/amd-ryzen-9-9000-series-ryzen-9-9900x3d-granite-ridge-socket-am5-desktop-cpu-processor/p/N82E16819113886",
    "lastVerified": "2026-07-29",
-   "harga": 4775000,
-   "hargaSumber": "model-kelas",
+   "harga": 11300000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-ryzen-9-9900x3d.jpg"
+   "imageAsset": "assets/images/komponen/cpu-ryzen-9-9900x3d.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-ryzen-7-9850x3d",
@@ -269,10 +291,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/amd-ryzen-7-9850x3d-ryzen-7-9000-series-granite-ridge-socket-am5-desktop-processor/p/N82E16819113934",
    "lastVerified": "2026-07-29",
-   "harga": 3675000,
-   "hargaSumber": "model-kelas",
+   "harga": 9300000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-ryzen-7-9850x3d.jpg"
+   "imageAsset": "assets/images/komponen/cpu-ryzen-7-9850x3d.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-core-ultra-9-285k",
@@ -287,10 +311,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/intel-core-ultra-9-285k-arrow-lake-lga-1851-desktop-cpu-processor/p/N82E16819118505",
    "lastVerified": "2026-07-29",
-   "harga": 7155000,
-   "hargaSumber": "model-kelas",
+   "harga": 11900000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-core-ultra-9-285k.jpg"
+   "imageAsset": "assets/images/komponen/cpu-core-ultra-9-285k.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-core-ultra-7-265kf",
@@ -305,10 +331,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/intel-core-ultra-7-265kf-arrow-lake-lga-1851-desktop-cpu-processor/p/N82E16819118507",
    "lastVerified": "2026-07-29",
-   "harga": 6605000,
-   "hargaSumber": "model-kelas",
+   "harga": 5600000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-core-ultra-7-265kf.jpg"
+   "imageAsset": "assets/images/komponen/cpu-core-ultra-7-265kf.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-core-ultra-5-245kf",
@@ -323,10 +351,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/intel-core-ultra-5-245kf-arrow-lake-lga-1851-desktop-cpu-processor/p/N82E16819118509",
    "lastVerified": "2026-07-29",
-   "harga": 5140000,
-   "hargaSumber": "model-kelas",
+   "harga": 3400000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-core-ultra-5-245kf.jpg"
+   "imageAsset": "assets/images/komponen/cpu-core-ultra-5-245kf.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-core-ultra-5-225f",
@@ -341,10 +371,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/intel-core-ultra-5-225f-arrow-lake-lga-1851-desktop-cpu-processor/p/N82E16819118578",
    "lastVerified": "2026-07-29",
-   "harga": 4045000,
-   "hargaSumber": "model-kelas",
+   "harga": 2700000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-core-ultra-5-225f.jpg"
+   "imageAsset": "assets/images/komponen/cpu-core-ultra-5-225f.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-core-ultra-5-225",
@@ -359,10 +391,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/intel-core-ultra-5-225-arrow-lake-lga-1851-desktop-cpu-processor/p/N82E16819118577",
    "lastVerified": "2026-07-29",
-   "harga": 4225000,
-   "hargaSumber": "model-kelas",
+   "harga": 3350000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-core-ultra-5-225.jpg"
+   "imageAsset": "assets/images/komponen/cpu-core-ultra-5-225.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-core-i7-14700k",
@@ -377,10 +411,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/intel-core-i7-14th-gen-core-i7-14700k-raptor-lake-lga-1700-desktop-cpu-processor/p/N82E16819118466",
    "lastVerified": "2026-07-29",
-   "harga": 6790000,
-   "hargaSumber": "model-kelas",
+   "harga": 6700000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-core-i7-14700k.jpg"
+   "imageAsset": "assets/images/komponen/cpu-core-i7-14700k.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-core-i7-14700kf",
@@ -395,10 +431,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/intel-core-i7-14th-gen-core-i7-14700kf-raptor-lake-lga-1700-desktop-cpu-processor/p/N82E16819118468",
    "lastVerified": "2026-07-29",
-   "harga": 6975000,
-   "hargaSumber": "model-kelas",
+   "harga": 6400000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-core-i7-14700kf.jpg"
+   "imageAsset": "assets/images/komponen/cpu-core-i7-14700kf.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-core-i9-14900k",
@@ -413,10 +451,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/intel-core-i9-14th-gen-core-i9-14900k-raptor-lake-lga-1700-desktop-cpu-processor/p/N82E16819118462",
    "lastVerified": "2026-07-29",
-   "harga": 7340000,
-   "hargaSumber": "model-kelas",
+   "harga": 8700000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-core-i9-14900k.jpg"
+   "imageAsset": "assets/images/komponen/cpu-core-i9-14900k.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-core-i9-14900kf",
@@ -431,10 +471,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/intel-core-i9-14th-gen-core-i9-14900kf-raptor-lake-lga-1700-desktop-cpu-processor/p/N82E16819118464",
    "lastVerified": "2026-07-29",
-   "harga": 7520000,
-   "hargaSumber": "model-kelas",
+   "harga": 7800000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-core-i9-14900kf.jpg"
+   "imageAsset": "assets/images/komponen/cpu-core-i9-14900kf.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-ryzen-9-7950x3d",
@@ -449,10 +491,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/amd-ryzen-9-7950x3d-ryzen-9-7000-series-raphael-zen-4-socket-am5/p/N82E16819113791",
    "lastVerified": "2026-07-29",
-   "harga": 5510000,
-   "hargaSumber": "model-kelas",
+   "harga": 11200000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-ryzen-9-7950x3d.jpg"
+   "imageAsset": "assets/images/komponen/cpu-ryzen-9-7950x3d.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-ryzen-9-7950x",
@@ -467,10 +511,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/amd-ryzen-9-7950x-ryzen-9-7000-series-raphael-zen-4-socket-am5/p/N82E16819113771",
    "lastVerified": "2026-07-29",
-   "harga": 6060000,
-   "hargaSumber": "model-kelas",
+   "harga": 8700000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-ryzen-9-7950x.jpg"
+   "imageAsset": "assets/images/komponen/cpu-ryzen-9-7950x.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-ryzen-9-7900x",
@@ -485,10 +531,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/amd-ryzen-9-7900x-ryzen-9-7000-series-raphael-zen-4-socket-am5/p/N82E16819113769",
    "lastVerified": "2026-07-29",
-   "harga": 4960000,
-   "hargaSumber": "model-kelas",
+   "harga": 7400000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-ryzen-9-7900x.jpg"
+   "imageAsset": "assets/images/komponen/cpu-ryzen-9-7900x.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-ryzen-9-7900",
@@ -503,10 +551,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/amd-ryzen-9-7900-ryzen-9-7000-series-raphael-zen-4-socket-am5/p/N82E16819113785",
    "lastVerified": "2026-07-29",
-   "harga": 4410000,
-   "hargaSumber": "model-kelas",
+   "harga": 5850000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-ryzen-9-7900.jpg"
+   "imageAsset": "assets/images/komponen/cpu-ryzen-9-7900.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-ryzen-7-7800x3d",
@@ -521,10 +571,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/amd-ryzen-7-7800x3d-ryzen-7-7000-series-raphael-zen-4-socket-am5/p/N82E16819113793",
    "lastVerified": "2026-07-29",
-   "harga": 3860000,
-   "hargaSumber": "model-kelas",
+   "harga": 7400000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-ryzen-7-7800x3d.jpg"
+   "imageAsset": "assets/images/komponen/cpu-ryzen-7-7800x3d.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-ryzen-7-7700x",
@@ -539,10 +591,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/amd-ryzen-7-7700x-ryzen-7-7000-series-raphael-zen-4-socket-am5/p/N82E16819113768",
    "lastVerified": "2026-07-29",
-   "harga": 3310000,
-   "hargaSumber": "model-kelas",
+   "harga": 5800000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-ryzen-7-7700x.jpg"
+   "imageAsset": "assets/images/komponen/cpu-ryzen-7-7700x.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-ryzen-5-7600x",
@@ -557,10 +611,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/amd-ryzen-5-7600x-ryzen-5-7000-series-raphael-zen-4-socket-am5/p/N82E16819113770",
    "lastVerified": "2026-07-29",
-   "harga": 2760000,
-   "hargaSumber": "model-kelas",
+   "harga": 4050000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-ryzen-5-7600x.jpg"
+   "imageAsset": "assets/images/komponen/cpu-ryzen-5-7600x.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-ryzen-5-7600",
@@ -575,10 +631,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/amd-ryzen-5-7000-series-ryzen-5-7600-raphael-socket-am5-desktop-cpu-processor/p/N82E16819113787",
    "lastVerified": "2026-07-29",
-   "harga": 2395000,
-   "hargaSumber": "model-kelas",
+   "harga": 3300000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-ryzen-5-7600.jpg"
+   "imageAsset": "assets/images/komponen/cpu-ryzen-5-7600.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-ryzen-7-8700g",
@@ -593,10 +651,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/amd-ryzen-7-8700g-ryzen-7-8000-g-series-phoenix-zen-4-socket-am5/p/N82E16819113811",
    "lastVerified": "2026-07-29",
-   "harga": 3130000,
-   "hargaSumber": "model-kelas",
+   "harga": 5000000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-ryzen-7-8700g.jpg"
+   "imageAsset": "assets/images/komponen/cpu-ryzen-7-8700g.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cpu-ryzen-5-8600g",
@@ -611,25 +671,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/amd-ryzen-5-8600g-ryzen-5-8000-g-series-phoenix-zen-4-socket-am5/p/N82E16819113814",
    "lastVerified": "2026-07-29",
-   "harga": 2580000,
-   "hargaSumber": "model-kelas",
+   "harga": 3300000,
+   "hargaSumber": "toko",
    "hargaEur": 226.9,
-   "imageAsset": "assets/images/komponen/cpu-ryzen-5-8600g.jpg"
-  },
-  {
-   "id": "gpu-rtx-5080-founders-edition",
-   "type": "gpu",
-   "nama": "NVIDIA FE RTX 5080 Founders Edition",
-   "vramGb": 16,
-   "tdpWatt": 360,
-   "lengthMm": 304,
-   "sumberData": "lowellwoodiblessi-2026",
-   "sumberSpesifikasi": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5080/",
-   "lastVerified": "2026-06-09",
-   "harga": 7650000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-rtx-5080-founders-edition.jpg"
+   "imageAsset": "assets/images/komponen/cpu-ryzen-5-8600g.jpg",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "gpu-rog-astral-rtx-5080-oc",
@@ -641,10 +688,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://rog.asus.com/us/graphics-cards/graphics-cards/rog-astral/rog-astral-rtx5080-o16g-gaming/spec/",
    "lastVerified": "2026-07-24",
-   "harga": 7855000,
-   "hargaSumber": "model-kelas",
+   "harga": 30500000,
+   "hargaSumber": "toko",
    "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-rog-astral-rtx-5080-oc.jpg"
+   "imageAsset": "assets/images/komponen/gpu-rog-astral-rtx-5080-oc.jpg",
+   "hargaUrl": "https://viraindo.com/vga.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "gpu-rog-astral-geforce-rtx-5090-32gb-gddr7-oc",
@@ -656,25 +705,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://rog.asus.com/us/graphics-cards/graphics-cards/rog-astral/rog-astral-rtx5090-o32g-gaming/spec/",
    "lastVerified": "2026-07-29",
-   "harga": 8475000,
-   "hargaSumber": "model-kelas",
+   "harga": 61000000,
+   "hargaSumber": "toko",
    "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-rog-astral-geforce-rtx-5090-32gb-gddr7-oc.jpg"
-  },
-  {
-   "id": "gpu-tuf-gaming-geforce-rtx-5080-16gb-gddr7-oc",
-   "type": "gpu",
-   "nama": "ASUS TUF Gaming GeForce RTX 5080 16GB GDDR7 OC Edition",
-   "vramGb": 16,
-   "tdpWatt": 360,
-   "lengthMm": 348,
-   "sumberData": "lowellwoodiblessi-2026",
-   "sumberSpesifikasi": "https://www.asus.com/us/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx5080-o16g-gaming/techspec/",
-   "lastVerified": "2026-07-29",
-   "harga": 8060000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-tuf-gaming-geforce-rtx-5080-16gb-gddr7-oc.jpg"
+   "imageAsset": "assets/images/komponen/gpu-rog-astral-geforce-rtx-5090-32gb-gddr7-oc.jpg",
+   "hargaUrl": "https://viraindo.com/vga.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "gpu-prime-geforce-rtx-5070-12gb-gddr7-oc-editi",
@@ -686,10 +722,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.asus.com/us/motherboards-components/graphics-cards/prime/prime-rtx5070-o12g/techspec/",
    "lastVerified": "2026-07-29",
-   "harga": 6205000,
-   "hargaSumber": "model-kelas",
+   "harga": 12600000,
+   "hargaSumber": "toko",
    "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-prime-geforce-rtx-5070-12gb-gddr7-oc-editi.jpg"
+   "imageAsset": "assets/images/komponen/gpu-prime-geforce-rtx-5070-12gb-gddr7-oc-editi.jpg",
+   "hargaUrl": "https://viraindo.com/vga.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "gpu-tuf-gaming-geforce-rtx-5060-ti-8gb-gddr7-o",
@@ -701,10 +739,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.asus.com/us/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx5060ti-o8g-gaming/techspec/",
    "lastVerified": "2026-07-29",
-   "harga": 3525000,
-   "hargaSumber": "model-kelas",
+   "harga": 9700000,
+   "hargaSumber": "toko",
    "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-tuf-gaming-geforce-rtx-5060-ti-8gb-gddr7-o.jpg"
+   "imageAsset": "assets/images/komponen/gpu-tuf-gaming-geforce-rtx-5060-ti-8gb-gddr7-o.jpg",
+   "hargaUrl": "https://viraindo.com/vga.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "gpu-dual-geforce-rtx-5060-ti-8gb-gddr7-oc-edit",
@@ -716,10 +756,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.asus.com/us/motherboards-components/graphics-cards/dual/dual-rtx5060ti-o8g/techspec/",
    "lastVerified": "2026-10-02",
-   "harga": 3730000,
-   "hargaSumber": "model-kelas",
+   "harga": 8700000,
+   "hargaSumber": "toko",
    "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-dual-geforce-rtx-5060-ti-8gb-gddr7-oc-edit.jpg"
+   "imageAsset": "assets/images/komponen/gpu-dual-geforce-rtx-5060-ti-8gb-gddr7-oc-edit.jpg",
+   "hargaUrl": "https://viraindo.com/vga.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "gpu-dual-geforce-rtx-5060-8gb-gddr7-oc-edition",
@@ -731,10 +773,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.asus.com/us/motherboards-components/graphics-cards/dual/dual-rtx5060-o8g/techspec/",
    "lastVerified": "2026-07-29",
-   "harga": 2905000,
-   "hargaSumber": "model-kelas",
+   "harga": 6850000,
+   "hargaSumber": "toko",
    "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-dual-geforce-rtx-5060-8gb-gddr7-oc-edition.jpg"
+   "imageAsset": "assets/images/komponen/gpu-dual-geforce-rtx-5060-8gb-gddr7-oc-edition.jpg",
+   "hargaUrl": "https://viraindo.com/vga.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "gpu-dual-geforce-rtx-5050-8gb-gddr6",
@@ -746,10 +790,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.asus.com/us/motherboards-components/graphics-cards/dual/dual-rtx5050-8g/techspec/",
    "lastVerified": "2026-07-29",
-   "harga": 2490000,
-   "hargaSumber": "model-kelas",
+   "harga": 5950000,
+   "hargaSumber": "toko",
    "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-dual-geforce-rtx-5050-8gb-gddr6.jpg"
+   "imageAsset": "assets/images/komponen/gpu-dual-geforce-rtx-5050-8gb-gddr6.jpg",
+   "hargaUrl": "https://viraindo.com/vga.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "gpu-prime-geforce-rtx-5050-8gb-gddr6-oc-editio",
@@ -761,10 +807,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.asus.com/us/motherboards-components/graphics-cards/prime/prime-rtx5050-o8g/techspec/",
    "lastVerified": "2026-07-29",
-   "harga": 2700000,
-   "hargaSumber": "model-kelas",
+   "harga": 6300000,
+   "hargaSumber": "toko",
    "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-prime-geforce-rtx-5050-8gb-gddr6-oc-editio.jpg"
+   "imageAsset": "assets/images/komponen/gpu-prime-geforce-rtx-5050-8gb-gddr6-oc-editio.jpg",
+   "hargaUrl": "https://viraindo.com/vga.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "gpu-pulse-radeon-rx-9070-xt-16gb-11348-03-20g",
@@ -776,10 +824,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/sapphire-tech-sapphire-pulse-radeon-rx-9070-xt-16gb-graphics-card-triple-fans/p/27N-0005-00270",
    "lastVerified": "2026-07-29",
-   "harga": 7445000,
-   "hargaSumber": "model-kelas",
+   "harga": 13000000,
+   "hargaSumber": "toko",
    "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-pulse-radeon-rx-9070-xt-16gb-11348-03-20g.jpg"
+   "imageAsset": "assets/images/komponen/gpu-pulse-radeon-rx-9070-xt-16gb-11348-03-20g.jpg",
+   "hargaUrl": "https://viraindo.com/vga.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "gpu-challenger-radeon-rx-9070-16gb-rx9070-cl-1",
@@ -791,10 +841,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/asrock-challenger-rx9070-cl-16g-radeon-rx-9070-16gb-graphics-card-triple-fans/p/N82E16814930138",
    "lastVerified": "2026-07-29",
-   "harga": 6825000,
-   "hargaSumber": "model-kelas",
+   "harga": 12200000,
+   "hargaSumber": "toko",
    "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-challenger-radeon-rx-9070-16gb-rx9070-cl-1.jpg"
+   "imageAsset": "assets/images/komponen/gpu-challenger-radeon-rx-9070-16gb-rx9070-cl-1.jpg",
+   "hargaUrl": "https://viraindo.com/vga.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "gpu-pulse-radeon-rx-9070-gre-oc-12gb-11354-01",
@@ -806,10 +858,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/sapphire-tech-pulse-radeon-rx-9070-gre-graphics-12gb-graphics-card-double-fans/p/N82E16814202478",
    "lastVerified": "2026-07-29",
-   "harga": 5795000,
-   "hargaSumber": "model-kelas",
+   "harga": 11435000,
+   "hargaSumber": "toko",
    "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-pulse-radeon-rx-9070-gre-oc-12gb-11354-01.jpg"
+   "imageAsset": "assets/images/komponen/gpu-pulse-radeon-rx-9070-gre-oc-12gb-11354-01.jpg",
+   "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=SPVGAATI062X",
+   "hargaCocok": "persis"
   },
   {
    "id": "gpu-pulse-radeon-rx-9060-xt-oc-8gb-11350-04-20",
@@ -821,40 +875,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/sapphire-tech-9060xt-pulse-8g-radeon-rx-9060-xt-8gb-video-cards-double-fans/p/27N-0005-00298",
    "lastVerified": "2026-07-29",
-   "harga": 3320000,
-   "hargaSumber": "model-kelas",
+   "harga": 8200000,
+   "hargaSumber": "toko",
    "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-pulse-radeon-rx-9060-xt-oc-8gb-11350-04-20.jpg"
-  },
-  {
-   "id": "gpu-speedster-merc-310-radeon-rx-7900-xtx-blac",
-   "type": "gpu",
-   "nama": "XFX Speedster MERC 310 Radeon RX 7900 XTX Black Edition 24GB (RX-79XMERCB9)",
-   "vramGb": 24,
-   "tdpWatt": 327,
-   "lengthMm": 344,
-   "sumberData": "lowellwoodiblessi-2026",
-   "sumberSpesifikasi": "https://www.newegg.com/xfx-speedster-merc310-rx-79xmercb9-radeon-rx-7900-xtx-24gb-graphics-card-triple-fans/p/N82E16814150878",
-   "lastVerified": "2026-07-29",
-   "harga": 8270000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-speedster-merc-310-radeon-rx-7900-xtx-blac.jpg"
-  },
-  {
-   "id": "gpu-fighter-radeon-rx-7900-gre-oc-16gb-rx-7900",
-   "type": "gpu",
-   "nama": "PowerColor Fighter Radeon RX 7900 GRE OC 16GB (RX 7900 GRE 16G-F/OC)",
-   "vramGb": 16,
-   "tdpWatt": 250,
-   "lengthMm": 303,
-   "sumberData": "lowellwoodiblessi-2026",
-   "sumberSpesifikasi": "https://www.newegg.com/powercolor-fighter-rx7900gre-16g-f-oc-radeon-rx-7900-gre-16gb-graphics-card-triple-fans/p/N82E16814131864",
-   "lastVerified": "2026-07-29",
-   "harga": 7030000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-fighter-radeon-rx-7900-gre-oc-16gb-rx-7900.jpg"
+   "imageAsset": "assets/images/komponen/gpu-pulse-radeon-rx-9060-xt-oc-8gb-11350-04-20.jpg",
+   "hargaUrl": "https://viraindo.com/vga.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "gpu-pulse-radeon-rx-7800-xt-16gb-11330-02-20g",
@@ -866,25 +892,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/sapphire-tech-pulse-11330-02-20g-radeon-rx-7800-xt-16gb-graphics-card-double-fans/p/27N-0005-00244",
    "lastVerified": "2026-07-29",
-   "harga": 7235000,
-   "hargaSumber": "model-kelas",
+   "harga": 8600000,
+   "hargaSumber": "toko",
    "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-pulse-radeon-rx-7800-xt-16gb-11330-02-20g.jpg"
-  },
-  {
-   "id": "gpu-challenger-radeon-rx-7700-xt-oc-12gb-rx770",
-   "type": "gpu",
-   "nama": "ASRock Challenger Radeon RX 7700 XT OC 12GB (RX7700XT CL 12GO)",
-   "vramGb": 12,
-   "tdpWatt": 245,
-   "lengthMm": 267,
-   "sumberData": "lowellwoodiblessi-2026",
-   "sumberSpesifikasi": "https://www.newegg.com/asrock-challenger-rx7700xt-cl-12go-radeon-rx-7700-xt-12gb-graphics-card-double-fans/p/N82E16814930109",
-   "lastVerified": "2026-07-29",
-   "harga": 6000000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-challenger-radeon-rx-7700-xt-oc-12gb-rx770.jpg"
+   "imageAsset": "assets/images/komponen/gpu-pulse-radeon-rx-7800-xt-16gb-11330-02-20g.jpg",
+   "hargaUrl": "https://viraindo.com/vga.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "gpu-challenger-radeon-rx-7600-oc-8gb-rx7600-cl",
@@ -896,10 +909,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/asrock-radeon-rx-7600-rx7600-cl-8go/p/N82E16814930093",
    "lastVerified": "2026-07-29",
-   "harga": 3110000,
-   "hargaSumber": "model-kelas",
+   "harga": 5100000,
+   "hargaSumber": "toko",
    "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-challenger-radeon-rx-7600-oc-8gb-rx7600-cl.jpg"
+   "imageAsset": "assets/images/komponen/gpu-challenger-radeon-rx-7600-oc-8gb-rx7600-cl.jpg",
+   "hargaUrl": "https://viraindo.com/vga.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "gpu-challenger-intel-arc-b580-oc-12gb-b580-cl",
@@ -911,10 +926,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/asrock-challenger-b580-cl-12go-arc-b580-12gb-graphics-card-double-fans/p/N82E16814930131",
    "lastVerified": "2026-07-29",
-   "harga": 5585000,
-   "hargaSumber": "model-kelas",
+   "harga": 5850000,
+   "hargaSumber": "toko",
    "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-challenger-intel-arc-b580-oc-12gb-b580-cl.jpg"
+   "imageAsset": "assets/images/komponen/gpu-challenger-intel-arc-b580-oc-12gb-b580-cl.jpg",
+   "hargaUrl": "https://viraindo.com/vga.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "gpu-challenger-intel-arc-b570-oc-10gb-b570-cl",
@@ -926,124 +943,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/asrock-challenger-b570-cl-10go-arc-b570-10gb-graphics-card-double-fans/p/N82E16814930134",
    "lastVerified": "2026-07-29",
-   "harga": 4760000,
-   "hargaSumber": "model-kelas",
+   "harga": 4300000,
+   "hargaSumber": "toko",
    "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-challenger-intel-arc-b570-oc-10gb-b570-cl.jpg"
-  },
-  {
-   "id": "gpu-geforce-gtx-titan-z",
-   "type": "gpu",
-   "nama": "EVGA GeForce GTX Titan Z",
-   "vramGb": 12,
-   "tdpWatt": 375,
-   "lengthMm": 267,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/graphics-card/evga-12g-p4-3990-kr/",
-   "harga": 6620000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-geforce-gtx-titan-z.jpg"
-  },
-  {
-   "id": "gpu-geforce-gtx-titan-x",
-   "type": "gpu",
-   "nama": "ASUS GeForce GTX Titan X",
-   "vramGb": 12,
-   "tdpWatt": 250,
-   "lengthMm": 267,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/graphics-card/asus-gtxtitanx-12gd5/",
-   "harga": 6410000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-geforce-gtx-titan-x.jpg"
-  },
-  {
-   "id": "gpu-geforce-rtx-2060",
-   "type": "gpu",
-   "nama": "ASUS GeForce RTX 2060",
-   "vramGb": 12,
-   "tdpWatt": 185,
-   "lengthMm": 242,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/graphics-card/asus-dual-rtx2060-o12g-evo/",
-   "harga": 5810000,
-   "hargaSumber": "dataset",
-   "hargaEur": 297.83,
-   "hargaMatch": "Asus GeForce RTX 2060 TUF OC 6GB GDDR6",
-   "imageAsset": "assets/images/komponen/gpu-geforce-rtx-2060.jpg"
-  },
-  {
-   "id": "gpu-geforce-gtx-1080-ti",
-   "type": "gpu",
-   "nama": "ZOTAC GeForce GTX 1080 Ti",
-   "vramGb": 11,
-   "tdpWatt": 325,
-   "lengthMm": 325,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/graphics-card/zotac-zt-p10810f-10p/",
-   "harga": 5175000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-geforce-gtx-1080-ti.jpg"
-  },
-  {
-   "id": "gpu-geforce-rtx-2080-ti",
-   "type": "gpu",
-   "nama": "NVIDIA GeForce RTX 2080 Ti",
-   "vramGb": 11,
-   "tdpWatt": 260,
-   "lengthMm": 267,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/graphics-card/nvidia-geforce-rtx-2080-ti-900-1g150-2530-000/",
-   "harga": 4970000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-geforce-rtx-2080-ti.jpg"
-  },
-  {
-   "id": "gpu-radeon-rx-vega-64",
-   "type": "gpu",
-   "nama": "ASUS Radeon RX VEGA 64",
-   "vramGb": 8,
-   "tdpWatt": 295,
-   "lengthMm": 298,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/graphics-card/asus-rog-strix-rxvega64-o8g-gaming/",
-   "harga": 4555000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-radeon-rx-vega-64.jpg"
-  },
-  {
-   "id": "gpu-radeon-rx-5700-xt",
-   "type": "gpu",
-   "nama": "Sapphire Technology Radeon RX 5700 XT",
-   "vramGb": 8,
-   "tdpWatt": 265,
-   "lengthMm": 306,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/graphics-card/sapphire-technology-radeon-nitro-11293-03-40g/",
-   "harga": 4350000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-radeon-rx-5700-xt.jpg"
-  },
-  {
-   "id": "gpu-geforce-rtx-2080-super",
-   "type": "gpu",
-   "nama": "EVGA GeForce RTX 2080 SUPER",
-   "vramGb": 8,
-   "tdpWatt": 250,
-   "lengthMm": 266,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/graphics-card/evga-08g-p4-3188-kr/",
-   "harga": 13650000,
-   "hargaSumber": "dataset",
-   "hargaEur": 699.9,
-   "hargaMatch": "EVGA GeForce RTX 2080 SUPER KO GAMING 8GB GDDR6",
-   "imageAsset": "assets/images/komponen/gpu-geforce-rtx-2080-super.jpg"
+   "imageAsset": "assets/images/komponen/gpu-challenger-intel-arc-b570-oc-10gb-b570-cl.jpg",
+   "hargaUrl": "https://viraindo.com/vga.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "gpu-radeon-rx-590",
@@ -1054,10 +959,12 @@
    "lengthMm": 260,
    "sumberData": "adrianberindeie",
    "sumberSpesifikasi": "https://pcbuilder.net/component-details/graphics-card/sapphire-radeon-rx-590-11289-01-20g/",
-   "harga": 4145000,
-   "hargaSumber": "model-kelas",
+   "harga": 1950000,
+   "hargaSumber": "toko",
    "hargaEur": 255.4,
-   "imageAsset": "assets/images/komponen/gpu-radeon-rx-590.jpg"
+   "imageAsset": "assets/images/komponen/gpu-radeon-rx-590.jpg",
+   "hargaUrl": "https://viraindo.com/vga.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "mb-b650-tomahawk-wifi",
@@ -1072,27 +979,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.msi.com/Motherboard/MAG-B650-TOMAHAWK-WIFI/Specification",
    "lastVerified": "2026-07-24",
-   "harga": 2080000,
-   "hargaSumber": "model-kelas",
+   "harga": 3550000,
+   "hargaSumber": "toko",
    "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-b650-tomahawk-wifi.jpg"
-  },
-  {
-   "id": "mb-b850-edge-wifi",
-   "type": "motherboard",
-   "nama": "MSI B850 Edge WiFi",
-   "socketType": "AM5",
-   "formFactor": "ATX",
-   "ramType": "DDR5",
-   "ramSlots": 4,
-   "maxRamSpeed": 8400,
-   "catatanRamSpeed": "maxRamSpeed = plafon JEDEC umum DDR5 (6400 MT/s); tidak ada sumber per-board",
-   "sumberData": "lowellwoodiblessi-2026",
-   "lastVerified": "2026-07-24",
-   "harga": 2190000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-b850-edge-wifi.jpg"
+   "imageAsset": "assets/images/komponen/mb-b650-tomahawk-wifi.jpg",
+   "hargaUrl": "https://viraindo.com/motherboard.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "mb-rog-crosshair-x870e-hero",
@@ -1107,10 +999,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://rog.asus.com/us/motherboards/rog-crosshair/rog-crosshair-x870e-hero/spec/",
    "lastVerified": "2026-07-24",
-   "harga": 2300000,
-   "hargaSumber": "model-kelas",
+   "harga": 11600000,
+   "hargaSumber": "toko",
    "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-rog-crosshair-x870e-hero.jpg"
+   "imageAsset": "assets/images/komponen/mb-rog-crosshair-x870e-hero.jpg",
+   "hargaUrl": "https://viraindo.com/motherboard.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "mb-z890-tomahawk-wifi",
@@ -1125,46 +1019,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.msi.com/Motherboard/MAG-Z890-TOMAHAWK-WIFI/Specification",
    "lastVerified": "2026-07-24",
-   "harga": 2410000,
-   "hargaSumber": "model-kelas",
+   "harga": 6250000,
+   "hargaSumber": "toko",
    "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-z890-tomahawk-wifi.jpg"
-  },
-  {
-   "id": "mb-z790-tomahawk-wifi",
-   "type": "motherboard",
-   "nama": "MSI Z790 Tomahawk WiFi",
-   "socketType": "LGA1700",
-   "formFactor": "ATX",
-   "ramType": "DDR5",
-   "ramSlots": 4,
-   "maxRamSpeed": 7200,
-   "catatanRamSpeed": "maxRamSpeed = plafon JEDEC umum DDR5 (6400 MT/s); tidak ada sumber per-board",
-   "sumberData": "lowellwoodiblessi-2026",
-   "sumberSpesifikasi": "https://www.msi.com/Motherboard/MAG-Z790-TOMAHAWK-WIFI/Specification",
-   "lastVerified": "2026-07-24",
-   "harga": 2515000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-z790-tomahawk-wifi.jpg"
-  },
-  {
-   "id": "mb-a620am-x",
-   "type": "motherboard",
-   "nama": "ASRock A620AM-X",
-   "socketType": "AM5",
-   "formFactor": "mATX",
-   "ramType": "DDR5",
-   "ramSlots": 2,
-   "maxRamSpeed": 6400,
-   "catatanRamSpeed": "maxRamSpeed = plafon JEDEC umum DDR5 (6400 MT/s); tidak ada sumber per-board",
-   "sumberData": "lowellwoodiblessi-2026",
-   "sumberSpesifikasi": "https://www.asrock.com/mb/AMD/A620AM-X/index.asp",
-   "lastVerified": "2026-07-29",
-   "harga": 1320000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-a620am-x.jpg"
+   "imageAsset": "assets/images/komponen/mb-z890-tomahawk-wifi.jpg",
+   "hargaUrl": "https://viraindo.com/motherboard.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "mb-b860-pro-rs",
@@ -1179,10 +1039,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.asrock.com/mb/Intel/B860%20Pro%20RS/index.asp",
    "lastVerified": "2026-07-29",
-   "harga": 2625000,
-   "hargaSumber": "model-kelas",
+   "harga": 2500000,
+   "hargaSumber": "toko",
    "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-b860-pro-rs.jpg"
+   "imageAsset": "assets/images/komponen/mb-b860-pro-rs.jpg",
+   "hargaUrl": "https://viraindo.com/motherboard.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "mb-b860m-x-gen5-wifi",
@@ -1197,10 +1059,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.asrock.com/mb/Intel/B860M-X%20Gen5%20WiFi/index.asp",
    "lastVerified": "2026-07-29",
-   "harga": 1425000,
-   "hargaSumber": "model-kelas",
+   "harga": 2140000,
+   "hargaSumber": "toko",
    "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-b860m-x-gen5-wifi.jpg"
+   "imageAsset": "assets/images/komponen/mb-b860m-x-gen5-wifi.jpg",
+   "hargaUrl": "https://viraindo.com/motherboard.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "mb-b860i-wifi",
@@ -1215,10 +1079,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.asrock.com/mb/Intel/B860I%20WiFi/index.asp",
    "lastVerified": "2026-07-29",
-   "harga": 1535000,
-   "hargaSumber": "model-kelas",
+   "harga": 2750000,
+   "hargaSumber": "toko",
    "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-b860i-wifi.jpg"
+   "imageAsset": "assets/images/komponen/mb-b860i-wifi.jpg",
+   "hargaUrl": "https://viraindo.com/motherboard.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "mb-rog-strix-b860-i-gaming-wifi",
@@ -1233,28 +1099,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b860-i-gaming-wifi/spec/",
    "lastVerified": "2026-07-29",
-   "harga": 1645000,
-   "hargaSumber": "model-kelas",
+   "harga": 4200000,
+   "hargaSumber": "toko",
    "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-rog-strix-b860-i-gaming-wifi.jpg"
-  },
-  {
-   "id": "mb-prime-b860-plus-wifi-csm",
-   "type": "motherboard",
-   "nama": "ASUS Prime B860-PLUS WiFi-CSM",
-   "socketType": "LGA1851",
-   "formFactor": "ATX",
-   "ramType": "DDR5",
-   "ramSlots": 4,
-   "maxRamSpeed": 8666,
-   "catatanRamSpeed": "maxRamSpeed = plafon JEDEC umum DDR5 (6400 MT/s); tidak ada sumber per-board",
-   "sumberData": "lowellwoodiblessi-2026",
-   "sumberSpesifikasi": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b860-plus-wifi-csm/techspec/",
-   "lastVerified": "2026-07-29",
-   "harga": 2735000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-prime-b860-plus-wifi-csm.jpg"
+   "imageAsset": "assets/images/komponen/mb-rog-strix-b860-i-gaming-wifi.jpg",
+   "hargaUrl": "https://viraindo.com/motherboard.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "mb-prime-z890-p-wifi",
@@ -1269,10 +1119,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.asus.com/motherboards-components/motherboards/prime/prime-z890-p-wifi/techspec/",
    "lastVerified": "2026-07-29",
-   "harga": 2845000,
-   "hargaSumber": "model-kelas",
+   "harga": 5100000,
+   "hargaSumber": "toko",
    "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-prime-z890-p-wifi.jpg"
+   "imageAsset": "assets/images/komponen/mb-prime-z890-p-wifi.jpg",
+   "hargaUrl": "https://viraindo.com/motherboard.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "mb-tuf-gaming-x870-plus-wifi",
@@ -1287,10 +1139,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-x870-plus-wifi/techspec/",
    "lastVerified": "2026-07-29",
-   "harga": 2955000,
-   "hargaSumber": "model-kelas",
+   "harga": 5865000,
+   "hargaSumber": "toko",
    "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-tuf-gaming-x870-plus-wifi.jpg"
+   "imageAsset": "assets/images/komponen/mb-tuf-gaming-x870-plus-wifi.jpg",
+   "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=ASUMBAAM5027X",
+   "hargaCocok": "persis"
   },
   {
    "id": "mb-tuf-gaming-b850-plus-wifi",
@@ -1305,10 +1159,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b850-plus-wifi/techspec/",
    "lastVerified": "2026-07-29",
-   "harga": 3060000,
-   "hargaSumber": "model-kelas",
+   "harga": 4400000,
+   "hargaSumber": "toko",
    "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-tuf-gaming-b850-plus-wifi.jpg"
+   "imageAsset": "assets/images/komponen/mb-tuf-gaming-b850-plus-wifi.jpg",
+   "hargaUrl": "https://viraindo.com/motherboard.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "mb-rog-strix-b850-i-gaming-wifi",
@@ -1323,10 +1179,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b850-i-gaming-wifi/spec/",
    "lastVerified": "2026-07-29",
-   "harga": 1755000,
-   "hargaSumber": "model-kelas",
+   "harga": 4700000,
+   "hargaSumber": "toko",
    "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-rog-strix-b850-i-gaming-wifi.jpg"
+   "imageAsset": "assets/images/komponen/mb-rog-strix-b850-i-gaming-wifi.jpg",
+   "hargaUrl": "https://viraindo.com/motherboard.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "mb-rog-strix-b650-a-gaming-wifi",
@@ -1341,27 +1199,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b650-a-gaming-wifi-model/spec/",
    "lastVerified": "2026-07-29",
-   "harga": 3170000,
-   "hargaSumber": "model-kelas",
+   "harga": 3850000,
+   "hargaSumber": "toko",
    "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-rog-strix-b650-a-gaming-wifi.jpg"
-  },
-  {
-   "id": "mb-x670-aorus-elite-ax",
-   "type": "motherboard",
-   "nama": "Gigabyte X670 AORUS ELITE AX",
-   "socketType": "AM5",
-   "formFactor": "ATX",
-   "ramType": "DDR5",
-   "ramSlots": 4,
-   "maxRamSpeed": 6400,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/motherboard/gigabyte-x670-aorus-elite-ax/",
-   "catatanRamSpeed": "maxRamSpeed = plafon JEDEC umum DDR5 (6400 MT/s); sumber tidak mencantumkan kecepatan",
-   "harga": 3280000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-x670-aorus-elite-ax.jpg"
+   "imageAsset": "assets/images/komponen/mb-rog-strix-b650-a-gaming-wifi.jpg",
+   "hargaUrl": "https://viraindo.com/motherboard.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "mb-x670etmahawifi",
@@ -1375,112 +1218,12 @@
    "sumberData": "adrianberindeie",
    "sumberSpesifikasi": "https://pcbuilder.net/component-details/motherboard/msi-x670etmahawifi/",
    "catatanRamSpeed": "maxRamSpeed = plafon JEDEC umum DDR4 (3200 MT/s); sumber tidak mencantumkan kecepatan",
-   "harga": 1865000,
-   "hargaSumber": "model-kelas",
+   "harga": 5600000,
+   "hargaSumber": "toko",
    "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-x670etmahawifi.jpg"
-  },
-  {
-   "id": "mb-prime-x670e-pro-wifi",
-   "type": "motherboard",
-   "nama": "ASUS PRIME X670E-PRO WIFI",
-   "socketType": "AM5",
-   "formFactor": "ATX",
-   "ramType": "DDR5",
-   "ramSlots": 4,
-   "maxRamSpeed": 6400,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/motherboard/asus-prime-x670e-pro-wifi-90mb1bl0-m0aay0/",
-   "catatanRamSpeed": "maxRamSpeed = plafon JEDEC umum DDR5 (6400 MT/s); sumber tidak mencantumkan kecepatan",
-   "harga": 3390000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-prime-x670e-pro-wifi.jpg"
-  },
-  {
-   "id": "mb-rog-strix-x670e-f",
-   "type": "motherboard",
-   "nama": "ASUS ROG STRIX X670E-F",
-   "socketType": "AM5",
-   "formFactor": "ATX",
-   "ramType": "DDR5",
-   "ramSlots": 4,
-   "maxRamSpeed": 6400,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/motherboard/asus-rog-strix-x670e-f-90mb1ba0-m0aay0/",
-   "catatanRamSpeed": "maxRamSpeed = plafon JEDEC umum DDR5 (6400 MT/s); sumber tidak mencantumkan kecepatan",
-   "harga": 3500000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-rog-strix-x670e-f.jpg"
-  },
-  {
-   "id": "mb-tuf-gaming-x670e-plus-wifi",
-   "type": "motherboard",
-   "nama": "ASUS TUF GAMING X670E-PLUS WIFI",
-   "socketType": "AM5",
-   "formFactor": "ATX",
-   "ramType": "DDR5",
-   "ramSlots": 4,
-   "maxRamSpeed": 6400,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/motherboard/asus-tuf-gaming-x670e-plus-wifi/",
-   "catatanRamSpeed": "maxRamSpeed = plafon JEDEC umum DDR5 (6400 MT/s); sumber tidak mencantumkan kecepatan",
-   "harga": 3605000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-tuf-gaming-x670e-plus-wifi.jpg"
-  },
-  {
-   "id": "mb-rog-crosshair-x670e-hero",
-   "type": "motherboard",
-   "nama": "ASUS ROG CROSSHAIR X670E HERO",
-   "socketType": "AM5",
-   "formFactor": "ATX",
-   "ramType": "DDR5",
-   "ramSlots": 4,
-   "maxRamSpeed": 6400,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/motherboard/asus-rog-crosshair-x670e-hero/",
-   "catatanRamSpeed": "maxRamSpeed = plafon JEDEC umum DDR5 (6400 MT/s); sumber tidak mencantumkan kecepatan",
-   "harga": 3715000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-rog-crosshair-x670e-hero.jpg"
-  },
-  {
-   "id": "mb-pro-x670-p",
-   "type": "motherboard",
-   "nama": "MSI PRO X670-P",
-   "socketType": "AM5",
-   "formFactor": "ATX",
-   "ramType": "DDR5",
-   "ramSlots": 4,
-   "maxRamSpeed": 6400,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/motherboard/msi-pro-x670-p-7d67-008r/",
-   "catatanRamSpeed": "maxRamSpeed = plafon JEDEC umum DDR5 (6400 MT/s); sumber tidak mencantumkan kecepatan",
-   "harga": 3825000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-pro-x670-p.jpg"
-  },
-  {
-   "id": "mb-x670e-pro-rs",
-   "type": "motherboard",
-   "nama": "ASRock X670E PRO RS",
-   "socketType": "AM5",
-   "formFactor": "ATX",
-   "ramType": "DDR5",
-   "ramSlots": 4,
-   "maxRamSpeed": 6400,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/motherboard/asrock-x670e-pro-rs/",
-   "catatanRamSpeed": "maxRamSpeed = plafon JEDEC umum DDR5 (6400 MT/s); sumber tidak mencantumkan kecepatan",
-   "harga": 3935000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-x670e-pro-rs.jpg"
+   "imageAsset": "assets/images/komponen/mb-x670etmahawifi.jpg",
+   "hargaUrl": "https://viraindo.com/motherboard.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "mb-prime-x670-p",
@@ -1494,95 +1237,12 @@
    "sumberData": "adrianberindeie",
    "sumberSpesifikasi": "https://pcbuilder.net/component-details/motherboard/asus-prime-x670-p/",
    "catatanRamSpeed": "maxRamSpeed = plafon JEDEC umum DDR5 (6400 MT/s); sumber tidak mencantumkan kecepatan",
-   "harga": 4045000,
-   "hargaSumber": "model-kelas",
+   "harga": 4650000,
+   "hargaSumber": "toko",
    "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-prime-x670-p.jpg"
-  },
-  {
-   "id": "mb-x670e-pg-lightning",
-   "type": "motherboard",
-   "nama": "ASRock X670E PG LIGHTNING",
-   "socketType": "AM5",
-   "formFactor": "ATX",
-   "ramType": "DDR5",
-   "ramSlots": 4,
-   "maxRamSpeed": 6400,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/motherboard/asrock-x670e-pg-lightning/",
-   "catatanRamSpeed": "maxRamSpeed = plafon JEDEC umum DDR5 (6400 MT/s); sumber tidak mencantumkan kecepatan",
-   "harga": 4150000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-x670e-pg-lightning.jpg"
-  },
-  {
-   "id": "mb-x670e-steel-legend",
-   "type": "motherboard",
-   "nama": "ASRock X670E STEEL LEGEND",
-   "socketType": "AM5",
-   "formFactor": "ATX",
-   "ramType": "DDR5",
-   "ramSlots": 4,
-   "maxRamSpeed": 6400,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/motherboard/asrock-x670e-steel-legend/",
-   "catatanRamSpeed": "maxRamSpeed = plafon JEDEC umum DDR5 (6400 MT/s); sumber tidak mencantumkan kecepatan",
-   "harga": 4260000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-x670e-steel-legend.jpg"
-  },
-  {
-   "id": "mb-mpg-x670e-carbon-wifi",
-   "type": "motherboard",
-   "nama": "MSI MPG X670E Carbon WiFi",
-   "socketType": "AM5",
-   "formFactor": "ATX",
-   "ramType": "DDR5",
-   "ramSlots": 4,
-   "maxRamSpeed": 6400,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/motherboard/msi-mpg-x670e-carbon-wifi-7d70-010r/",
-   "catatanRamSpeed": "maxRamSpeed = plafon JEDEC umum DDR5 (6400 MT/s); sumber tidak mencantumkan kecepatan",
-   "harga": 4370000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-mpg-x670e-carbon-wifi.jpg"
-  },
-  {
-   "id": "mb-proart-x670e-creator-wifi",
-   "type": "motherboard",
-   "nama": "ASUS PROART X670E-CREATOR WIFI",
-   "socketType": "AM5",
-   "formFactor": "ATX",
-   "ramType": "DDR5",
-   "ramSlots": 4,
-   "maxRamSpeed": 6400,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/motherboard/asus-proart-x670e-creator-wifi/",
-   "catatanRamSpeed": "maxRamSpeed = plafon JEDEC umum DDR5 (6400 MT/s); sumber tidak mencantumkan kecepatan",
-   "harga": 4480000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-proart-x670e-creator-wifi.jpg"
-  },
-  {
-   "id": "mb-b650",
-   "type": "motherboard",
-   "nama": "Gigabyte B650",
-   "socketType": "AM5",
-   "formFactor": "ATX",
-   "ramType": "DDR5",
-   "ramSlots": 4,
-   "maxRamSpeed": 3200,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/motherboard/gigabyte-b650/",
-   "catatanRamSpeed": "maxRamSpeed = plafon JEDEC umum DDR4 (3200 MT/s); sumber tidak mencantumkan kecepatan",
-   "harga": 1970000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 134.9,
-   "imageAsset": "assets/images/komponen/mb-b650.jpg"
+   "imageAsset": "assets/images/komponen/mb-prime-x670-p.jpg",
+   "hargaUrl": "https://viraindo.com/motherboard.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "ram-trident-z5-neo-32gb-2x16gb-ddr5-6000-cl30",
@@ -1595,10 +1255,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.gskill.com/specification/165/393/1661410171/F5-6000J3038F16GX2-TZ5N-Specification",
    "lastVerified": "2026-07-24",
-   "harga": 825000,
-   "hargaSumber": "model-kelas",
+   "harga": 6000000,
+   "hargaSumber": "toko",
    "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-trident-z5-neo-32gb-2x16gb-ddr5-6000-cl30.jpg"
+   "imageAsset": "assets/images/komponen/ram-trident-z5-neo-32gb-2x16gb-ddr5-6000-cl30.jpg",
+   "hargaUrl": "https://viraindo.com/memory.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "ram-trident-z5-neo-64gb-2x32gb-ddr5-6000-cl30",
@@ -1611,26 +1273,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.gskill.com/specification/165/393/1665020366/F5-6000J3040G32GX2-TZ5N-Specification",
    "lastVerified": "2026-07-24",
-   "harga": 2170000,
-   "hargaSumber": "model-kelas",
+   "harga": 11150000,
+   "hargaSumber": "toko",
    "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-trident-z5-neo-64gb-2x32gb-ddr5-6000-cl30.jpg"
-  },
-  {
-   "id": "ram-vengeance-ddr5-16gb-2x8gb-6000mt-s-cl36-cm",
-   "type": "ram",
-   "nama": "Corsair Vengeance DDR5 16GB (2x8GB) 6000MT/s CL36 (CMK16GX5M2E6000Z36)",
-   "ramType": "DDR5",
-   "capacityGb": 16,
-   "speedMhz": 6000,
-   "modules": 2,
-   "sumberData": "lowellwoodiblessi-2026",
-   "sumberSpesifikasi": "https://www.corsair.com/us/en/p/memory/cmk16gx5m2e6000z36/vengeance-16gb-2x8gb-ddr5-dram-6000mts-cl36-memory-kit-grey-cmk16gx5m2e6000z36",
-   "lastVerified": "2026-07-29",
-   "harga": 760000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-vengeance-ddr5-16gb-2x8gb-6000mt-s-cl36-cm.jpg"
+   "imageAsset": "assets/images/komponen/ram-trident-z5-neo-64gb-2x32gb-ddr5-6000-cl30.jpg",
+   "hargaUrl": "https://viraindo.com/memory.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "ram-vengeance-ddr5-32gb-2x16gb-6000mt-s-cl36-c",
@@ -1643,10 +1291,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.corsair.com/us/en/p/memory/cmk32gx5m2e6000z36/vengeance-32gb-2x16gb-ddr5-dram-6000mts-cl36-memory-kit-grey-cmk32gx5m2e6000z36",
    "lastVerified": "2026-07-29",
-   "harga": 890000,
-   "hargaSumber": "model-kelas",
+   "harga": 9250000,
+   "hargaSumber": "toko",
    "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-vengeance-ddr5-32gb-2x16gb-6000mt-s-cl36-c.jpg"
+   "imageAsset": "assets/images/komponen/ram-vengeance-ddr5-32gb-2x16gb-6000mt-s-cl36-c.jpg",
+   "hargaUrl": "https://viraindo.com/memory.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "ram-flare-x5-ddr5-32gb-2x16gb-6000mt-s-cl36-f5",
@@ -1659,10 +1309,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.gskill.com/specification/165/396/1662622664/F5-6000J3636F16GX2-FX5-Specification",
    "lastVerified": "2026-07-29",
-   "harga": 960000,
-   "hargaSumber": "model-kelas",
+   "harga": 5850000,
+   "hargaSumber": "toko",
    "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-flare-x5-ddr5-32gb-2x16gb-6000mt-s-cl36-f5.jpg"
+   "imageAsset": "assets/images/komponen/ram-flare-x5-ddr5-32gb-2x16gb-6000mt-s-cl36-f5.jpg",
+   "hargaUrl": "https://viraindo.com/memory.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "ram-t-force-delta-rgb-ddr5-32gb-2x16gb-6000mt",
@@ -1675,42 +1327,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.teamgroupinc.com/en/product-detail/memory/T-FORCE/delta-rgb-ddr5-black/delta-rgb-ddr5-black-FF3D532G6000HC30DC01/",
    "lastVerified": "2026-07-29",
-   "harga": 1025000,
-   "hargaSumber": "model-kelas",
+   "harga": 7800000,
+   "hargaSumber": "toko",
    "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-t-force-delta-rgb-ddr5-32gb-2x16gb-6000mt.jpg"
-  },
-  {
-   "id": "ram-vengeance-rgb-rs-ddr5-64gb-2x32gb-6000mt-s",
-   "type": "ram",
-   "nama": "Corsair Vengeance RGB RS DDR5 64GB (2x32GB) 6000MT/s CL40 (CMG64GX5M2D6000Z40)",
-   "ramType": "DDR5",
-   "capacityGb": 64,
-   "speedMhz": 6000,
-   "modules": 2,
-   "sumberData": "lowellwoodiblessi-2026",
-   "sumberSpesifikasi": "https://www.corsair.com/us/en/p/memory/cmg64gx5m2d6000z40/vengeance-rgb-rs-64gb-2x32gb-ddr5-dram-6000mt-s-cl40-memory-kit-grey-cmg64gx5m2d6000z40",
-   "lastVerified": "2026-07-29",
-   "harga": 2240000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-vengeance-rgb-rs-ddr5-64gb-2x32gb-6000mt-s.jpg"
-  },
-  {
-   "id": "ram-trident-z5-ck-rgb-ddr5-48gb-2x24gb-8200mt",
-   "type": "ram",
-   "nama": "G.Skill Trident Z5 CK RGB DDR5 48GB (2x24GB) 8200MT/s CL40 CU-DIMM (F5-8200C4052G24GX2-TZ5CRK)",
-   "ramType": "DDR5",
-   "capacityGb": 48,
-   "speedMhz": 8200,
-   "modules": 2,
-   "sumberData": "lowellwoodiblessi-2026",
-   "sumberSpesifikasi": "https://www.gskill.com/specification/165/437/1730699700/F5-8200C4052G24GX2-TZ5CRK-Specification",
-   "lastVerified": "2026-07-29",
-   "harga": 1970000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-trident-z5-ck-rgb-ddr5-48gb-2x24gb-8200mt.jpg"
+   "imageAsset": "assets/images/komponen/ram-t-force-delta-rgb-ddr5-32gb-2x16gb-6000mt.jpg",
+   "hargaUrl": "https://viraindo.com/memory.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "ram-trident-z5-neo-rgb-ddr5-64gb-2x32gb-6000mt",
@@ -1723,10 +1345,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.gskill.com/specification/165/390/1730883449/F5-6000J3636F32GX2-TZ5NR-Specification",
    "lastVerified": "2026-07-29",
-   "harga": 2305000,
-   "hargaSumber": "model-kelas",
+   "harga": 11150000,
+   "hargaSumber": "toko",
    "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-trident-z5-neo-rgb-ddr5-64gb-2x32gb-6000mt.jpg"
+   "imageAsset": "assets/images/komponen/ram-trident-z5-neo-rgb-ddr5-64gb-2x32gb-6000mt.jpg",
+   "hargaUrl": "https://viraindo.com/memory.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "ram-flare-x5-ddr5-64gb-2x32gb-6000mt-s-cl30-f5",
@@ -1739,10 +1363,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.gskill.com/specification/165/396/1691400033/F5-6000J3040G32GX2-FX5-Specification",
    "lastVerified": "2026-07-29",
-   "harga": 2375000,
-   "hargaSumber": "model-kelas",
+   "harga": 10750000,
+   "hargaSumber": "toko",
    "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-flare-x5-ddr5-64gb-2x32gb-6000mt-s-cl30-f5.jpg"
+   "imageAsset": "assets/images/komponen/ram-flare-x5-ddr5-64gb-2x32gb-6000mt-s-cl30-f5.jpg",
+   "hargaUrl": "https://viraindo.com/memory.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "ram-trident-z5-rgb-ddr5-96gb-2x48gb-6400mt-s-c",
@@ -1755,10 +1381,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.gskill.com/specification/165/374/1681113538/F5-6400J3239F48GX2-TZ5RK-Specification",
    "lastVerified": "2026-07-29",
-   "harga": 2510000,
-   "hargaSumber": "model-kelas",
+   "harga": 16500000,
+   "hargaSumber": "toko",
    "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-trident-z5-rgb-ddr5-96gb-2x48gb-6400mt-s-c.jpg"
+   "imageAsset": "assets/images/komponen/ram-trident-z5-rgb-ddr5-96gb-2x48gb-6400mt-s-c.jpg",
+   "hargaUrl": "https://viraindo.com/memory.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "ram-trident-z5-neo-rgb-ddr5-96gb-2x48gb-6000mt",
@@ -1771,10 +1399,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.gskill.com/specification/165/390/1736133551/F5-6000J2836F48GX2-TZ5NR-Specification",
    "lastVerified": "2026-07-29",
-   "harga": 2440000,
-   "hargaSumber": "model-kelas",
+   "harga": 12200000,
+   "hargaSumber": "toko",
    "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-trident-z5-neo-rgb-ddr5-96gb-2x48gb-6000mt.jpg"
+   "imageAsset": "assets/images/komponen/ram-trident-z5-neo-rgb-ddr5-96gb-2x48gb-6000mt.jpg",
+   "hargaUrl": "https://viraindo.com/memory.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "ram-trident-z5-neo-rgb-ddr5-128gb-2x64gb-6000m",
@@ -1787,190 +1417,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.gskill.com/product/165/390/1750730617/F5-6000J3644D64GX2-TZ5NR",
    "lastVerified": "2026-07-29",
-   "harga": 2575000,
-   "hargaSumber": "model-kelas",
+   "harga": 25800000,
+   "hargaSumber": "toko",
    "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-trident-z5-neo-rgb-ddr5-128gb-2x64gb-6000m.jpg"
-  },
-  {
-   "id": "ram-ff3d548g8200hc38edc01",
-   "type": "ram",
-   "nama": "TEAMGROUP FF3D548G8200HC38EDC01",
-   "ramType": "DDR5",
-   "capacityGb": 48,
-   "speedMhz": 8200,
-   "modules": 2,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/ram/teamgroup-ff3d548g8200hc38edc01/",
-   "harga": 2035000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-ff3d548g8200hc38edc01.jpg"
-  },
-  {
-   "id": "ram-f5-8200j4052f24gx2-tz5rw",
-   "type": "ram",
-   "nama": "G.Skill F5-8200J4052F24GX2-TZ5RW",
-   "ramType": "DDR5",
-   "capacityGb": 48,
-   "speedMhz": 8200,
-   "modules": 2,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/ram/g-skill-f5-8200j4052f24gx2-tz5rw/",
-   "harga": 2105000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-f5-8200j4052f24gx2-tz5rw.jpg"
-  },
-  {
-   "id": "ram-f5-8000j4048f24gx2-tz5rs",
-   "type": "ram",
-   "nama": "G.Skill F5-8000J4048F24GX2-TZ5RS",
-   "ramType": "DDR5",
-   "capacityGb": 48,
-   "speedMhz": 8000,
-   "modules": 2,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/ram/g-skill-f5-8000j4048f24gx2-tz5rs/",
-   "harga": 1835000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-f5-8000j4048f24gx2-tz5rs.jpg"
-  },
-  {
-   "id": "ram-pvxr532g80c38k",
-   "type": "ram",
-   "nama": "Patriot Memory PVXR532G80C38K",
-   "ramType": "DDR5",
-   "capacityGb": 32,
-   "speedMhz": 8000,
-   "modules": 2,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/ram/patriot-memory-pvxr532g80c38k/",
-   "harga": 1635000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-pvxr532g80c38k.jpg"
-  },
-  {
-   "id": "ram-f5-8000j4048f24gx2-tz5rw",
-   "type": "ram",
-   "nama": "G.Skill F5-8000J4048F24GX2-TZ5RW",
-   "ramType": "DDR5",
-   "capacityGb": 48,
-   "speedMhz": 8000,
-   "modules": 2,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/ram/g-skill-f5-8000j4048f24gx2-tz5rw/",
-   "harga": 1900000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-f5-8000j4048f24gx2-tz5rw.jpg"
-  },
-  {
-   "id": "ram-f5-7800j3646h16gx2-tz5rk",
-   "type": "ram",
-   "nama": "G.Skill F5-7800J3646H16GX2-TZ5RK",
-   "ramType": "DDR5",
-   "capacityGb": 32,
-   "speedMhz": 7800,
-   "modules": 2,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/ram/g-skill-f5-7800j3646h16gx2-tz5rk/",
-   "harga": 1500000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-f5-7800j3646h16gx2-tz5rk.jpg"
-  },
-  {
-   "id": "ram-f5-7800j3646h16gx2-tz5rs",
-   "type": "ram",
-   "nama": "G.Skill F5-7800J3646H16GX2-TZ5RS",
-   "ramType": "DDR5",
-   "capacityGb": 32,
-   "speedMhz": 7800,
-   "modules": 2,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/ram/g-skill-f5-7800j3646h16gx2-tz5rs/",
-   "harga": 1565000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-f5-7800j3646h16gx2-tz5rs.jpg"
-  },
-  {
-   "id": "ram-f5-7600j3646g16gx2-tz5rk",
-   "type": "ram",
-   "nama": "G.Skill F5-7600J3646G16GX2-TZ5RK",
-   "ramType": "DDR5",
-   "capacityGb": 32,
-   "speedMhz": 7600,
-   "modules": 2,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/ram/g-skill-f5-7600j3646g16gx2-tz5rk/",
-   "harga": 1365000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-f5-7600j3646g16gx2-tz5rk.jpg"
-  },
-  {
-   "id": "ram-f5-7600j3646g16gx2-tz5rs",
-   "type": "ram",
-   "nama": "G.Skill F5-7600J3646G16GX2-TZ5RS",
-   "ramType": "DDR5",
-   "capacityGb": 32,
-   "speedMhz": 7600,
-   "modules": 2,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/ram/g-skill-f5-7600j3646g16gx2-tz5rs/",
-   "harga": 1430000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-f5-7600j3646g16gx2-tz5rs.jpg"
-  },
-  {
-   "id": "ram-f5-7600j3852f24gx2-tz5rk",
-   "type": "ram",
-   "nama": "G.Skill F5-7600J3852F24GX2-TZ5RK",
-   "ramType": "DDR5",
-   "capacityGb": 48,
-   "speedMhz": 7600,
-   "modules": 2,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/ram/g-skill-f5-7600j3852f24gx2-tz5rk/",
-   "harga": 1700000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-f5-7600j3852f24gx2-tz5rk.jpg"
-  },
-  {
-   "id": "ram-f5-7600j3848f24gx2-tz5rw",
-   "type": "ram",
-   "nama": "G.Skill F5-7600J3848F24GX2-TZ5RW",
-   "ramType": "DDR5",
-   "capacityGb": 48,
-   "speedMhz": 7600,
-   "modules": 2,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/ram/g-skill-f5-7600j3848f24gx2-tz5rw/",
-   "harga": 1765000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-f5-7600j3848f24gx2-tz5rw.jpg"
-  },
-  {
-   "id": "ram-ff4d532g7200hc34adc01",
-   "type": "ram",
-   "nama": "TEAMGROUP FF4D532G7200HC34ADC01",
-   "ramType": "DDR5",
-   "capacityGb": 32,
-   "speedMhz": 7200,
-   "modules": 2,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/ram/teamgroup-ff4d532g7200hc34adc01/",
-   "harga": 1095000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-ff4d532g7200hc34adc01.jpg"
+   "imageAsset": "assets/images/komponen/ram-trident-z5-neo-rgb-ddr5-128gb-2x64gb-6000m.jpg",
+   "hargaUrl": "https://viraindo.com/memory.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "ram-ax5u7200c3416g-dclarwh",
@@ -1982,10 +1434,12 @@
    "modules": 2,
    "sumberData": "adrianberindeie",
    "sumberSpesifikasi": "https://pcbuilder.net/component-details/ram/xpg-ax5u7200c3416g-dclarwh/",
-   "harga": 1160000,
-   "hargaSumber": "model-kelas",
+   "harga": 11100000,
+   "hargaSumber": "toko",
    "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-ax5u7200c3416g-dclarwh.jpg"
+   "imageAsset": "assets/images/komponen/ram-ax5u7200c3416g-dclarwh.jpg",
+   "hargaUrl": "https://viraindo.com/memory.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "ram-ax5u7200c3416g-dclarbk",
@@ -1997,25 +1451,12 @@
    "modules": 2,
    "sumberData": "adrianberindeie",
    "sumberSpesifikasi": "https://pcbuilder.net/component-details/ram/xpg-ax5u7200c3416g-dclarbk/",
-   "harga": 1230000,
-   "hargaSumber": "model-kelas",
+   "harga": 11100000,
+   "hargaSumber": "toko",
    "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-ax5u7200c3416g-dclarbk.jpg"
-  },
-  {
-   "id": "ram-ctcwd532g7200hc34adc01",
-   "type": "ram",
-   "nama": "TEAMGROUP CTCWD532G7200HC34ADC01",
-   "ramType": "DDR5",
-   "capacityGb": 32,
-   "speedMhz": 7200,
-   "modules": 2,
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/ram/teamgroup-ctcwd532g7200hc34adc01/",
-   "harga": 1295000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 77.54,
-   "imageAsset": "assets/images/komponen/ram-ctcwd532g7200hc34adc01.jpg"
+   "imageAsset": "assets/images/komponen/ram-ax5u7200c3416g-dclarbk.jpg",
+   "hargaUrl": "https://viraindo.com/memory.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "storage-black-sn850x-2tb",
@@ -2027,10 +1468,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/western-digital/collateral/brochure/brochure-wd-color-brand.pdf",
    "lastVerified": "2026-07-24",
-   "harga": 2390000,
-   "hargaSumber": "model-kelas",
+   "harga": 7990000,
+   "hargaSumber": "toko",
    "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-black-sn850x-2tb.jpg"
+   "imageAsset": "assets/images/komponen/storage-black-sn850x-2tb.jpg",
+   "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=WDSSDIM20045X",
+   "hargaCocok": "persis"
   },
   {
    "id": "storage-t705-2tb",
@@ -2042,10 +1485,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://eu.crucial.com/content/dam/crucial/ssd-products/t705/flyers/b2c/crucial-t705-b2c-product-flyer-en.pdf",
    "lastVerified": "2026-07-24",
-   "harga": 2475000,
-   "hargaSumber": "model-kelas",
+   "harga": 5650000,
+   "hargaSumber": "toko",
    "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-t705-2tb.jpg"
+   "imageAsset": "assets/images/komponen/storage-t705-2tb.jpg",
+   "hargaUrl": "https://viraindo.com/storage.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "storage-black-sn850x-4tb",
@@ -2057,10 +1502,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/western-digital/collateral/brochure/brochure-wd-color-brand.pdf",
    "lastVerified": "2026-07-24",
-   "harga": 2815000,
-   "hargaSumber": "model-kelas",
+   "harga": 19736000,
+   "hargaSumber": "toko",
    "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-black-sn850x-4tb.jpg"
+   "imageAsset": "assets/images/komponen/storage-black-sn850x-4tb.jpg",
+   "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=WDSSDIM20046X",
+   "hargaCocok": "persis"
   },
   {
    "id": "storage-9100-pro-1tb",
@@ -2072,10 +1519,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/samsung-1tb-9100-pro-nvme-2-0/p/N82E16820147902",
    "lastVerified": "2026-07-29",
-   "harga": 1545000,
-   "hargaSumber": "model-kelas",
+   "harga": 4350000,
+   "hargaSumber": "toko",
    "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-9100-pro-1tb.jpg"
+   "imageAsset": "assets/images/komponen/storage-9100-pro-1tb.jpg",
+   "hargaUrl": "https://viraindo.com/storage.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "storage-9100-pro-2tb",
@@ -2087,10 +1536,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/samsung-2tb-9100-pro-nvme-2-0/p/N82E16820147903",
    "lastVerified": "2026-07-29",
-   "harga": 2560000,
-   "hargaSumber": "model-kelas",
+   "harga": 11400000,
+   "hargaSumber": "toko",
    "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-9100-pro-2tb.jpg"
+   "imageAsset": "assets/images/komponen/storage-9100-pro-2tb.jpg",
+   "hargaUrl": "https://viraindo.com/storage.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "storage-9100-pro-4tb",
@@ -2102,10 +1553,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/samsung-4tb-9100-pro-nvme-2-0/p/N82E16820147904",
    "lastVerified": "2026-07-29",
-   "harga": 3070000,
-   "hargaSumber": "model-kelas",
+   "harga": 22800000,
+   "hargaSumber": "toko",
    "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-9100-pro-4tb.jpg"
+   "imageAsset": "assets/images/komponen/storage-9100-pro-4tb.jpg",
+   "hargaUrl": "https://viraindo.com/storage.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "storage-990-pro-1tb",
@@ -2117,10 +1570,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/samsung-1tb-990-pro-nvme-2-0/p/N82E16820147860",
    "lastVerified": "2026-07-29",
-   "harga": 1375000,
-   "hargaSumber": "model-kelas",
+   "harga": 4200000,
+   "hargaSumber": "toko",
    "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-990-pro-1tb.jpg"
+   "imageAsset": "assets/images/komponen/storage-990-pro-1tb.jpg",
+   "hargaUrl": "https://viraindo.com/storage.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "storage-990-pro-4tb",
@@ -2132,10 +1587,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/samsung-4tb-990-pro-nvme-2-0/p/N82E16820147879",
    "lastVerified": "2026-07-29",
-   "harga": 2900000,
-   "hargaSumber": "model-kelas",
+   "harga": 18800000,
+   "hargaSumber": "toko",
    "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-990-pro-4tb.jpg"
+   "imageAsset": "assets/images/komponen/storage-990-pro-4tb.jpg",
+   "hargaUrl": "https://viraindo.com/storage.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "storage-990-evo-plus-4tb",
@@ -2147,10 +1604,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/samsung-4tb-990-evo-plus-nvme-2-0/p/N82E16820147901",
    "lastVerified": "2026-07-29",
-   "harga": 2985000,
-   "hargaSumber": "model-kelas",
+   "harga": 17100000,
+   "hargaSumber": "toko",
    "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-990-evo-plus-4tb.jpg"
+   "imageAsset": "assets/images/komponen/storage-990-evo-plus-4tb.jpg",
+   "hargaUrl": "https://viraindo.com/storage.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "storage-870-evo-2tb",
@@ -2162,25 +1621,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/samsung-2tb-870-evo-series-sata/p/N82E16820147794",
    "lastVerified": "2026-07-29",
-   "harga": 2220000,
-   "hargaSumber": "model-kelas",
+   "harga": 9200000,
+   "hargaSumber": "toko",
    "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-870-evo-2tb.jpg"
-  },
-  {
-   "id": "storage-wd-blue-sa510-2tb",
-   "type": "storage",
-   "nama": "Western Digital WD Blue SA510 2TB",
-   "capacityGb": 2000,
-   "readMbps": 560,
-   "storageInterface": "SATA III",
-   "sumberData": "lowellwoodiblessi-2026",
-   "sumberSpesifikasi": "https://www.newegg.com/western-digital-2tb-sa510-sata/p/N82E16820250251",
-   "lastVerified": "2026-07-29",
-   "harga": 2305000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-wd-blue-sa510-2tb.jpg"
+   "imageAsset": "assets/images/komponen/storage-870-evo-2tb.jpg",
+   "hargaUrl": "https://viraindo.com/storage.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "storage-wd-black-sn8100-2tb",
@@ -2192,10 +1638,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/western-digital-2tb-nvme/p/N82E16820250279",
    "lastVerified": "2026-07-29",
-   "harga": 2645000,
-   "hargaSumber": "model-kelas",
+   "harga": 10512000,
+   "hargaSumber": "toko",
    "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-wd-black-sn8100-2tb.jpg"
+   "imageAsset": "assets/images/komponen/storage-wd-black-sn8100-2tb.jpg",
+   "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=WDSSDIM20072X",
+   "hargaCocok": "persis"
   },
   {
    "id": "storage-wd-black-sn8100-4tb",
@@ -2207,10 +1655,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/western-digital-4tb-nvme/p/N82E16820250280",
    "lastVerified": "2026-07-29",
-   "harga": 3155000,
-   "hargaSumber": "model-kelas",
+   "harga": 21645000,
+   "hargaSumber": "toko",
    "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-wd-black-sn8100-4tb.jpg"
+   "imageAsset": "assets/images/komponen/storage-wd-black-sn8100-4tb.jpg",
+   "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=WDSSDIM20073X",
+   "hargaCocok": "persis"
   },
   {
    "id": "storage-wd-black-sn850x-8tb",
@@ -2222,10 +1672,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/western-digital-8tb-black/p/N82E16820250270",
    "lastVerified": "2026-07-29",
-   "harga": 3240000,
-   "hargaSumber": "model-kelas",
+   "harga": 35961000,
+   "hargaSumber": "toko",
    "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-wd-black-sn850x-8tb.jpg"
+   "imageAsset": "assets/images/komponen/storage-wd-black-sn850x-8tb.jpg",
+   "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=WDSSDIM20079X",
+   "hargaCocok": "persis"
   },
   {
    "id": "storage-wd-black-sn7100-1tb",
@@ -2237,136 +1689,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/western-digital-1tb-sn7100-nvme/p/N82E16820250276",
    "lastVerified": "2026-07-29",
-   "harga": 1460000,
-   "hargaSumber": "model-kelas",
+   "harga": 3737000,
+   "hargaSumber": "toko",
    "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-wd-black-sn7100-1tb.jpg"
-  },
-  {
-   "id": "storage-evo-970-1tb-pcie-gen3-x4-nvme-m-2-2280-int",
-   "type": "storage",
-   "nama": "Samsung EVO 970 1TB PCIe Gen3 x4 NVMe M.2-2280 Internal",
-   "capacityGb": 1024,
-   "readMbps": 3400,
-   "storageInterface": "NVMe PCIe 3.0 x4",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/storage/samsung-970-evo-mz-v7e1t0bw/",
-   "harga": 1885000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-evo-970-1tb-pcie-gen3-x4-nvme-m-2-2280-int.jpg"
-  },
-  {
-   "id": "storage-evo-970-500gb-pcie-nvme-m-2-2280-internal",
-   "type": "storage",
-   "nama": "Samsung EVO 970. 500GB PCIe NVMe M.2-2280 Internal Solid",
-   "capacityGb": 500,
-   "readMbps": 3400,
-   "storageInterface": "NVMe PCIe 3.0 x4",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/storage/samsung-evo-970-mz-v7e500bw/",
-   "harga": 1205000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-evo-970-500gb-pcie-nvme-m-2-2280-internal.jpg"
-  },
-  {
-   "id": "storage-p1-500gb-pcie-gen3-x4-nvme-m-2-2280-intern",
-   "type": "storage",
-   "nama": "Crucial P1 500GB PCIe Gen3 x4 NVMe M.2-2280 Internal Solid",
-   "capacityGb": 500,
-   "readMbps": 1900,
-   "storageInterface": "NVMe PCIe 3.0 x4",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/storage/crucial-p1-ct500p1ssd8/",
-   "harga": 1120000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-p1-500gb-pcie-gen3-x4-nvme-m-2-2280-intern.jpg"
-  },
-  {
-   "id": "storage-wd-blue-1tb-sata-3-6gb-s-m-2-2280-3d-nand",
-   "type": "storage",
-   "nama": "Western Digital WD Blue 1TB SATA 3 6Gb/s. M.2-2280 3D NAND Internal",
-   "capacityGb": 1024,
-   "readMbps": 560,
-   "storageInterface": "SATA III",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/storage/western-digital-blue-wds100t2b0b/",
-   "harga": 1630000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-wd-blue-1tb-sata-3-6gb-s-m-2-2280-3d-nand.jpg"
-  },
-  {
-   "id": "storage-evo-860-500gb-sata-3-6gb-s-2-5-internal-so",
-   "type": "storage",
-   "nama": "Samsung EVO 860. 500GB SATA 3 6Gb/s. 2.5\" Internal Solid",
-   "capacityGb": 500,
-   "readMbps": 550,
-   "storageInterface": "SATA III",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/storage/samsung-evo-500-mz-76e500b-am/",
-   "harga": 1035000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-evo-860-500gb-sata-3-6gb-s-2-5-internal-so.jpg"
-  },
-  {
-   "id": "storage-evo-970-plus-1tb-pcie-gen3-x4-nvme-m-2-228",
-   "type": "storage",
-   "nama": "Samsung EVO 970 Plus 1TB PCIe Gen3 x4 NVMe M.2-2280",
-   "capacityGb": 1024,
-   "readMbps": 3500,
-   "storageInterface": "NVMe PCIe 3.0 x4",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/storage/samsung-evo-970-mz-v7s1t0b-am/",
-   "harga": 1970000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-evo-970-plus-1tb-pcie-gen3-x4-nvme-m-2-228.jpg"
-  },
-  {
-   "id": "storage-evo-970-plus-250gb-pcie-nvme-m-2-2280-inte",
-   "type": "storage",
-   "nama": "Samsung EVO 970 Plus 250GB PCIe NVMe M.2-2280 Internal",
-   "capacityGb": 250,
-   "readMbps": 3500,
-   "storageInterface": "NVMe PCIe 3.0 x4",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/storage/samsung-evo-970-mz-v7s250b-am/",
-   "harga": 950000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-evo-970-plus-250gb-pcie-nvme-m-2-2280-inte.jpg"
-  },
-  {
-   "id": "storage-mx500-1tb-3d-nand-sata-3-6gb-s-2-5-interna",
-   "type": "storage",
-   "nama": "Crucial MX500 1TB 3D NAND SATA 3 6Gb/s. 2.5\" Internal Solid",
-   "capacityGb": 1024,
-   "readMbps": 560,
-   "storageInterface": "SATA III",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/storage/crucial-mx-500-ct1000mx500ssd1/",
-   "harga": 1715000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-mx500-1tb-3d-nand-sata-3-6gb-s-2-5-interna.jpg"
-  },
-  {
-   "id": "storage-evo-970-plus-500gb-pcie-m-2-2280-nvme-inte",
-   "type": "storage",
-   "nama": "Samsung EVO 970 Plus 500GB PCIe M.2-2280 NVMe Internal",
-   "capacityGb": 500,
-   "readMbps": 3500,
-   "storageInterface": "NVMe PCIe 3.0 x4",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/storage/samsung-evo-970-mz-v7s500b-am/",
-   "harga": 1290000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-evo-970-plus-500gb-pcie-m-2-2280-nvme-inte.jpg"
+   "imageAsset": "assets/images/komponen/storage-wd-black-sn7100-1tb.jpg",
+   "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=WDSSDIM20064X",
+   "hargaCocok": "persis"
   },
   {
    "id": "storage-xpg-sx8200-pro-1tb-3d-nand-pcie-gen3-nvme",
@@ -2377,52 +1705,12 @@
    "storageInterface": "NVMe PCIe 3.0 x4",
    "sumberData": "adrianberindeie",
    "sumberSpesifikasi": "https://pcbuilder.net/component-details/storage/adata-xpg-sx8200-pro-asx8200pnp-1tt-c/",
-   "harga": 2055000,
-   "hargaSumber": "model-kelas",
+   "harga": 2400000,
+   "hargaSumber": "toko",
    "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-xpg-sx8200-pro-1tb-3d-nand-pcie-gen3-nvme.jpg"
-  },
-  {
-   "id": "storage-ssd-860-evo-2tb-sata-6gb-s-2-5-internal-so",
-   "type": "storage",
-   "nama": "Samsung SSD 860 EVO 2TB SATA 6Gb/s. 2.5\" Internal Solid",
-   "capacityGb": 2048,
-   "readMbps": 550,
-   "storageInterface": "SATA III",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/storage/samsung-evo-860-mz-76e2t0b-am/",
-   "harga": 2730000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-ssd-860-evo-2tb-sata-6gb-s-2-5-internal-so.jpg"
-  },
-  {
-   "id": "storage-wd-blue-1tb-sata-6gb-s-3d-nand-2-5-interna",
-   "type": "storage",
-   "nama": "Western Digital WD Blue 1TB SATA 6Gb/s 3D NAND 2.5\" Internal Solid",
-   "capacityGb": 1024,
-   "readMbps": 560,
-   "storageInterface": "SATA III",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/storage/western-digital-blue-wds100t2b0a/",
-   "harga": 1800000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-wd-blue-1tb-sata-6gb-s-3d-nand-2-5-interna.jpg"
-  },
-  {
-   "id": "storage-rocket-1tb-pcie-gen4-nvme-m-2-2280-extreme",
-   "type": "storage",
-   "nama": "Sabrent Rocket 1TB PCIe Gen4 NVMe M.2-2280 Extreme",
-   "capacityGb": 1024,
-   "readMbps": 5000,
-   "storageInterface": "NVMe PCIe 4.0 x4",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/storage/sabrent-rocket-4-0-sb-rocket-nvme4-1tb/",
-   "harga": 2140000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 97.64,
-   "imageAsset": "assets/images/komponen/storage-rocket-1tb-pcie-gen4-nvme-m-2-2280-extreme.jpg"
+   "imageAsset": "assets/images/komponen/storage-xpg-sx8200-pro-1tb-3d-nand-pcie-gen3-nvme.jpg",
+   "hargaUrl": "https://viraindo.com/storage.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "psu-rm750x-2024-750w-80-gold",
@@ -2434,11 +1722,13 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.corsair.com/us/en/p/psu/cp-9020285-na/rmx-series-rm750x-fully-modular-power-supply-cp-9020285-na",
    "lastVerified": "2026-07-24",
-   "harga": 2925000,
-   "hargaSumber": "dataset",
+   "harga": 2413000,
+   "hargaSumber": "toko",
    "hargaEur": 149.99,
    "hargaMatch": "Corsair RM750X 750W 80 Plus Gold Modular Blanca",
-   "imageAsset": "assets/images/komponen/psu-rm750x-2024-750w-80-gold.jpg"
+   "imageAsset": "assets/images/komponen/psu-rm750x-2024-750w-80-gold.jpg",
+   "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=CSPSUATX0015X",
+   "hargaCocok": "mirip"
   },
   {
    "id": "psu-rm850x-2024-850w-80-gold",
@@ -2450,11 +1740,13 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.corsair.com/us/en/p/psu/cp-9020270-na/rmx-series-rm850x-fully-modular-power-supply-cp-9020270-na",
    "lastVerified": "2026-07-24",
-   "harga": 3280000,
-   "hargaSumber": "dataset",
+   "harga": 2600000,
+   "hargaSumber": "toko",
    "hargaEur": 167.98,
    "hargaMatch": "Corsair RM850X 850W 80 Plus Gold Modular Blanca",
-   "imageAsset": "assets/images/komponen/psu-rm850x-2024-850w-80-gold.jpg"
+   "imageAsset": "assets/images/komponen/psu-rm850x-2024-850w-80-gold.jpg",
+   "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=CSPSUATX069X",
+   "hargaCocok": "mirip"
   },
   {
    "id": "psu-hx1000i-1000w-80-platinum",
@@ -2466,11 +1758,13 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.corsair.com/us/en/p/psu/cp-9020259-na/hx1000i-fully-modular-ultra-low-noise-platinum-atx-1000-watt-pc-power-supply-cp-9020259-na",
    "lastVerified": "2026-06-09",
-   "harga": 4485000,
-   "hargaSumber": "dataset",
+   "harga": 4585000,
+   "hargaSumber": "toko",
    "hargaEur": 229.98,
    "hargaMatch": "Corsair HX1000i 1000W 80 Plus Platinum Modular",
-   "imageAsset": "assets/images/komponen/psu-hx1000i-1000w-80-platinum.jpg"
+   "imageAsset": "assets/images/komponen/psu-hx1000i-1000w-80-platinum.jpg",
+   "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=CSPSUATX0022X",
+   "hargaCocok": "mirip"
   },
   {
    "id": "psu-dark-power-13-750w",
@@ -2482,25 +1776,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.bequiet.com/en/powersupply/4044",
    "lastVerified": "2026-07-29",
-   "harga": 1330000,
-   "hargaSumber": "model-kelas",
+   "harga": 3160000,
+   "hargaSumber": "toko",
    "hargaEur": 78.7,
-   "imageAsset": "assets/images/komponen/psu-dark-power-13-750w.jpg"
-  },
-  {
-   "id": "psu-power-zone-2-1000w",
-   "type": "psu",
-   "nama": "be quiet! Power Zone 2 1000W",
-   "wattage": 1000,
-   "efficiency": "80+ Platinum",
-   "psuFormFactor": "ATX",
-   "sumberData": "lowellwoodiblessi-2026",
-   "sumberSpesifikasi": "https://www.bequiet.com/en/powersupply/5762",
-   "lastVerified": "2026-07-29",
-   "harga": 2210000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 78.7,
-   "imageAsset": "assets/images/komponen/psu-power-zone-2-1000w.jpg"
+   "imageAsset": "assets/images/komponen/psu-dark-power-13-750w.jpg",
+   "hargaUrl": "https://viraindo.com/psu.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "psu-toughpower-gt-850w",
@@ -2512,10 +1793,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/thermaltake-atx-3-1-compatible-850-w-meet-80-plus-gold-at-115vac-input-power-supplies-black-ps-tpt-0850fnfagu-3/p/1HU-0014-006W8",
    "lastVerified": "2026-07-29",
-   "harga": 1650000,
-   "hargaSumber": "model-kelas",
+   "harga": 1418000,
+   "hargaSumber": "toko",
    "hargaEur": 78.7,
-   "imageAsset": "assets/images/komponen/psu-toughpower-gt-850w.jpg"
+   "imageAsset": "assets/images/komponen/psu-toughpower-gt-850w.jpg",
+   "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=TTPSUATX094X",
+   "hargaCocok": "mirip"
   },
   {
    "id": "psu-mwe-gold-850-v3-atx-3-1",
@@ -2527,10 +1810,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.coolermaster.com/en-global/products/mwe-gold-850-v3-atx-3-1/?tab=tech_spec",
    "lastVerified": "2026-07-29",
-   "harga": 1730000,
-   "hargaSumber": "model-kelas",
+   "harga": 1100000,
+   "hargaSumber": "toko",
    "hargaEur": 78.7,
-   "imageAsset": "assets/images/komponen/psu-mwe-gold-850-v3-atx-3-1.jpg"
+   "imageAsset": "assets/images/komponen/psu-mwe-gold-850-v3-atx-3-1.jpg",
+   "hargaUrl": "https://viraindo.com/psu.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "psu-c1000-gold-atx-3-1",
@@ -2542,10 +1827,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/nzxt-pa-0g2bb-us-1000-w/p/N82E16817116052",
    "lastVerified": "2026-07-29",
-   "harga": 2290000,
-   "hargaSumber": "model-kelas",
+   "harga": 2380000,
+   "hargaSumber": "toko",
    "hargaEur": 78.7,
-   "imageAsset": "assets/images/komponen/psu-c1000-gold-atx-3-1.jpg"
+   "imageAsset": "assets/images/komponen/psu-c1000-gold-atx-3-1.jpg",
+   "hargaUrl": "https://viraindo.com/psu.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "psu-rog-strix-1000w-platinum",
@@ -2557,10 +1844,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://rog.asus.com/power-supply-units/rog-strix/rog-strix-1000p-gaming/spec/",
    "lastVerified": "2026-07-29",
-   "harga": 2370000,
-   "hargaSumber": "model-kelas",
+   "harga": 4300000,
+   "hargaSumber": "toko",
    "hargaEur": 78.7,
-   "imageAsset": "assets/images/komponen/psu-rog-strix-1000w-platinum.jpg"
+   "imageAsset": "assets/images/komponen/psu-rog-strix-1000w-platinum.jpg",
+   "hargaUrl": "https://viraindo.com/psu.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "psu-sp750-v2-gold-sp750g-b",
@@ -2572,25 +1861,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://lian-li.com/product/sp-v2/",
    "lastVerified": "2026-07-29",
-   "harga": 1410000,
-   "hargaSumber": "model-kelas",
+   "harga": 1780000,
+   "hargaSumber": "toko",
    "hargaEur": 78.7,
-   "imageAsset": "assets/images/komponen/psu-sp750-v2-gold-sp750g-b.jpg"
-  },
-  {
-   "id": "psu-phantom-gaming-pg-1600g",
-   "type": "psu",
-   "nama": "ASRock Phantom Gaming PG-1600G",
-   "wattage": 1600,
-   "efficiency": "80+ Gold",
-   "psuFormFactor": "ATX",
-   "sumberData": "lowellwoodiblessi-2026",
-   "sumberSpesifikasi": "https://pg.asrock.com/Power-Supply/PG-1600G/index.asp",
-   "lastVerified": "2026-07-29",
-   "harga": 2610000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 78.7,
-   "imageAsset": "assets/images/komponen/psu-phantom-gaming-pg-1600g.jpg"
+   "imageAsset": "assets/images/komponen/psu-sp750-v2-gold-sp750g-b.jpg",
+   "hargaUrl": "https://viraindo.com/psu.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "psu-mpg-a850gs-pcie5",
@@ -2602,68 +1878,12 @@
    "sumberData": "lowellwoodiblessi-2026",
    "sumberSpesifikasi": "https://www.newegg.com/msi-atx12v-850-w-up-to-90-power-supplies-black-mpg-a850gs-pcie5/p/N82E16817701031",
    "lastVerified": "2026-07-29",
-   "harga": 1810000,
-   "hargaSumber": "model-kelas",
+   "harga": 2060000,
+   "hargaSumber": "toko",
    "hargaEur": 78.7,
-   "imageAsset": "assets/images/komponen/psu-mpg-a850gs-pcie5.jpg"
-  },
-  {
-   "id": "psu-ps-tpd-0850nnfagu-3",
-   "type": "psu",
-   "nama": "Thermaltake PS-TPD-0850NNFAGU-3",
-   "wattage": 850,
-   "efficiency": "80+ Gold",
-   "psuFormFactor": "ATX",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/power-supply/thermaltake-ps-tpd-0850nnfagu-3/",
-   "harga": 1890000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 78.7,
-   "imageAsset": "assets/images/komponen/psu-ps-tpd-0850nnfagu-3.jpg"
-  },
-  {
-   "id": "psu-toughpower-pf1",
-   "type": "psu",
-   "nama": "Thermaltake Toughpower PF1",
-   "wattage": 850,
-   "efficiency": "80+ Platinum",
-   "psuFormFactor": "ATX",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/power-supply/thermaltake-toughpower-pf1-ps-tpd-0850fnfapu-1/",
-   "harga": 2730000,
-   "hargaSumber": "dataset",
-   "hargaEur": 139.98,
-   "hargaMatch": "Thermaltake Toughpower PF1 750W 80 Plus Platinum Modular",
-   "imageAsset": "assets/images/komponen/psu-toughpower-pf1.jpg"
-  },
-  {
-   "id": "psu-spd-0700np",
-   "type": "psu",
-   "nama": "Thermaltake SPD-0700NP",
-   "wattage": 700,
-   "efficiency": "80+ White",
-   "psuFormFactor": "ATX",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/power-supply/thermaltake-spd-0700np/",
-   "harga": 1170000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 78.7,
-   "imageAsset": "assets/images/komponen/psu-spd-0700np.jpg"
-  },
-  {
-   "id": "psu-toughpower-gx1",
-   "type": "psu",
-   "nama": "Thermaltake Toughpower GX1",
-   "wattage": 600,
-   "efficiency": "80+ Gold",
-   "psuFormFactor": "ATX",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/power-supply/thermaltake-toughpower-gx1-ps-tpd-0600nnfagu-1/",
-   "harga": 2325000,
-   "hargaSumber": "dataset",
-   "hargaEur": 119.0,
-   "hargaMatch": "Thermaltake Toughpower GX1 RGB 700W 80 Plus Gold",
-   "imageAsset": "assets/images/komponen/psu-toughpower-gx1.jpg"
+   "imageAsset": "assets/images/komponen/psu-mpg-a850gs-pcie5.jpg",
+   "hargaUrl": "https://viraindo.com/psu.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "psu-smart-600",
@@ -2674,108 +1894,12 @@
    "psuFormFactor": "ATX",
    "sumberData": "adrianberindeie",
    "sumberSpesifikasi": "https://pcbuilder.net/component-details/power-supply/thermaltake-smart-600-ps-spd-0600npcwus-w/",
-   "harga": 1010000,
-   "hargaSumber": "model-kelas",
+   "harga": 790000,
+   "hargaSumber": "toko",
    "hargaEur": 78.7,
-   "imageAsset": "assets/images/komponen/psu-smart-600.jpg"
-  },
-  {
-   "id": "psu-ps-spd-0500npcwus-w",
-   "type": "psu",
-   "nama": "Thermaltake PS-SPD-0500NPCWUS-W",
-   "wattage": 500,
-   "efficiency": "80+ White",
-   "psuFormFactor": "ATX",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/power-supply/thermaltake-ps-spd-0500npcwus-w/",
-   "harga": 850000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 78.7,
-   "imageAsset": "assets/images/komponen/psu-ps-spd-0500npcwus-w.jpg"
-  },
-  {
-   "id": "psu-ps-spd-0430npcwus-w",
-   "type": "psu",
-   "nama": "Thermaltake PS-SPD-0430NPCWUS-W",
-   "wattage": 430,
-   "efficiency": "80+ White",
-   "psuFormFactor": "ATX",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/power-supply/thermaltake-ps-spd-0430npcwus-w/",
-   "harga": 770000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 78.7,
-   "imageAsset": "assets/images/komponen/psu-ps-spd-0430npcwus-w.jpg"
-  },
-  {
-   "id": "psu-220-g6-0850-x1",
-   "type": "psu",
-   "nama": "EVGA 220-G6-0850-X1",
-   "wattage": 850,
-   "efficiency": "80+ Gold",
-   "psuFormFactor": "ATX",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/power-supply/evga-220-g6-0850-x1/",
-   "harga": 2050000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 78.7,
-   "imageAsset": "assets/images/komponen/psu-220-g6-0850-x1.jpg"
-  },
-  {
-   "id": "psu-220-gt-0650-y1",
-   "type": "psu",
-   "nama": "EVGA 220-GT-0650-Y1",
-   "wattage": 650,
-   "efficiency": "80+ Gold",
-   "psuFormFactor": "ATX",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/power-supply/evga-220-gt-0650-y1/",
-   "harga": 1090000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 78.7,
-   "imageAsset": "assets/images/komponen/psu-220-gt-0650-y1.jpg"
-  },
-  {
-   "id": "psu-220-gt-1300-x1",
-   "type": "psu",
-   "nama": "EVGA 220-GT-1300-X1",
-   "wattage": 1300,
-   "efficiency": "80+ Gold",
-   "psuFormFactor": "ATX",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/power-supply/evga-220-gt-1300-x1/",
-   "harga": 2530000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 78.7,
-   "imageAsset": "assets/images/komponen/psu-220-gt-1300-x1.jpg"
-  },
-  {
-   "id": "psu-220-gt-0750-y1",
-   "type": "psu",
-   "nama": "EVGA 220-GT-0750-Y1",
-   "wattage": 750,
-   "efficiency": "80+ Gold",
-   "psuFormFactor": "ATX",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/power-supply/evga-220-gt-0750-y1/",
-   "harga": 1490000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 78.7,
-   "imageAsset": "assets/images/komponen/psu-220-gt-0750-y1.jpg"
-  },
-  {
-   "id": "psu-supernova-1000-g6",
-   "type": "psu",
-   "nama": "EVGA SuperNOVA 1000 G6",
-   "wattage": 1000,
-   "efficiency": "80+ Gold",
-   "psuFormFactor": "ATX",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/power-supply/evga-supernova-1000-g6-220-g6-1000-x1/",
-   "harga": 2450000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 78.7,
-   "imageAsset": "assets/images/komponen/psu-supernova-1000-g6.jpg"
+   "imageAsset": "assets/images/komponen/psu-smart-600.jpg",
+   "hargaUrl": "https://viraindo.com/psu.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "case-h7-flow-2024",
@@ -2789,10 +1913,12 @@
    "sumberSpesifikasi": "https://support.nzxt.com/hc/en-us/articles/40379376386203-H7-Flow-2024-Specs",
    "lastVerified": "2026-07-24",
    "catatanPsu": "psuFormFactor dugaan dari form factor case (ATX); sumber utama tidak mencantumkan ukuran PSU",
-   "harga": 1755000,
-   "hargaSumber": "model-kelas",
+   "harga": 1640000,
+   "hargaSumber": "toko",
    "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-h7-flow-2024.jpg"
+   "imageAsset": "assets/images/komponen/case-h7-flow-2024.jpg",
+   "hargaUrl": "https://viraindo.com/casing.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "case-meshify-2-compact",
@@ -2806,10 +1932,12 @@
    "sumberSpesifikasi": "https://www.fractal-design.com/products/cases/meshify-series/meshify-2-compact/meshify-2-compact-black-dark-tg/",
    "lastVerified": "2026-06-09",
    "catatanPsu": "psuFormFactor dugaan dari form factor case (ATX); sumber utama tidak mencantumkan ukuran PSU",
-   "harga": 965000,
-   "hargaSumber": "model-kelas",
+   "harga": 1620000,
+   "hargaSumber": "toko",
    "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-meshify-2-compact.jpg"
+   "imageAsset": "assets/images/komponen/case-meshify-2-compact.jpg",
+   "hargaUrl": "https://viraindo.com/casing.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "case-pop-air-mini",
@@ -2823,10 +1951,12 @@
    "sumberSpesifikasi": "https://www.fractal-design.com/products/cases/pop-series/pop-mini-air/pop-mini-air-rgb-black-tg-clear-tint/",
    "lastVerified": "2026-06-09",
    "catatanPsu": "psuFormFactor dugaan dari form factor case (mATX); sumber utama tidak mencantumkan ukuran PSU",
-   "harga": 1190000,
-   "hargaSumber": "model-kelas",
+   "harga": 1000000,
+   "hargaSumber": "toko",
    "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-pop-air-mini.jpg"
+   "imageAsset": "assets/images/komponen/case-pop-air-mini.jpg",
+   "hargaUrl": "https://viraindo.com/casing.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "case-o11-dynamic-evo-rgb",
@@ -2840,10 +1970,12 @@
    "sumberSpesifikasi": "https://lian-li.com/product/o11d-evo-rgb/",
    "lastVerified": "2026-07-24",
    "catatanPsu": "psuFormFactor dugaan dari form factor case (ATX); sumber utama tidak mencantumkan ukuran PSU",
-   "harga": 2320000,
-   "hargaSumber": "model-kelas",
+   "harga": 2950000,
+   "hargaSumber": "toko",
    "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-o11-dynamic-evo-rgb.jpg"
+   "imageAsset": "assets/images/komponen/case-o11-dynamic-evo-rgb.jpg",
+   "hargaUrl": "https://viraindo.com/casing.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "case-frame-4000d-rs-argb",
@@ -2857,10 +1989,12 @@
    "sumberSpesifikasi": "https://www.newegg.com/corsair-atx-mid-tower-frame-4000d-rs-argb-steel-tempered-glass-computer-case-black/p/N82E16811139228",
    "lastVerified": "2026-07-29",
    "catatanPsu": "psuFormFactor dugaan dari form factor case (ATX); sumber utama tidak mencantumkan ukuran PSU",
-   "harga": 2265000,
-   "hargaSumber": "model-kelas",
+   "harga": 1460000,
+   "hargaSumber": "toko",
    "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-frame-4000d-rs-argb.jpg"
+   "imageAsset": "assets/images/komponen/case-frame-4000d-rs-argb.jpg",
+   "hargaUrl": "https://viraindo.com/casing.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "case-h5-flow-2024-edition-cc-h52fb-01",
@@ -2874,27 +2008,12 @@
    "sumberSpesifikasi": "https://www.newegg.com/nzxt-atx-mid-tower-h5-flow-sgcc-steel-dark-tinted-tempered-glass-case-black-cc-h52fb-01/p/N82E16811146365",
    "lastVerified": "2026-07-29",
    "catatanPsu": "psuFormFactor dugaan dari form factor case (ATX); sumber utama tidak mencantumkan ukuran PSU",
-   "harga": 1810000,
-   "hargaSumber": "model-kelas",
+   "harga": 1210000,
+   "hargaSumber": "toko",
    "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-h5-flow-2024-edition-cc-h52fb-01.jpg"
-  },
-  {
-   "id": "case-vector-v100rx-black",
-   "type": "casing",
-   "nama": "Lian Li Vector V100RX (Black)",
-   "supportedFormFactors": "ATX,mATX,ITX",
-   "maxGpuLengthMm": 420,
-   "maxCoolerHeightMm": 178,
-   "psuFormFactor": "ATX",
-   "sumberData": "lowellwoodiblessi-2026",
-   "sumberSpesifikasi": "https://lian-li.com/product/vector-v100/",
-   "lastVerified": "2026-07-29",
-   "catatanPsu": "psuFormFactor dugaan dari form factor case (ATX); sumber utama tidak mencantumkan ukuran PSU",
-   "harga": 2095000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-vector-v100rx-black.jpg"
+   "imageAsset": "assets/images/komponen/case-h5-flow-2024-edition-cc-h52fb-01.jpg",
+   "hargaUrl": "https://viraindo.com/casing.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "case-view-270-plus-tg-argb-ca-1y7-00m1wn-01",
@@ -2908,10 +2027,12 @@
    "sumberSpesifikasi": "https://www.newegg.com/thermaltake-e-atx-mid-tower-chassis-cases-black/p/2AM-000X-00321",
    "lastVerified": "2026-07-29",
    "catatanPsu": "psuFormFactor dugaan dari form factor case (ATX); sumber utama tidak mencantumkan ukuran PSU",
-   "harga": 2150000,
-   "hargaSumber": "model-kelas",
+   "harga": 1080000,
+   "hargaSumber": "toko",
    "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-view-270-plus-tg-argb-ca-1y7-00m1wn-01.jpg"
+   "imageAsset": "assets/images/komponen/case-view-270-plus-tg-argb-ca-1y7-00m1wn-01.jpg",
+   "hargaUrl": "https://viraindo.com/casing.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "case-xr-black",
@@ -2925,27 +2046,12 @@
    "sumberSpesifikasi": "https://www.newegg.com/montech-atx-mid-tower-cases-black-xr-b/p/2AM-00CN-00061",
    "lastVerified": "2026-07-29",
    "catatanPsu": "psuFormFactor dugaan dari form factor case (ATX); sumber utama tidak mencantumkan ukuran PSU",
-   "harga": 2210000,
-   "hargaSumber": "model-kelas",
+   "harga": 770000,
+   "hargaSumber": "toko",
    "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-xr-black.jpg"
-  },
-  {
-   "id": "case-pure-base-501-black-bg073",
-   "type": "casing",
-   "nama": "be quiet! Pure Base 501 Black (BG073)",
-   "supportedFormFactors": "ATX,mATX,ITX",
-   "maxGpuLengthMm": 368,
-   "maxCoolerHeightMm": 178,
-   "psuFormFactor": "ATX",
-   "sumberData": "lowellwoodiblessi-2026",
-   "sumberSpesifikasi": "https://www.bequiet.com/en/case/5321",
-   "lastVerified": "2026-07-29",
-   "catatanPsu": "psuFormFactor dugaan dari form factor case (ATX); sumber utama tidak mencantumkan ukuran PSU",
-   "harga": 1245000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-pure-base-501-black-bg073.jpg"
+   "imageAsset": "assets/images/komponen/case-xr-black.jpg",
+   "hargaUrl": "https://viraindo.com/casing.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "case-masterbox-q300l-mcb-q300l-kann-s00",
@@ -2959,10 +2065,12 @@
    "sumberSpesifikasi": "https://www.newegg.com/cooler-master-micro-atx-tower-masterbox-q300l-steel-plastic-computer-case-black/p/N82E16811119331",
    "lastVerified": "2026-07-29",
    "catatanPsu": "psuFormFactor dugaan dari form factor case (mATX); sumber utama tidak mencantumkan ukuran PSU",
-   "harga": 1020000,
-   "hargaSumber": "model-kelas",
+   "harga": 570000,
+   "hargaSumber": "toko",
    "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-masterbox-q300l-mcb-q300l-kann-s00.jpg"
+   "imageAsset": "assets/images/komponen/case-masterbox-q300l-mcb-q300l-kann-s00.jpg",
+   "hargaUrl": "https://viraindo.com/casing.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "case-a3-matx-black-a3x-us",
@@ -2976,10 +2084,12 @@
    "sumberSpesifikasi": "https://lian-li.com/product/a3-matx/",
    "lastVerified": "2026-07-29",
    "catatanPsu": "psuFormFactor dugaan dari form factor case (mATX); sumber utama tidak mencantumkan ukuran PSU",
-   "harga": 2040000,
-   "hargaSumber": "model-kelas",
+   "harga": 1230000,
+   "hargaSumber": "toko",
    "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-a3-matx-black-a3x-us.jpg"
+   "imageAsset": "assets/images/komponen/case-a3-matx-black-a3x-us.jpg",
+   "hargaUrl": "https://viraindo.com/casing.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "case-nr200-mcb-nr200-knnn-s00",
@@ -2993,10 +2103,12 @@
    "sumberSpesifikasi": "https://www.newegg.com/cooler-master-mini-itx-tower-masterbox-nr200-steel-plastic-mesh-computer-case-black-mcb-nr200-knnn-s00/p/N82E16811119407",
    "lastVerified": "2026-07-29",
    "catatanPsu": "psuFormFactor dugaan dari form factor case (ITX); sumber utama tidak mencantumkan ukuran PSU",
-   "harga": 795000,
-   "hargaSumber": "model-kelas",
+   "harga": 875000,
+   "hargaSumber": "toko",
    "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-nr200-mcb-nr200-knnn-s00.jpg"
+   "imageAsset": "assets/images/komponen/case-nr200-mcb-nr200-knnn-s00.jpg",
+   "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=CMCHSMTWR00R032",
+   "hargaCocok": "persis"
   },
   {
    "id": "case-ridge-black",
@@ -3010,10 +2122,12 @@
    "sumberSpesifikasi": "https://www.fractal-design.com/products/cases/ridge/ridge/black/",
    "lastVerified": "2026-07-29",
    "catatanPsu": "psuFormFactor dugaan dari form factor case (ITX); sumber utama tidak mencantumkan ukuran PSU",
-   "harga": 850000,
-   "hargaSumber": "model-kelas",
+   "harga": 2200000,
+   "hargaSumber": "toko",
    "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-ridge-black.jpg"
+   "imageAsset": "assets/images/komponen/case-ridge-black.jpg",
+   "hargaUrl": "https://viraindo.com/casing.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "case-terra-jade",
@@ -3027,10 +2141,12 @@
    "sumberSpesifikasi": "https://www.fractal-design.com/products/cases/terra/terra/jade/",
    "lastVerified": "2026-07-29",
    "catatanPsu": "psuFormFactor dugaan dari form factor case (ITX); sumber utama tidak mencantumkan ukuran PSU",
-   "harga": 740000,
-   "hargaSumber": "model-kelas",
+   "harga": 2700000,
+   "hargaSumber": "toko",
    "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-terra-jade.jpg"
+   "imageAsset": "assets/images/komponen/case-terra-jade.jpg",
+   "hargaUrl": "https://viraindo.com/casing.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "case-h510",
@@ -3043,11 +2159,13 @@
    "sumberData": "adrianberindeie",
    "sumberSpesifikasi": "https://pcbuilder.net/component-details/case/nzxt-h510b-w1-ca-h510b-w1/",
    "supportedRadiator": "120,280",
-   "harga": 3885000,
-   "hargaSumber": "dataset",
+   "harga": 1310000,
+   "hargaSumber": "toko",
    "hargaEur": 199.0,
    "hargaMatch": "NZXT H510 Alliance Edición Limitada Cristal Templado USB 3.1 Azul",
-   "imageAsset": "assets/images/komponen/case-h510.jpg"
+   "imageAsset": "assets/images/komponen/case-h510.jpg",
+   "hargaUrl": "https://viraindo.com/casing.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "case-h510-elite-premium-mid-tower-atx-case-pc-g",
@@ -3060,10 +2178,12 @@
    "sumberData": "adrianberindeie",
    "sumberSpesifikasi": "https://pcbuilder.net/component-details/case/nzxt-h510-elite-ca-h510e-w1/",
    "supportedRadiator": "120,280",
-   "harga": 1305000,
-   "hargaSumber": "model-kelas",
+   "harga": 1950000,
+   "hargaSumber": "toko",
    "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-h510-elite-premium-mid-tower-atx-case-pc-g.jpg"
+   "imageAsset": "assets/images/komponen/case-h510-elite-premium-mid-tower-atx-case-pc-g.jpg",
+   "hargaUrl": "https://viraindo.com/casing.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "case-h510-compact-atx-mid-tower-pc-gaming-case",
@@ -3076,10 +2196,12 @@
    "sumberData": "adrianberindeie",
    "sumberSpesifikasi": "https://pcbuilder.net/component-details/case/nzxt-h510b-ca-h510b-br/",
    "supportedRadiator": "120,280",
-   "harga": 1585000,
-   "hargaSumber": "model-kelas",
+   "harga": 1310000,
+   "hargaSumber": "toko",
    "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-h510-compact-atx-mid-tower-pc-gaming-case.jpg"
+   "imageAsset": "assets/images/komponen/case-h510-compact-atx-mid-tower-pc-gaming-case.jpg",
+   "hargaUrl": "https://viraindo.com/casing.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "case-h510i-compact-atx-mid-tower-pc-gaming-case",
@@ -3092,10 +2214,12 @@
    "sumberData": "adrianberindeie",
    "sumberSpesifikasi": "https://pcbuilder.net/component-details/case/nzxt-h510i-ca-h510i-w1/",
    "supportedRadiator": "120,280",
-   "harga": 1645000,
-   "hargaSumber": "model-kelas",
+   "harga": 1385000,
+   "hargaSumber": "toko",
    "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-h510i-compact-atx-mid-tower-pc-gaming-case.jpg"
+   "imageAsset": "assets/images/komponen/case-h510i-compact-atx-mid-tower-pc-gaming-case.jpg",
+   "hargaUrl": "https://viraindo.com/casing.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "case-h510-elite",
@@ -3108,11 +2232,13 @@
    "sumberData": "adrianberindeie",
    "sumberSpesifikasi": "https://pcbuilder.net/component-details/case/nzxt-h510-elite-ca-h510e-b1/",
    "supportedRadiator": "120,280",
-   "harga": 3120000,
-   "hargaSumber": "dataset",
+   "harga": 1950000,
+   "hargaSumber": "toko",
    "hargaEur": 159.99,
    "hargaMatch": "NZXT H510 Elite Cristal Templado USB 3.1 RGB Negro Mate",
-   "imageAsset": "assets/images/komponen/case-h510-elite.jpg"
+   "imageAsset": "assets/images/komponen/case-h510-elite.jpg",
+   "hargaUrl": "https://viraindo.com/casing.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "case-h510i",
@@ -3125,11 +2251,13 @@
    "sumberData": "adrianberindeie",
    "sumberSpesifikasi": "https://pcbuilder.net/component-details/case/nzxt-h510i-ca-h510i-b1/",
    "supportedRadiator": "120,280",
-   "harga": 2145000,
-   "hargaSumber": "dataset",
+   "harga": 1385000,
+   "hargaSumber": "toko",
    "hargaEur": 109.99,
    "hargaMatch": "NZXT H510i Cristal Templado USB 3.1 RGB Negro Mate",
-   "imageAsset": "assets/images/komponen/case-h510i.jpg"
+   "imageAsset": "assets/images/komponen/case-h510i.jpg",
+   "hargaUrl": "https://viraindo.com/casing.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "case-masterbox-q300l-micro-atx-tower-with-magne",
@@ -3142,10 +2270,12 @@
    "sumberData": "adrianberindeie",
    "sumberSpesifikasi": "https://pcbuilder.net/component-details/case/cooler-master-q300l-mcb-q300l-kann-s00/",
    "supportedRadiator": "120,240",
-   "harga": 1080000,
-   "hargaSumber": "model-kelas",
+   "harga": 570000,
+   "hargaSumber": "toko",
    "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-masterbox-q300l-micro-atx-tower-with-magne.jpg"
+   "imageAsset": "assets/images/komponen/case-masterbox-q300l-micro-atx-tower-with-magne.jpg",
+   "hargaUrl": "https://viraindo.com/casing.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "case-masterbox-q500l-micro-atx-tower-with-atx",
@@ -3158,11 +2288,13 @@
    "sumberData": "adrianberindeie",
    "sumberSpesifikasi": "https://pcbuilder.net/component-details/case/cooler-master-masterbox-q500l-mcb-q500l-kann-s00/",
    "supportedRadiator": "120,240",
-   "harga": 855000,
-   "hargaSumber": "dataset",
+   "harga": 555000,
+   "hargaSumber": "toko",
    "hargaEur": 43.74,
    "hargaMatch": "Cooler Master MasterBox Q500L USB 3.0 Negra",
-   "imageAsset": "assets/images/komponen/case-masterbox-q500l-micro-atx-tower-with-atx.jpg"
+   "imageAsset": "assets/images/komponen/case-masterbox-q500l-micro-atx-tower-with-atx.jpg",
+   "hargaUrl": "https://viraindo.com/casing.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "case-masterbox-td500-mesh-white-airflow-atx-mid",
@@ -3175,10 +2307,12 @@
    "sumberData": "adrianberindeie",
    "sumberSpesifikasi": "https://pcbuilder.net/component-details/case/cooler-master-masterbox-td500-mcb-d500d-wgnn-s01/",
    "supportedRadiator": "120,360",
-   "harga": 1870000,
-   "hargaSumber": "model-kelas",
+   "harga": 1310000,
+   "hargaSumber": "toko",
    "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-masterbox-td500-mesh-white-airflow-atx-mid.jpg"
+   "imageAsset": "assets/images/komponen/case-masterbox-td500-mesh-white-airflow-atx-mid.jpg",
+   "hargaUrl": "https://viraindo.com/casing.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "case-masterbox-td500-mesh-airflow-atx-mid-tower",
@@ -3191,10 +2325,12 @@
    "sumberData": "adrianberindeie",
    "sumberSpesifikasi": "https://pcbuilder.net/component-details/case/cooler-master-masterbox-td500-mcb-d500d-kgnn-s01/",
    "supportedRadiator": "120,360",
-   "harga": 1925000,
-   "hargaSumber": "model-kelas",
+   "harga": 1310000,
+   "hargaSumber": "toko",
    "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-masterbox-td500-mesh-airflow-atx-mid-tower.jpg"
+   "imageAsset": "assets/images/komponen/case-masterbox-td500-mesh-airflow-atx-mid-tower.jpg",
+   "hargaUrl": "https://viraindo.com/casing.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "case-masterbox-mb311l-argb-airflow-micro-atx-to",
@@ -3207,42 +2343,12 @@
    "sumberData": "adrianberindeie",
    "sumberSpesifikasi": "https://pcbuilder.net/component-details/case/cooler-master-masterbox-mb311l-mcb-b311l-kgnn-s02/",
    "supportedRadiator": "120,240,280",
-   "harga": 910000,
-   "hargaSumber": "model-kelas",
+   "harga": 755000,
+   "hargaSumber": "toko",
    "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-masterbox-mb311l-argb-airflow-micro-atx-to.jpg"
-  },
-  {
-   "id": "case-masterbox-mb530p-atx-mid-tower-with-three",
-   "type": "casing",
-   "nama": "Cooler Master MasterBox MB530P ATX Mid-Tower with Three Tempered",
-   "supportedFormFactors": "ATX,mATX,ITX",
-   "maxGpuLengthMm": 410,
-   "maxCoolerHeightMm": 165,
-   "psuFormFactor": "ATX",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/case/cooler-master-masterbox-mb530p-mcb-b530p-khnn-s01/",
-   "supportedRadiator": "120,140,360",
-   "harga": 1980000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-masterbox-mb530p-atx-mid-tower-with-three.jpg"
-  },
-  {
-   "id": "case-v200-tempered-glass-rgb-edition-12v-mb-syn",
-   "type": "casing",
-   "nama": "Thermaltake V200 Tempered Glass RGB Edition 12V MB Sync Capable",
-   "supportedFormFactors": "ATX,mATX,ITX",
-   "maxGpuLengthMm": 320,
-   "maxCoolerHeightMm": 160,
-   "psuFormFactor": "ATX",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/case/thermaltake-v200-ca-1k8-00m1wn-01/",
-   "supportedRadiator": "120,240,360",
-   "harga": 680000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-v200-tempered-glass-rgb-edition-12v-mb-syn.jpg"
+   "imageAsset": "assets/images/komponen/case-masterbox-mb311l-argb-airflow-micro-atx-to.jpg",
+   "hargaUrl": "https://viraindo.com/casing.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "case-pure-base-500dx-white-mid-tower-atx-case-a",
@@ -3255,26 +2361,12 @@
    "sumberData": "adrianberindeie",
    "sumberSpesifikasi": "https://pcbuilder.net/component-details/case/be-quiet-pure-base-500dx-bgw38/",
    "supportedRadiator": "140,240,360",
-   "harga": 1415000,
-   "hargaSumber": "model-kelas",
+   "harga": 1730000,
+   "hargaSumber": "toko",
    "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-pure-base-500dx-white-mid-tower-atx-case-a.jpg"
-  },
-  {
-   "id": "case-pure-base-500-window-black-atx-midi-tower",
-   "type": "casing",
-   "nama": "be quiet! Pure Base 500 Window Black. ATX. midi tower",
-   "supportedFormFactors": "ATX,mATX,ITX",
-   "maxGpuLengthMm": 369,
-   "maxCoolerHeightMm": 190,
-   "psuFormFactor": "ATX",
-   "sumberData": "adrianberindeie",
-   "sumberSpesifikasi": "https://pcbuilder.net/component-details/case/be-quiet-pure-base-500-bgw34/",
-   "supportedRadiator": "140,240,360",
-   "harga": 1475000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 69.99,
-   "imageAsset": "assets/images/komponen/case-pure-base-500-window-black-atx-midi-tower.jpg"
+   "imageAsset": "assets/images/komponen/case-pure-base-500dx-white-mid-tower-atx-case-a.jpg",
+   "hargaUrl": "https://viraindo.com/casing.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "cooler-nh-d15-chromax-black",
@@ -3285,10 +2377,12 @@
    "heightMm": 168,
    "sumberData": "produsen",
    "sumberSpesifikasi": "https://www.avadirect.com/NH-D15-chromax-black-165mm-Height-225W-TDP-Copper-Aluminum-CPU-Cooler/Product/13033405",
-   "harga": 1195000,
-   "hargaSumber": "model-kelas",
+   "harga": 1780000,
+   "hargaSumber": "toko",
    "hargaEur": 40.84,
-   "imageAsset": "assets/images/komponen/cooler-nh-d15-chromax-black.jpg"
+   "imageAsset": "assets/images/komponen/cooler-nh-d15-chromax-black.jpg",
+   "hargaUrl": "https://viraindo.com/cooler.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "cooler-nh-u12s-redux",
@@ -3299,10 +2393,12 @@
    "heightMm": 158,
    "sumberData": "produsen",
    "sumberSpesifikasi": "https://www.avadirect.com/NH-U12S-Redux-158mm-Height-160W-TDP-Nickel-plated-Copper-Aluminum-CPU-Cooler/Product/13995510",
-   "harga": 860000,
-   "hargaSumber": "model-kelas",
+   "harga": 730000,
+   "hargaSumber": "toko",
    "hargaEur": 40.84,
-   "imageAsset": "assets/images/komponen/cooler-nh-u12s-redux.jpg"
+   "imageAsset": "assets/images/komponen/cooler-nh-u12s-redux.jpg",
+   "hargaUrl": "https://viraindo.com/cooler.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cooler-nh-l12s",
@@ -3313,10 +2409,12 @@
    "heightMm": 86,
    "sumberData": "produsen",
    "sumberSpesifikasi": "https://www.avadirect.com/NH-L12S-70mm-Height-110W-TDP-Copper-Aluminum-CPU-Cooler/Product/12157689",
-   "harga": 565000,
-   "hargaSumber": "model-kelas",
+   "harga": 890000,
+   "hargaSumber": "toko",
    "hargaEur": 40.84,
-   "imageAsset": "assets/images/komponen/cooler-nh-l12s.jpg"
+   "imageAsset": "assets/images/komponen/cooler-nh-l12s.jpg",
+   "hargaUrl": "https://viraindo.com/cooler.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cooler-nh-l9i-17xx-chromax-black",
@@ -3327,10 +2425,12 @@
    "heightMm": 37,
    "sumberData": "produsen",
    "sumberSpesifikasi": "https://www.avadirect.com/NH-L9i-17xx-chromax-black-37mm-Height-75W-TDP-Copper-Aluminum-CPU-Cooler/Product/14862296",
-   "harga": 400000,
-   "hargaSumber": "model-kelas",
+   "harga": 820000,
+   "hargaSumber": "toko",
    "hargaEur": 40.84,
-   "imageAsset": "assets/images/komponen/cooler-nh-l9i-17xx-chromax-black.jpg"
+   "imageAsset": "assets/images/komponen/cooler-nh-l9i-17xx-chromax-black.jpg",
+   "hargaUrl": "https://viraindo.com/cooler.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cooler-nh-l9x65",
@@ -3341,24 +2441,12 @@
    "heightMm": 65,
    "sumberData": "produsen",
    "sumberSpesifikasi": "https://www.avadirect.com/NH-L9x65-65mm-Height-85W-TDP-Copper-Aluminum-CPU-Cooler/Product/9932183",
-   "harga": 440000,
-   "hargaSumber": "model-kelas",
+   "harga": 990000,
+   "hargaSumber": "toko",
    "hargaEur": 40.84,
-   "imageAsset": "assets/images/komponen/cooler-nh-l9x65.jpg"
-  },
-  {
-   "id": "cooler-nh-c14s",
-   "type": "cooler",
-   "nama": "Noctua NH-C14S",
-   "coolerType": "Udara",
-   "maxTdpWatt": 145,
-   "heightMm": 142,
-   "sumberData": "produsen",
-   "sumberSpesifikasi": "https://www.avadirect.com/NH-C14S-142mm-Height-145W-TDP-Copper-Aluminum-CPU-Cooler/Product/9987230",
-   "harga": 775000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 40.84,
-   "imageAsset": "assets/images/komponen/cooler-nh-c14s.jpg"
+   "imageAsset": "assets/images/komponen/cooler-nh-l9x65.jpg",
+   "hargaUrl": "https://viraindo.com/cooler.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "cooler-dark-rock-pro-5",
@@ -3369,24 +2457,12 @@
    "heightMm": 168,
    "sumberData": "produsen",
    "sumberSpesifikasi": "https://www.avadirect.com/Dark-Rock-Pro-5-168mm-Height-270W-TDP-Copper-Aluminum-CPU-Cooler/Product/17102386",
-   "harga": 1320000,
-   "hargaSumber": "model-kelas",
+   "harga": 1430000,
+   "hargaSumber": "toko",
    "hargaEur": 40.84,
-   "imageAsset": "assets/images/komponen/cooler-dark-rock-pro-5.jpg"
-  },
-  {
-   "id": "cooler-dark-rock-5",
-   "type": "cooler",
-   "nama": "be quiet! Dark Rock 5",
-   "coolerType": "Udara",
-   "maxTdpWatt": 210,
-   "heightMm": 161,
-   "sumberData": "produsen",
-   "sumberSpesifikasi": "https://www.avadirect.com/Dark-Rock-5-161mm-Height-210W-TDP-Copper-Aluminum-CPU-Cooler/Product/17792557",
-   "harga": 1110000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 40.84,
-   "imageAsset": "assets/images/komponen/cooler-dark-rock-5.jpg"
+   "imageAsset": "assets/images/komponen/cooler-dark-rock-pro-5.jpg",
+   "hargaUrl": "https://viraindo.com/cooler.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "cooler-dark-rock-slim",
@@ -3397,10 +2473,12 @@
    "heightMm": 159,
    "sumberData": "produsen",
    "sumberSpesifikasi": "https://www.avadirect.com/Dark-Rock-Slim-159mm-Height-180W-TDP-Copper-Aluminum-CPU-Cooler/Product/12867909",
-   "harga": 945000,
-   "hargaSumber": "model-kelas",
+   "harga": 950000,
+   "hargaSumber": "toko",
    "hargaEur": 40.84,
-   "imageAsset": "assets/images/komponen/cooler-dark-rock-slim.jpg"
+   "imageAsset": "assets/images/komponen/cooler-dark-rock-slim.jpg",
+   "hargaUrl": "https://viraindo.com/cooler.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "cooler-pure-rock-3-black",
@@ -3411,24 +2489,12 @@
    "heightMm": 154,
    "sumberData": "produsen",
    "sumberSpesifikasi": "https://www.avadirect.com/Pure-Rock-3-Black-154mm-Height-190W-TDP-Copper-Aluminum-CPU-Cooler/Product/18393279",
-   "harga": 985000,
-   "hargaSumber": "model-kelas",
+   "harga": 485000,
+   "hargaSumber": "toko",
    "hargaEur": 40.84,
-   "imageAsset": "assets/images/komponen/cooler-pure-rock-3-black.jpg"
-  },
-  {
-   "id": "cooler-pure-rock-slim-3",
-   "type": "cooler",
-   "nama": "be quiet! Pure Rock Slim 3",
-   "coolerType": "Udara",
-   "maxTdpWatt": 130,
-   "heightMm": 127,
-   "sumberData": "produsen",
-   "sumberSpesifikasi": "https://www.avadirect.com/Pure-Rock-Slim-3-127mm-Height-130W-TDP-Copper-Aluminum-Nickel-CPU-Cooler/Product/19583746",
-   "harga": 610000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 40.84,
-   "imageAsset": "assets/images/komponen/cooler-pure-rock-slim-3.jpg"
+   "imageAsset": "assets/images/komponen/cooler-pure-rock-3-black.jpg",
+   "hargaUrl": "https://viraindo.com/cooler.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "cooler-pure-rock-lp",
@@ -3439,10 +2505,12 @@
    "heightMm": 45,
    "sumberData": "produsen",
    "sumberSpesifikasi": "https://www.avadirect.com/PURE-ROCK-LP-45mm-Height-100W-TDP-Copper-Aluminum-CPU-Cooler/Product/15768929",
-   "harga": 525000,
-   "hargaSumber": "model-kelas",
+   "harga": 750000,
+   "hargaSumber": "toko",
    "hargaEur": 40.84,
-   "imageAsset": "assets/images/komponen/cooler-pure-rock-lp.jpg"
+   "imageAsset": "assets/images/komponen/cooler-pure-rock-lp.jpg",
+   "hargaUrl": "https://viraindo.com/cooler.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "cooler-peerless-assassin-120-se",
@@ -3453,10 +2521,12 @@
    "heightMm": 155,
    "sumberData": "produsen",
    "sumberSpesifikasi": "https://www.avadirect.com/Peerless-Assassin-120-SE-155mm-Height-265W-TDP-Copper-Aluminum-CPU-Cooler/Product/15070833",
-   "harga": 1275000,
-   "hargaSumber": "model-kelas",
+   "harga": 500000,
+   "hargaSumber": "toko",
    "hargaEur": 40.84,
-   "imageAsset": "assets/images/komponen/cooler-peerless-assassin-120-se.jpg"
+   "imageAsset": "assets/images/komponen/cooler-peerless-assassin-120-se.jpg",
+   "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=TRCLRACPU00U022X",
+   "hargaCocok": "persis"
   },
   {
    "id": "cooler-phantom-spirit-120-se",
@@ -3467,10 +2537,12 @@
    "heightMm": 154,
    "sumberData": "produsen",
    "sumberSpesifikasi": "https://www.avadirect.com/Phantom-Spirit-120-SE-154mm-Height-280W-TDP-Copper-Nickel-CPU-Cooler/Product/17873100",
-   "harga": 1360000,
-   "hargaSumber": "model-kelas",
+   "harga": 590000,
+   "hargaSumber": "toko",
    "hargaEur": 40.84,
-   "imageAsset": "assets/images/komponen/cooler-phantom-spirit-120-se.jpg"
+   "imageAsset": "assets/images/komponen/cooler-phantom-spirit-120-se.jpg",
+   "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=TRCLRACPU025X",
+   "hargaCocok": "persis"
   },
   {
    "id": "cooler-hyper-212-black",
@@ -3481,10 +2553,12 @@
    "heightMm": 152,
    "sumberData": "produsen",
    "sumberSpesifikasi": "https://www.avadirect.com/Hyper-212-Black-152mm-Height-210W-TDP-Copper-Aluminum-CPU-Cooler/Product/17085618",
-   "harga": 1150000,
-   "hargaSumber": "model-kelas",
+   "harga": 350000,
+   "hargaSumber": "toko",
    "hargaEur": 40.84,
-   "imageAsset": "assets/images/komponen/cooler-hyper-212-black.jpg"
+   "imageAsset": "assets/images/komponen/cooler-hyper-212-black.jpg",
+   "hargaUrl": "https://viraindo.com/cooler.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cooler-hyper-212-rgb-black-edition",
@@ -3495,10 +2569,12 @@
    "heightMm": 159,
    "sumberData": "produsen",
    "sumberSpesifikasi": "https://www.avadirect.com/Hyper-212-RGB-Black-Edition-Socket-1700-158-8mm-Height-140W-TDP-Aluminum-CPU-Cooler/Product/14791707",
-   "harga": 690000,
-   "hargaSumber": "model-kelas",
+   "harga": 350000,
+   "hargaSumber": "toko",
    "hargaEur": 40.84,
-   "imageAsset": "assets/images/komponen/cooler-hyper-212-rgb-black-edition.jpg"
+   "imageAsset": "assets/images/komponen/cooler-hyper-212-rgb-black-edition.jpg",
+   "hargaUrl": "https://viraindo.com/cooler.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cooler-hyper-212-3dhp-black",
@@ -3509,24 +2585,12 @@
    "heightMm": 158,
    "sumberData": "produsen",
    "sumberSpesifikasi": "https://www.avadirect.com/Hyper-212-3DHP-Black-158mm-Height-230W-TDP-Copper-Aluminum-CPU-Cooler/Product/19630831",
-   "harga": 1235000,
-   "hargaSumber": "model-kelas",
+   "harga": 375000,
+   "hargaSumber": "toko",
    "hargaEur": 40.84,
-   "imageAsset": "assets/images/komponen/cooler-hyper-212-3dhp-black.jpg"
-  },
-  {
-   "id": "cooler-toughair-310",
-   "type": "cooler",
-   "nama": "Thermaltake TOUGHAIR 310",
-   "coolerType": "Udara",
-   "maxTdpWatt": 170,
-   "heightMm": 160,
-   "sumberData": "produsen",
-   "sumberSpesifikasi": "https://www.avadirect.com/TOUGHAIR-310-160mm-Height-170W-TDP-Copper-Aluminum-CPU-Cooler/Product/14511028",
-   "harga": 900000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 40.84,
-   "imageAsset": "assets/images/komponen/cooler-toughair-310.jpg"
+   "imageAsset": "assets/images/komponen/cooler-hyper-212-3dhp-black.jpg",
+   "hargaUrl": "https://viraindo.com/cooler.html",
+   "hargaCocok": "persis"
   },
   {
    "id": "cooler-h7",
@@ -3537,24 +2601,12 @@
    "heightMm": 145,
    "sumberData": "produsen",
    "sumberSpesifikasi": "https://www.avadirect.com/H7-145mm-Height-140W-TDP-Copper-Nickel-CPU-Cooler/Product/13591692",
-   "harga": 735000,
-   "hargaSumber": "model-kelas",
+   "harga": 445000,
+   "hargaSumber": "toko",
    "hargaEur": 40.84,
-   "imageAsset": "assets/images/komponen/cooler-h7.jpg"
-  },
-  {
-   "id": "cooler-argon-ar11",
-   "type": "cooler",
-   "nama": "SilverStone Argon AR11",
-   "coolerType": "Udara",
-   "maxTdpWatt": 95,
-   "heightMm": 47,
-   "sumberData": "produsen",
-   "sumberSpesifikasi": "https://www.avadirect.com/SST-AR11-47mm-Height-95W-TDP-Copper-Aluminum-CPU-Cooler/Product/12031443",
-   "harga": 485000,
-   "hargaSumber": "model-kelas",
-   "hargaEur": 40.84,
-   "imageAsset": "assets/images/komponen/cooler-argon-ar11.jpg"
+   "imageAsset": "assets/images/komponen/cooler-h7.jpg",
+   "hargaUrl": "https://viraindo.com/cooler.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "cooler-shadow-rock-3",
@@ -3565,10 +2617,12 @@
    "heightMm": 163,
    "sumberData": "produsen",
    "sumberSpesifikasi": "https://www.bequiet.com/en/cpucooler/1743",
-   "harga": 1025000,
-   "hargaSumber": "model-kelas",
+   "harga": 690000,
+   "hargaSumber": "toko",
    "hargaEur": 40.84,
-   "imageAsset": "assets/images/komponen/cooler-shadow-rock-3.jpg"
+   "imageAsset": "assets/images/komponen/cooler-shadow-rock-3.jpg",
+   "hargaUrl": "https://viraindo.com/cooler.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "cooler-shadow-rock-lp",
@@ -3579,10 +2633,12 @@
    "heightMm": 76,
    "sumberData": "produsen",
    "sumberSpesifikasi": "https://www.bequiet.com/en/cpucooler/570",
-   "harga": 650000,
-   "hargaSumber": "model-kelas",
+   "harga": 780000,
+   "hargaSumber": "toko",
    "hargaEur": 40.84,
-   "imageAsset": "assets/images/komponen/cooler-shadow-rock-lp.jpg"
+   "imageAsset": "assets/images/komponen/cooler-shadow-rock-lp.jpg",
+   "hargaUrl": "https://viraindo.com/cooler.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "cooler-dark-rock-4",
@@ -3593,10 +2649,12 @@
    "heightMm": 159,
    "sumberData": "produsen",
    "sumberSpesifikasi": "https://www.bequiet.com/en/cpucooler/1376",
-   "harga": 1070000,
-   "hargaSumber": "model-kelas",
+   "harga": 1020000,
+   "hargaSumber": "toko",
    "hargaEur": 40.84,
-   "imageAsset": "assets/images/komponen/cooler-dark-rock-4.jpg"
+   "imageAsset": "assets/images/komponen/cooler-dark-rock-4.jpg",
+   "hargaUrl": "https://viraindo.com/cooler.html",
+   "hargaCocok": "mirip"
   },
   {
    "id": "cooler-pure-rock-2",
@@ -3607,10 +2665,12 @@
    "heightMm": 155,
    "sumberData": "produsen",
    "sumberSpesifikasi": "https://www.bequiet.com/en/cpucooler/1841",
-   "harga": 815000,
-   "hargaSumber": "model-kelas",
+   "harga": 570000,
+   "hargaSumber": "toko",
    "hargaEur": 40.84,
-   "imageAsset": "assets/images/komponen/cooler-pure-rock-2.jpg"
+   "imageAsset": "assets/images/komponen/cooler-pure-rock-2.jpg",
+   "hargaUrl": "https://viraindo.com/cooler.html",
+   "hargaCocok": "mirip"
   }
  ],
  "bundle": [
@@ -3618,20 +2678,20 @@
    "id": "bundle-1",
    "nama": "Rakitan Hemat",
    "kategori": "Kerja & Kuliah",
-   "deskripsi": "Untuk tugas, kelas daring, dan pekerjaan kantor ringan. Masih menyisakan ruang untuk menambah memori nanti.",
+   "deskripsi": "Untuk tugas, kelas daring, dan pekerjaan kantor ringan. Seluruh komponen dipilih yang paling murah namun tetap lolos pemeriksaan.",
    "komponenIds": [
-    "case-masterbox-q500l-micro-atx-tower-with-atx",
+    "case-meshify-2-compact",
     "cpu-ryzen-5-7600x",
-    "mb-b650",
-    "gpu-challenger-radeon-rx-7600-oc-8gb-rx7600-cl",
+    "mb-prime-x670-p",
+    "gpu-dual-geforce-rtx-5060-8gb-gddr7-oc-edition",
     "cooler-pure-rock-2",
-    "ram-flare-x5-ddr5-32gb-2x16gb-6000mt-s-cl36-f5",
-    "storage-evo-970-500gb-pcie-nvme-m-2-2280-internal",
+    "ram-trident-z5-neo-32gb-2x16gb-ddr5-6000-cl30",
+    "storage-990-pro-1tb",
     "psu-smart-600"
    ],
-   "totalHarga": 12685000,
-   "daya": 387,
-   "rekomendasiPsu": 500
+   "totalHarga": 28730000,
+   "daya": 367,
+   "rekomendasiPsu": 450
   },
   {
    "id": "bundle-2",
@@ -3639,18 +2699,18 @@
    "kategori": "Gaming 1080p",
    "deskripsi": "Main gim modern di 1080p dengan setelan tinggi. Titik seimbang antara harga dan frame rate.",
    "komponenIds": [
-    "case-h510-elite",
-    "cpu-core-ultra-5-225f",
-    "mb-rog-strix-b860-i-gaming-wifi",
-    "gpu-radeon-rx-5700-xt",
-    "cooler-nh-u12s-redux",
-    "ram-f5-7600j3646g16gx2-tz5rk",
-    "storage-mx500-1tb-3d-nand-sata-3-6gb-s-2-5-interna",
-    "psu-220-gt-0750-y1"
+    "case-meshify-2-compact",
+    "cpu-ryzen-7-9850x3d",
+    "mb-b650-tomahawk-wifi",
+    "gpu-pulse-radeon-rx-9060-xt-oc-8gb-11350-04-20",
+    "cooler-dark-rock-slim",
+    "ram-trident-z5-neo-32gb-2x16gb-ddr5-6000-cl30",
+    "storage-990-pro-1tb",
+    "psu-smart-600"
    ],
-   "totalHarga": 18590000,
-   "daya": 466,
-   "rekomendasiPsu": 600
+   "totalHarga": 34610000,
+   "daya": 412,
+   "rekomendasiPsu": 500
   },
   {
    "id": "bundle-3",
@@ -3658,18 +2718,18 @@
    "kategori": "Gaming 1440p",
    "deskripsi": "Untuk monitor 1440p 144 Hz. Kartu grafis dan pendingin dipilih agar tidak menurunkan performa saat sesi panjang.",
    "komponenIds": [
-    "case-h5-flow-2024-edition-cc-h52fb-01",
+    "case-meshify-2-compact",
     "cpu-ryzen-9-7950x3d",
-    "mb-mpg-x670e-carbon-wifi",
-    "gpu-prime-geforce-rtx-5070-12gb-gddr7-oc-editi",
-    "cooler-nh-d15-chromax-black",
-    "ram-f5-8000j4048f24gx2-tz5rw",
-    "storage-black-sn850x-2tb",
-    "psu-toughpower-pf1"
+    "mb-x670etmahawifi",
+    "gpu-challenger-intel-arc-b580-oc-12gb-b580-cl",
+    "cooler-dark-rock-slim",
+    "ram-trident-z5-neo-32gb-2x16gb-ddr5-6000-cl30",
+    "storage-990-pro-1tb",
+    "psu-smart-600"
    ],
-   "totalHarga": 26110000,
-   "daya": 492,
-   "rekomendasiPsu": 600
+   "totalHarga": 36210000,
+   "daya": 432,
+   "rekomendasiPsu": 550
   },
   {
    "id": "bundle-4",
@@ -3677,18 +2737,18 @@
    "kategori": "Kreator",
    "deskripsi": "Penyuntingan video dan desain grafis. Memori besar dan penyimpanan cepat untuk berkas proyek.",
    "komponenIds": [
-    "case-masterbox-td500-mesh-airflow-atx-mid-tower",
+    "case-meshify-2-compact",
     "cpu-ryzen-9-7950x",
-    "mb-b650-tomahawk-wifi",
-    "gpu-challenger-radeon-rx-9070-16gb-rx9070-cl-1",
-    "cooler-peerless-assassin-120-se",
-    "ram-ff3d548g8200hc38edc01",
-    "storage-9100-pro-2tb",
-    "psu-power-zone-2-1000w"
+    "mb-tuf-gaming-x870-plus-wifi",
+    "gpu-pulse-radeon-rx-9070-gre-oc-12gb-11354-01",
+    "cooler-hyper-212-3dhp-black",
+    "ram-trident-z5-neo-32gb-2x16gb-ddr5-6000-cl30",
+    "storage-990-pro-1tb",
+    "psu-rm750x-2024-750w-80-gold"
    ],
-   "totalHarga": 24970000,
-   "daya": 530,
-   "rekomendasiPsu": 650
+   "totalHarga": 40608000,
+   "daya": 550,
+   "rekomendasiPsu": 700
   },
   {
    "id": "bundle-5",
@@ -3696,18 +2756,18 @@
    "kategori": "Ringkas",
    "deskripsi": "Casing kecil yang tidak memakan meja. Seluruh komponen dipilih agar tetap muat dan tidak kepanasan.",
    "komponenIds": [
-    "case-h510-compact-atx-mid-tower-pc-gaming-case",
+    "case-meshify-2-compact",
     "cpu-ryzen-9-9900x",
-    "mb-x670e-pro-rs",
-    "gpu-geforce-gtx-1080-ti",
-    "cooler-dark-rock-4",
-    "ram-f5-7800j3646h16gx2-tz5rs",
-    "storage-evo-970-plus-1tb-pcie-gen3-x4-nvme-m-2-228",
-    "psu-mpg-a850gs-pcie5"
+    "mb-rog-strix-b650-a-gaming-wifi",
+    "gpu-dual-geforce-rtx-5060-ti-8gb-gddr7-oc-edit",
+    "cooler-dark-rock-slim",
+    "ram-trident-z5-neo-32gb-2x16gb-ddr5-6000-cl30",
+    "storage-990-pro-1tb",
+    "psu-smart-600"
    ],
-   "totalHarga": 21705000,
-   "daya": 567,
-   "rekomendasiPsu": 700
+   "totalHarga": 34010000,
+   "daya": 422,
+   "rekomendasiPsu": 550
   },
   {
    "id": "bundle-6",
@@ -3715,18 +2775,18 @@
    "kategori": "Kerja Berat",
    "deskripsi": "Untuk kompilasi, simulasi, dan pengolahan data. Prioritas pada jumlah inti dan keandalan catu daya.",
    "komponenIds": [
-    "case-xr-black",
-    "cpu-core-i7-14700kf",
-    "mb-z790-tomahawk-wifi",
-    "gpu-rog-astral-rtx-5080-oc",
-    "cooler-phantom-spirit-120-se",
-    "ram-flare-x5-ddr5-64gb-2x32gb-6000mt-s-cl30-f5",
-    "storage-990-evo-plus-4tb",
-    "psu-220-gt-1300-x1"
+    "case-meshify-2-compact",
+    "cpu-core-ultra-7-265kf",
+    "mb-prime-z890-p-wifi",
+    "gpu-challenger-radeon-rx-9070-16gb-rx9070-cl-1",
+    "cooler-peerless-assassin-120-se",
+    "ram-trident-z5-neo-32gb-2x16gb-ddr5-6000-cl30",
+    "storage-990-pro-1tb",
+    "psu-rm750x-2024-750w-80-gold"
    ],
-   "totalHarga": 28805000,
-   "daya": 693,
-   "rekomendasiPsu": 850
+   "totalHarga": 37633000,
+   "daya": 550,
+   "rekomendasiPsu": 700
   }
  ]
 }

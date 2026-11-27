@@ -53,28 +53,30 @@ Verifikasi terpusat di `lib/providers/auth_provider.dart`.
 
 ## Katalog dan sumber data
 
-`assets/data/catalog.json` berisi **224 komponen** pada delapan kategori
-(casing 30, prosesor 30, motherboard 30, kartu grafis 30, pendingin 24,
-memori 28, penyimpanan 28, catu daya 24) dan **6 bundle** siap pakai.
+`assets/data/catalog.json` berisi **143 komponen** pada delapan kategori
+(prosesor 30, casing 25, pendingin 19, kartu grafis 17, penyimpanan 15,
+motherboard 14, memori 12, catu daya 11) dan **6 bundle** siap pakai.
 
-Seluruhnya dari dataset publik Kaggle:
+Sumber:
 
-- **Spesifikasi utama** — `lowellwoodiblessi/pc-builder-parts-dataset-2026` v2.3.0
-  (CC BY 4.0, TechFuelHQ). Tiap item mencantumkan URL sumber dan tanggal verifikasi.
-- **Tambahan dan foto produk** — `adrianberindeie/computer-components`.
-- **Harga** — `thedevastator/pc-component-prices-comparison` (7.673 baris, EUR).
+- **Spesifikasi** — `lowellwoodiblessi/pc-builder-parts-dataset-2026` v2.3.0
+  (CC BY 4.0, TechFuelHQ) dan `adrianberindeie/computer-components`, lalu
+  **diverifikasi ulang terhadap halaman resmi produsen**. 254 sel diperiksa,
+  52 dikoreksi, semuanya tercatat di `docs/verifikasi-spesifikasi.md`.
+- **Harga** — Viraindo dan Rakitan, diambil 28 November 2026. Setiap komponen
+  menyimpan URL bukti di kolom `hargaUrl`.
 
-Cara harga dihitung, beserta batas kejujurannya:
+Aturan yang dipegang:
 
-1. Bila nama komponen cocok dengan baris dataset harga, dipakai nilai aslinya
-   (`hargaSumber: "dataset"`, 10 item).
-2. Sisanya memakai **median kategori** yang diskalakan menurut kelas performa
-   komponen di kategorinya, faktor 0,50x sampai 1,70x median
-   (`hargaSumber: "model-kelas"`).
-3. Kurs tetap 1 EUR = 19.500 IDR, dibulatkan ke kelipatan 5.000.
-
-Angka ini **estimasi untuk pemodelan, bukan harga toko terkini**. Aplikasi
-menyebutkan hal itu di Profil → Tentang aplikasi.
+1. **Hanya komponen yang harganya terverifikasi di toko yang dipakai.**
+   81 komponen yang harganya tidak ditemukan dikeluarkan dari katalog dan
+   disimpan di `assets/data/catalog-lengkap-224.json`. Daftarnya ada di
+   `docs/harga-komponen.md`.
+2. Tidak ada harga hasil model atau interpolasi di katalog aktif.
+3. Konsekuensi yang perlu diketahui: komponen yang harganya berhasil
+   dicocokkan sebagian besar kelas menengah ke atas, sehingga rakitan termurah
+   di katalog ini sekitar Rp28 juta. Untuk rakitan di bawah itu, katalog perlu
+   ditambah komponen murah yang harganya terverifikasi.
 
 Gambar: 157 foto produk asli, 67 ilustrasi kategori untuk produk yang fotonya
 tidak tersedia. Semua tersimpan lokal di `assets/images/komponen/`, jadi aplikasi

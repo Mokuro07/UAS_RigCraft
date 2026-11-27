@@ -38,8 +38,8 @@ const _target = <Spesifikasi>[
     nama: 'Rakitan Hemat',
     kategori: 'Kerja & Kuliah',
     deskripsi: 'Untuk tugas, kelas daring, dan pekerjaan kantor ringan. '
-        'Masih menyisakan ruang untuk menambah memori nanti.',
-    persen: 0.10,
+        'Seluruh komponen dipilih yang paling murah namun tetap lolos pemeriksaan.',
+    persen: 0.0,
   ),
   Spesifikasi(
     id: 'bundle-2',
@@ -161,7 +161,7 @@ void main() {
 
       final casing = _cari(
         per[ComponentType.casing]!,
-        p,
+        0.0,
         (c) =>
             c.formFactors.contains(mb.formFactor) &&
             (c.maxGpuLengthMm ?? 0) > 200 &&
@@ -171,7 +171,7 @@ void main() {
 
       final cooler = _cari(
         per[ComponentType.cooler]!,
-        p,
+        0.0,
         (c) =>
             (c.maxTdpWatt ?? 0) >= (cpu.peakTdpWatt ?? 0) &&
             (c.heightMm ?? 0) <= (casing.maxCoolerHeightMm ?? 0),
@@ -187,19 +187,19 @@ void main() {
 
       final ram = _cari(
         per[ComponentType.ram]!,
-        p,
+        0.0,
         (c) => c.ramType == mb.ramType,
       );
       if (ram == null) continue;
 
-      final storage = _pilih(per[ComponentType.storage]!, p);
+      final storage = _pilih(per[ComponentType.storage]!, 0.0);
       if (storage == null) continue;
 
       final daya = engine.dayaTotal(cpu: cpu, gpu: gpu);
       final rekomendasi = engine.rekomendasiPsu(daya);
       final psu = _cari(
         per[ComponentType.psu]!,
-        p,
+        0.0,
         (c) => (c.wattage ?? 0) >= rekomendasi,
       );
       if (psu == null) continue;
