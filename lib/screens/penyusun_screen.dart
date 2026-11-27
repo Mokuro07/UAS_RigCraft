@@ -1,0 +1,350 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../models/build_config.dart';
+import '../models/pc_component.dart';
+import '../providers/configurator_provider.dart';
+import '../theme/design_tokens.dart';
+import '../utils/currency_formatter.dart';
+import '../widgets/daftar_komponen.dart';
+import 'ringkasan_screen.dart';
+
+/// Penyusun rakitan langkah demi langkah (spesifikasi §9.3).
+class PenyusunScreen extends StatelessWidget {
+  const PenyusunScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final prov = context.watch<ConfiguratorProvider>();
+    final tipe = prov.tipeSaatIni;
+    final langkah = prov.langkah;
+    final total = prov.langkahAktif.length;
+
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          tooltip: 'Kembali',
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        title: Text(
+          'LANGKAH ${langkah + 1} DARI $total',
+          style: RgType.overline.copyWith(color: RgColors.textSecondary),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => _konfirmasiBersihkan(context, prov),
+            child: const Text('Bersihkan'),
+          ),
+          const SizedBox(width: 4),
+        ],
+      ),
+      body: Column(
+        children: [
+          _KepalaLangkah(prov: prov, tipe: tipe, langkah: langkah, total: total),
+          const Divider(height: 1),
+          Expanded(
+            child: DaftarKomponen(
+              tipe: tipe,
+              paddingBawah: RgSpace.s4,
+            ),
+          ),
+        ],
+      ),
+      bottomNavigationBar: _BarBawah(prov: prov, tipe: tipe),
+    );
+  }
+
+  Future<void> _konfirmasiBersihkan(
+    BuildContext context,
+    ConfiguratorProvider prov,
+  ) async {
+    if (prov.config.jumlahTerpilih == 0) return;
+    final ya = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Bersihkan rakitan?'),
+        content: const Text(
+          'Semua komponen yang sudah dipilih akan dilepas. Tindakan ini tidak '
+          'bisa dibatalkan.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Batal'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Bersihkan',
+                style: TextStyle(color: RgColors.danger)),
+          ),
+        ],
+      ),
+    );
+    if (ya == true) prov.bersihkan();
+  }
+}
+
+class _KepalaLangkah extends StatelessWidget {
+  const _KepalaLangkah({
+    required this.prov,
+    required this.tipe,
+    required this.langkah,
+    required this.total,
+  });
+
+  final ConfiguratorProvider prov;
+  final ComponentType tipe;
+  final int langkah;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) {
+    final syarat = _syaratTerkunci(prov);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        RgSpace.s4,
+        RgSpace.s3,
+        RgSpace.s4,
+        RgSpace.s3,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text('Pilih ${tipe.label}', style: RgType.title),
+              ),
+              _ChipMode(prov: prov),
+            ],
+          ),
+          if (syarat.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            SizedBox(
+              height: 18,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                children: [
+                  Text(syarat.join('  ·  '), style: RgType.caption),
+                ],
+              ),
+            ),
+          ],
+          const SizedBox(height: RgSpace.s3),
+          Row(
+            children: [
+              for (var i = 0; i < total; i++)
+                Expanded(
+                  child: Container(
+                    height: 4,
+                    margin: EdgeInsets.only(right: i == total - 1 ? 0 : 3),
+                    decoration: BoxDecoration(
+                      color: i < langkah
+                          ? RgColors.accent
+                          : (i == langkah
+                              ? RgColors.accent.withValues(alpha: 0.45)
+                              : RgColors.surfaceRaised),
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Row(
+            children: [
+              Text(
+                '${prov.config.jumlahTerpilih}/${prov.config.jumlahWajib} komponen',
+                style: RgType.micro,
+              ),
+              const Spacer(),
+              if (prov.config.budget != null)
+                InkWell(
+                  onTap: () => _aturAnggaran(context, prov),
+                  child: Text(
+                    'Anggaran ${Fmt.rupiahRingkas(prov.config.budget!)}',
+                    style: RgType.micro.copyWith(color: RgColors.accent),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  List<String> _syaratTerkunci(ConfiguratorProvider prov) {
+    final c = prov.config;
+    return switch (tipe) {
+      ComponentType.motherboard => [
+          if (c.cpu?.socketType != null) 'Socket ${c.cpu!.socketType}',
+          if (c.cpu?.ramType != null) c.cpu!.ramType!,
+          if (c.casing != null) 'Muat ${c.casing!.formFactors.join('/')}',
+        ],
+      ComponentType.ram => [
+          if (c.motherboard?.ramType != null) c.motherboard!.ramType!,
+          if (c.motherboard?.ramSlots != null) '${c.motherboard!.ramSlots} slot',
+        ],
+      ComponentType.cooler => [
+          if (c.cpu?.peakTdpWatt != null) 'TDP ${c.cpu!.peakTdpWatt} W',
+          if (c.casing?.maxCoolerHeightMm != null)
+            'Tinggi maks ${c.casing!.maxCoolerHeightMm} mm',
+        ],
+      ComponentType.gpu => [
+          if (c.casing?.maxGpuLengthMm != null)
+            'Panjang maks ${c.casing!.maxGpuLengthMm} mm',
+        ],
+      ComponentType.casing => [
+          if (c.motherboard?.formFactor != null) 'Papan ${c.motherboard!.formFactor}',
+          if (c.gpu?.lengthMm != null) 'GPU ${c.gpu!.lengthMm} mm',
+          if (c.cooler?.heightMm != null) 'Cooler ${c.cooler!.heightMm} mm',
+        ],
+      ComponentType.psu => [
+          'Butuh ${prov.rekomendasiPsu} W',
+        ],
+      _ => const [],
+    };
+  }
+}
+
+class _ChipMode extends StatelessWidget {
+  const _ChipMode({required this.prov});
+  final ConfiguratorProvider prov;
+
+  @override
+  Widget build(BuildContext context) {
+    final estetika = prov.config.mode == BuildMode.casingFirst;
+    return InkWell(
+      borderRadius: BorderRadius.circular(RgRadius.xs),
+      onTap: () => prov.gantiMode(
+        estetika ? BuildMode.cpuFirst : BuildMode.casingFirst,
+      ),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(RgRadius.xs),
+          border: Border.all(color: RgColors.borderStrong),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              estetika ? Icons.palette_outlined : Icons.tune,
+              size: 14,
+              color: RgColors.textSecondary,
+            ),
+            const SizedBox(width: 5),
+            Text(estetika ? 'Estetika' : 'Kebutuhan', style: RgType.micro),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _BarBawah extends StatelessWidget {
+  const _BarBawah({required this.prov, required this.tipe});
+  final ConfiguratorProvider prov;
+  final ComponentType tipe;
+
+  @override
+  Widget build(BuildContext context) {
+    final terpilih = prov.config.slot(tipe) != null;
+    final terakhir = prov.langkah >= prov.langkahAktif.length - 1;
+    final bawah = MediaQuery.of(context).padding.bottom;
+
+    return Container(
+      padding: EdgeInsets.fromLTRB(
+        RgSpace.s4,
+        RgSpace.s3,
+        RgSpace.s4,
+        RgSpace.s3 + bawah,
+      ),
+      decoration: const BoxDecoration(
+        color: RgColors.surface,
+        border: Border(top: BorderSide(color: RgColors.border)),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text('TOTAL', style: RgType.overline),
+                const SizedBox(height: 2),
+                Text(Fmt.rupiah(prov.totalHarga), style: RgType.numericLg),
+              ],
+            ),
+          ),
+          if (!terpilih)
+            Padding(
+              padding: const EdgeInsets.only(right: RgSpace.s2),
+              child: OutlinedButton(
+                onPressed: () => _lanjut(context, terakhir),
+                child: const Text('Lewati'),
+              ),
+            ),
+          FilledButton(
+            onPressed: () => _lanjut(context, terakhir),
+            child: Text(terakhir ? 'Lihat ringkasan' : 'Lanjut'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _lanjut(BuildContext context, bool terakhir) {
+    if (terakhir) {
+      Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => const RingkasanScreen()),
+      );
+    } else {
+      prov.maju();
+    }
+  }
+}
+
+/// Mengatur batas anggaran rakitan.
+Future<void> _aturAnggaran(
+  BuildContext context,
+  ConfiguratorProvider prov,
+) async {
+  final ctrl = TextEditingController(
+    text: prov.config.budget?.toString() ?? '',
+  );
+  final hasil = await showDialog<int>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: const Text('Batas anggaran'),
+      content: TextField(
+        controller: ctrl,
+        keyboardType: TextInputType.number,
+        autofocus: true,
+        style: RgType.numeric,
+        decoration: const InputDecoration(
+          prefixText: 'Rp ',
+          hintText: '10000000',
+          helperText: 'Kosongkan bila tidak memakai batas.',
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(ctx).pop(),
+          child: const Text('Batal'),
+        ),
+        TextButton(
+          onPressed: () {
+            final n = int.tryParse(ctrl.text.trim());
+            Navigator.of(ctx).pop(n ?? 0);
+          },
+          child: const Text('Simpan'),
+        ),
+      ],
+    ),
+  );
+  if (hasil != null) {
+    prov.aturAnggaran(hasil);
+  }
+}

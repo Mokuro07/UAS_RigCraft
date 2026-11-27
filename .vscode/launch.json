@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "1. RigCraft - Emulator Medium Phone (mobile)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "deviceId": "emulator-5554"
+    },
+    {
+      "name": "2. RigCraft - Chrome (paling cepat)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "deviceId": "chrome"
+    },
+    {
+      "name": "3. RigCraft - Windows desktop",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "deviceId": "windows"
+    },
+    {
+      "name": "4. RigCraft - Jalankan pengujian",
+      "request": "launch",
+      "type": "dart",
+      "program": "test/constraint_engine_test.dart"
+    }
+  ]
+}
