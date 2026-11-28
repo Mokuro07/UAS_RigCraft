@@ -99,13 +99,13 @@ class BerandaScreen extends StatelessWidget {
               bukaRakit(context, const PenyusunScreen());
             },
             icon: const Icon(Icons.tune, size: RgSize.iconMd),
-            label: const Text('Rakit dari nol'),
+            label: const Text('Rakit PC'),
           ),
           const SizedBox(height: RgSpace.s2),
           OutlinedButton.icon(
             onPressed: () => bukaRakit(context, const BundleScreen()),
             icon: const Icon(Icons.inventory_2_outlined, size: RgSize.iconMd),
-            label: const Text('Pilih dari bundle'),
+            label: const Text('Rakitan Bundle RigCraft'),
           ),
           const SizedBox(height: RgSpace.s5),
           GridView.count(

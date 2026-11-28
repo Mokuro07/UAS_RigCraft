@@ -51,6 +51,7 @@ class _DaftarKomponenState extends State<DaftarKomponen> {
         ? semua
         : semua.where((k) => k.teksCari.contains(_kueri.toLowerCase())).toList();
     final merek = prov.merekTersedia(widget.tipe);
+    final faset = prov.fasetTersedia(widget.tipe);
 
     return Column(
       children: [
@@ -64,24 +65,41 @@ class _DaftarKomponenState extends State<DaftarKomponen> {
           ),
         ),
 
-        // ------------------------------------------------ lapis 1: merek
-        if (merek.length > 1) ...[
+        // ------------- lapis 1: merek dan ukuran, satu baris supaya tidak tinggi
+        if (merek.length > 1 || faset.length > 1) ...[
           const SizedBox(height: RgSpace.s2),
           _BarisChip(
-            judul: 'Merek',
+            judul: 'Saring',
             children: [
-              ChipSaring(
-                label: 'Semua',
-                aktif: prov.merekAktif == null,
-                aktifTerang: true,
-                onTap: () => prov.aturMerek(null),
-              ),
-              for (final m in merek)
+              if (merek.length > 1) ...[
                 ChipSaring(
-                  label: m,
-                  aktif: prov.merekAktif == m,
-                  onTap: () => prov.aturMerek(prov.merekAktif == m ? null : m),
+                  label: 'Semua',
+                  aktif: prov.merekAktif == null,
+                  aktifTerang: true,
+                  onTap: () => prov.aturMerek(null),
                 ),
+                for (final m in merek)
+                  ChipSaring(
+                    label: m,
+                    aktif: prov.merekAktif == m,
+                    onTap: () => prov.aturMerek(prov.merekAktif == m ? null : m),
+                  ),
+              ],
+              if (merek.length > 1 && faset.length > 1) const _PemisahChip(),
+              if (faset.length > 1) ...[
+                ChipSaring(
+                  label: 'Semua ${ConfiguratorProvider.labelFaset(widget.tipe).toLowerCase()}',
+                  aktif: prov.fasetAktif == null,
+                  aktifTerang: true,
+                  onTap: () => prov.aturFaset(null),
+                ),
+                for (final f in faset)
+                  ChipSaring(
+                    label: f,
+                    aktif: prov.fasetAktif == f,
+                    onTap: () => prov.aturFaset(prov.fasetAktif == f ? null : f),
+                  ),
+              ],
             ],
           ),
         ],
@@ -110,7 +128,8 @@ class _DaftarKomponenState extends State<DaftarKomponen> {
             alignment: Alignment.centerLeft,
             child: Text(
               '${hasil.length} komponen'
-              '${prov.merekAktif != null ? ' · ${prov.merekAktif}' : ''}',
+              '${prov.merekAktif != null ? ' · ${prov.merekAktif}' : ''}'
+              '${prov.fasetAktif != null ? ' · ${prov.fasetAktif}' : ''}',
               style: RgType.caption,
             ),
           ),
@@ -186,6 +205,21 @@ class _DaftarKomponenState extends State<DaftarKomponen> {
       isScrollControlled: true,
       barrierColor: RgColors.scrim,
       builder: (ctx) => _SheetRincian(komponen: k),
+    );
+  }
+}
+
+/// Garis pemisah tipis di dalam baris chip yang bisa digeser.
+class _PemisahChip extends StatelessWidget {
+  const _PemisahChip();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 1,
+      height: 20,
+      margin: const EdgeInsets.symmetric(horizontal: RgSpace.s2),
+      color: RgColors.border,
     );
   }
 }
@@ -299,6 +333,18 @@ class _SheetRincian extends StatelessWidget {
         for (final s in komponen.specRingkas) ('Spesifikasi', s)
       else
         for (final e in komponen.spesifikasiLengkap.entries) (e.key, e.value),
+      if (komponen.tierGaming != null)
+        (
+          'Kelas performa',
+          '${komponen.tierGaming} dari 10'
+              '${komponen.tierPersen == null ? '' : ' (${komponen.tierPersen!.toStringAsFixed(0)}% dari tercepat)'}'
+        ),
+      if (komponen.skorSingle != null)
+        ('Cinebench R23 single', '${komponen.skorSingle}'),
+      if (komponen.skorMulti != null)
+        ('Cinebench R23 multi', '${komponen.skorMulti}'),
+      if (komponen.skorTimeSpy != null)
+        ('3DMark Time Spy', '${komponen.skorTimeSpy}'),
       ('Harga', Fmt.rupiah(komponen.harga)),
       ('Ketersediaan', komponen.ketersediaan),
       (
@@ -345,7 +391,7 @@ class _SheetRincian extends StatelessWidget {
                   const SizedBox(height: RgSpace.s4),
                   const Divider(height: 1),
                   for (final (label, nilai) in rincian)
-                    BarisTitik(label: label, nilai: nilai),
+                    BarisSpesifikasi(label: label, nilai: nilai),
                 ],
               ),
             ),

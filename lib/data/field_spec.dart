@@ -57,6 +57,16 @@ class FieldSpec {
         'storageInterface' => c.storageInterface,
         'wattage' => c.wattage,
         'efficiency' => c.efficiency,
+        'imageUrl' => c.imageUrl,
+        'pcieGenGpu' => c.pcieGenGpu,
+        'pcieGenSsd' => c.pcieGenSsd,
+        'pcieVersion' => c.pcieVersion,
+        'pcieGen' => c.pcieGen,
+        'heatpipeCount' => c.heatpipeCount,
+        'material' => c.material,
+        'fanCount' => c.fanCount,
+        'dayaSerapWatt' => c.dayaSerapWatt,
+        'tierGaming' => c.tierGaming,
         _ => null,
       };
 }
@@ -262,17 +272,19 @@ PcComponent bangunKomponen({
   required String id,
   required Map<String, String> nilai,
   String? imageAsset,
+  Map<String, String> spesifikasi = const {},
 }) {
   final json = <String, dynamic>{
     'id': id,
     'type': tipe.name,
     'imageAsset': ?imageAsset,
   };
-  for (final f in [...fieldUmum, ...fieldPerTipe[tipe]!]) {
+  for (final f in fieldUntuk(tipe)) {
     final v = nilai[f.kunci]?.trim() ?? '';
     if (v.isEmpty) continue;
     json[f.kunci] = v;
   }
+  if (spesifikasi.isNotEmpty) json['spesifikasi'] = spesifikasi;
   return PcComponent.fromJson(json);
 }
 
@@ -282,7 +294,7 @@ Map<String, String> validasiIsian(
   Map<String, String> nilai,
 ) {
   final galat = <String, String>{};
-  for (final f in [...fieldUmum, ...fieldPerTipe[tipe]!]) {
+  for (final f in fieldUntuk(tipe)) {
     final v = nilai[f.kunci]?.trim() ?? '';
     if (f.wajib && v.isEmpty) {
       galat[f.kunci] = '${f.label} wajib diisi.';
@@ -299,3 +311,124 @@ Map<String, String> validasiIsian(
   return galat;
 }
 
+/// Kolom teknis tambahan yang dipakai Constraint Engine dan lembar detail.
+/// Dipisah dari [fieldPerTipe] supaya daftar aslinya tetap ringkas dibaca.
+final Map<ComponentType, List<FieldSpec>> fieldEkstra = {
+  ComponentType.cpu: [
+    FieldSpec(
+      kunci: 'tierGaming',
+      label: 'Kelas performa (1-10)',
+      jenis: JenisField.angka,
+      bantuan: 'Skala sama untuk prosesor dan kartu grafis, dasar aturan R10.',
+    ),
+  ],
+  ComponentType.gpu: [
+    FieldSpec(
+      kunci: 'pcieVersion',
+      label: 'Generasi PCIe',
+      jenis: JenisField.angka,
+      bantuan: '3, 4, atau 5. Dipakai aturan R8.',
+    ),
+    FieldSpec(
+      kunci: 'tierGaming',
+      label: 'Kelas performa (1-10)',
+      jenis: JenisField.angka,
+      bantuan: 'Skala sama untuk prosesor dan kartu grafis, dasar aturan R10.',
+    ),
+  ],
+  ComponentType.motherboard: [
+    FieldSpec(
+      kunci: 'pcieGenGpu',
+      label: 'PCIe jalur kartu grafis',
+      jenis: JenisField.angka,
+      bantuan: '3, 4, atau 5. Dipakai aturan R8.',
+    ),
+    FieldSpec(
+      kunci: 'pcieGenSsd',
+      label: 'PCIe slot M.2',
+      jenis: JenisField.angka,
+      bantuan: '3, 4, atau 5. Dipakai aturan R9.',
+    ),
+  ],
+  ComponentType.storage: [
+    FieldSpec(
+      kunci: 'pcieGen',
+      label: 'Generasi PCIe',
+      jenis: JenisField.angka,
+      bantuan: 'Kosongkan untuk penyimpanan SATA. Dipakai aturan R9.',
+    ),
+  ],
+  ComponentType.cooler: [
+    FieldSpec(
+      kunci: 'heatpipeCount',
+      label: 'Jumlah heatpipe',
+      jenis: JenisField.angka,
+      bantuan: 'Isi 0 untuk pendingin cairan.',
+    ),
+    FieldSpec(kunci: 'fanCount', label: 'Jumlah kipas', jenis: JenisField.angka),
+    FieldSpec(
+      kunci: 'dayaSerapWatt',
+      label: 'Daya serap terukur',
+      jenis: JenisField.angka,
+      satuan: 'W',
+      bantuan: 'Hasil uji bila ada. Lebih dipercaya daripada klaim TDP.',
+    ),
+    FieldSpec(
+      kunci: 'material',
+      label: 'Bahan heatsink',
+      jenis: JenisField.teks,
+      bantuan: 'Mis. tembaga dan aluminium, 6 heatpipe.',
+    ),
+  ],
+  ComponentType.ram: [],
+  ComponentType.psu: [],
+  ComponentType.casing: [],
+};
+
+/// Seluruh kolom formulir untuk satu jenis komponen.
+List<FieldSpec> fieldUntuk(ComponentType tipe) => [
+      ...fieldUmum,
+      ...fieldPerTipe[tipe]!,
+      ...fieldEkstra[tipe]!,
+    ];
+
+/// Label spesifikasi yang biasa dipakai tiap jenis, dipakai sebagai saran saat
+/// admin menambah baris spesifikasi lengkap.
+const Map<ComponentType, List<String>> labelSpesifikasiStandar = {
+  ComponentType.cpu: [
+    'Arsitektur', 'Jumlah core', 'Jumlah thread', 'Clock dasar (GHz)',
+    'Clock boost (GHz)', 'Cache L3 (MB)', 'Socket', 'TDP (W)',
+    'Daya turbo maks (W)', 'Memori didukung', 'PCIe', 'Grafis terintegrasi',
+  ],
+  ComponentType.gpu: [
+    'Arsitektur', 'VRAM (GB)', 'Jenis VRAM', 'Bus memori (bit)',
+    'Clock boost (MHz)', 'TGP (W)', 'Panjang (mm)', 'Port keluaran', 'PCIe',
+  ],
+  ComponentType.motherboard: [
+    'Chipset', 'Faktor bentuk', 'Socket', 'Tipe memori', 'Slot memori',
+    'Kecepatan memori maks (MT/s)', 'Slot M.2', 'Generasi PCIe', 'Chip LAN',
+    'Wi-Fi', 'Port belakang',
+  ],
+  ComponentType.ram: [
+    'Tipe memori', 'Kapasitas (GB)', 'Konfigurasi kit', 'Kecepatan (MT/s)',
+    'CAS latency', 'Tegangan (V)', 'Pencahayaan RGB', 'Tinggi (mm)',
+  ],
+  ComponentType.storage: [
+    'Antarmuka', 'Faktor bentuk', 'Controller', 'Jenis NAND', 'Cache DRAM',
+    'Baca (MB/s)', 'Tulis (MB/s)', 'Ketahanan (TBW)', 'Garansi',
+  ],
+  ComponentType.psu: [
+    'Daya (W)', 'Efisiensi', 'Modular', 'Versi ATX', 'Konektor PCIe',
+    'Ukuran kipas (mm)', 'Garansi',
+  ],
+  ComponentType.casing: [
+    'Faktor bentuk', 'Dukungan faktor bentuk', 'Panjang GPU maks (mm)',
+    'Tinggi pendingin maks (mm)', 'Dukungan radiator', 'Dimensi (mm)',
+    'Material', 'Berat (kg)', 'Panel depan',
+  ],
+  ComponentType.cooler: [
+    'Jenis pendingin', 'TDP maks (W)', 'Tinggi (mm)', 'Ukuran kipas (mm)',
+    'Putaran kipas (RPM)', 'Kebisingan (dBA)', 'Dukungan socket',
+    'Ukuran radiator',
+  ],
+};

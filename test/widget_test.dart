@@ -317,11 +317,9 @@ void main() {
       final repo =
           ComponentRepository(awal: katalogUji(), pakaiPenyimpanan: false);
       await tester.pumpWidget(
-          bungkus(anak: const AdminFormKomponenScreen(), repo: repo));
-      await tester.pumpAndSettle();
-
-      // Jenis Pendingin CPU dipilih lewat chip.
-      await tester.tap(find.text('Pendingin CPU'));
+          bungkus(
+              anak: const AdminFormKomponenScreen(tipeAwal: ComponentType.cooler),
+              repo: repo));
       await tester.pumpAndSettle();
 
       // Urutan isian: nama, harga, lalu kolom teknis pendingin.

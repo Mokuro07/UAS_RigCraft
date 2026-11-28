@@ -29,6 +29,52 @@ class _AdminFormKomponenScreenState extends State<AdminFormKomponenScreen> {
   final Map<String, TextEditingController> _ctrl = {};
   Map<String, String> _galat = {};
   bool _kotor = false;
+  late final TextEditingController _foto =
+      TextEditingController(text: widget.awal?.imageUrl ?? '');
+
+  /// Baris spesifikasi lengkap: label di kiri, nilai di kanan.
+  final List<({TextEditingController label, TextEditingController nilai})>
+      _spes = [];
+
+  void _muatSpesifikasi() {
+    for (final r in _spes) {
+      r.label.dispose();
+      r.nilai.dispose();
+    }
+    _spes.clear();
+    final awal = widget.awal?.spesifikasiLengkap ?? const <String, String>{};
+    for (final e in awal.entries) {
+      _spes.add((
+        label: TextEditingController(text: e.key),
+        nilai: TextEditingController(text: e.value),
+      ));
+    }
+  }
+
+  void _tambahSpes([String label = '']) {
+    setState(() {
+      _spes.add((
+        label: TextEditingController(text: label),
+        nilai: TextEditingController(),
+      ));
+      _kotor = true;
+    });
+  }
+
+  void _hapusSpes(int i) {
+    setState(() {
+      _spes[i].label.dispose();
+      _spes[i].nilai.dispose();
+      _spes.removeAt(i);
+      _kotor = true;
+    });
+  }
+
+  Map<String, String> get _spesifikasi => {
+        for (final r in _spes)
+          if (r.label.text.trim().isNotEmpty && r.nilai.text.trim().isNotEmpty)
+            r.label.text.trim(): r.nilai.text.trim(),
+      };
 
   bool get _ubah => widget.awal != null;
 
@@ -41,22 +87,29 @@ class _AdminFormKomponenScreenState extends State<AdminFormKomponenScreen> {
 
   void _muatNilai() {
     _ctrl.clear();
-    for (final f in [...fieldUmum, ...fieldPerTipe[_tipe]!]) {
+    for (final f in fieldUntuk(_tipe)) {
       final nilai = widget.awal == null ? null : f.baca(widget.awal!);
       _ctrl[f.kunci] = TextEditingController(text: nilai?.toString() ?? '');
     }
+    _muatSpesifikasi();
   }
 
   @override
   void dispose() {
+    _foto.dispose();
     for (final c in _ctrl.values) {
       c.dispose();
+    }
+    for (final r in _spes) {
+      r.label.dispose();
+      r.nilai.dispose();
     }
     super.dispose();
   }
 
   Map<String, String> get _nilai => {
         for (final e in _ctrl.entries) e.key: e.value.text,
+        'imageUrl': _foto.text,
       };
 
   Future<void> _gantiTipe(ComponentType t) async {
@@ -110,6 +163,7 @@ class _AdminFormKomponenScreenState extends State<AdminFormKomponenScreen> {
       id: id,
       nilai: _nilai,
       imageAsset: widget.awal?.imageAsset,
+      spesifikasi: _spesifikasi,
     );
 
     if (_ubah) {
@@ -182,18 +236,23 @@ class _AdminFormKomponenScreenState extends State<AdminFormKomponenScreen> {
             children: [
               Text('JENIS KOMPONEN', style: RgType.overline),
               const SizedBox(height: RgSpace.s2),
-              Wrap(
-                spacing: RgSpace.s2,
-                runSpacing: RgSpace.s2,
-                children: [
-                  for (final t in ComponentType.values)
-                    ChipSaring(
-                      aktifTerang: true,
-                      label: t.label,
-                      aktif: t == _tipe,
-                      onTap: _ubah ? null : () => _gantiTipe(t),
-                    ),
-                ],
+              // Satu baris yang bisa digeser: delapan jenis komponen kalau
+              // dibuat Wrap memakan tiga baris dan mendorong formulir turun.
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    for (final t in ComponentType.values) ...[
+                      ChipSaring(
+                        aktifTerang: true,
+                        label: t.label,
+                        aktif: t == _tipe,
+                        onTap: _ubah ? null : () => _gantiTipe(t),
+                      ),
+                      const SizedBox(width: RgSpace.s2),
+                    ],
+                  ],
+                ),
               ),
               if (_ubah) ...[
                 const SizedBox(height: RgSpace.s2),
@@ -214,9 +273,79 @@ class _AdminFormKomponenScreenState extends State<AdminFormKomponenScreen> {
               const SizedBox(height: RgSpace.s4),
               Text('TEKNIS', style: RgType.overline),
               const SizedBox(height: RgSpace.s3),
-              for (final f in fieldPerTipe[_tipe]!)
+              for (final f in [...fieldPerTipe[_tipe]!, ...fieldEkstra[_tipe]!])
                 _Field(f: f, ctrl: _ctrl, galat: _galat,
                     onUbah: () => setState(() => _kotor = true)),
+              const SizedBox(height: RgSpace.s5),
+              const Divider(height: 1),
+              const SizedBox(height: RgSpace.s4),
+              Text('FOTO PRODUK', style: RgType.overline),
+              const SizedBox(height: RgSpace.s2),
+              Text(
+                'Tempel tautan gambar produk (http atau https). Kosongkan bila '
+                'ingin memakai foto bawaan katalog.',
+                style: RgType.caption,
+              ),
+              const SizedBox(height: RgSpace.s3),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 72,
+                    height: 72,
+                    decoration: BoxDecoration(
+                      color: RgColors.paper,
+                      borderRadius: BorderRadius.circular(RgRadius.sm),
+                    ),
+                    clipBehavior: Clip.antiAlias,
+                    child: _pratinjauFoto(),
+                  ),
+                  const SizedBox(width: RgSpace.s3),
+                  Expanded(
+                    child: TextField(
+                      controller: _foto,
+                      style: RgType.body,
+                      keyboardType: TextInputType.url,
+                      decoration: const InputDecoration(
+                        hintText: 'https://…',
+                        labelText: 'Alamat foto',
+                      ),
+                      onChanged: (_) => setState(() => _kotor = true),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: RgSpace.s5),
+              const Divider(height: 1),
+              const SizedBox(height: RgSpace.s4),
+              Text('SPESIFIKASI LENGKAP', style: RgType.overline),
+              const SizedBox(height: RgSpace.s2),
+              Text(
+                'Baris di sini tampil di lembar Detail spesifikasi, sama seperti '
+                'yang dilihat pengguna. Ketuk saran di bawah untuk menambah cepat.',
+                style: RgType.caption,
+              ),
+              const SizedBox(height: RgSpace.s3),
+              for (var i = 0; i < _spes.length; i++) _barisSpes(i),
+              TextButton.icon(
+                onPressed: () => _tambahSpes(),
+                icon: const Icon(Icons.add, size: RgSize.iconSm),
+                label: const Text('Tambah baris'),
+              ),
+              const SizedBox(height: RgSpace.s2),
+              Wrap(
+                spacing: RgSpace.s2,
+                runSpacing: RgSpace.s2,
+                children: [
+                  for (final label in labelSpesifikasiStandar[_tipe]!
+                      .where((l) => !_spes.any((r) => r.label.text == l)))
+                    ChipSaring(
+                      label: label,
+                      aktif: false,
+                      onTap: () => _tambahSpes(label),
+                    ),
+                ],
+              ),
               const SizedBox(height: RgSpace.s5),
               Text(
                 'Field bertanda * wajib diisi. Komponen tanpa kolom teknis '
@@ -235,6 +364,55 @@ class _AdminFormKomponenScreenState extends State<AdminFormKomponenScreen> {
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _pratinjauFoto() {
+    final alamat = _foto.text.trim();
+    if (alamat.isEmpty) {
+      return const Icon(Icons.image_outlined, color: RgColors.textSecondary);
+    }
+    return Image.network(
+      alamat,
+      fit: BoxFit.contain,
+      errorBuilder: (_, _, _) =>
+          const Icon(Icons.broken_image_outlined, color: RgColors.textSecondary),
+    );
+  }
+
+  Widget _barisSpes(int i) {
+    final r = _spes[i];
+    return Padding(
+      padding: const EdgeInsets.only(bottom: RgSpace.s2),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            flex: 4,
+            child: TextField(
+              controller: r.label,
+              style: RgType.body,
+              decoration: const InputDecoration(hintText: 'Label'),
+              onChanged: (_) => setState(() => _kotor = true),
+            ),
+          ),
+          const SizedBox(width: RgSpace.s2),
+          Expanded(
+            flex: 5,
+            child: TextField(
+              controller: r.nilai,
+              style: RgType.body,
+              decoration: const InputDecoration(hintText: 'Nilai'),
+              onChanged: (_) => setState(() => _kotor = true),
+            ),
+          ),
+          IconButton(
+            tooltip: 'Hapus baris ${r.label.text}',
+            onPressed: () => _hapusSpes(i),
+            icon: const Icon(Icons.close, size: RgSize.iconSm),
+          ),
+        ],
       ),
     );
   }

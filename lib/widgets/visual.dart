@@ -35,8 +35,17 @@ class GambarKomponen extends StatelessWidget {
   final double radius;
   final double padding;
 
+  Widget _dariBerkas(String? jalur) => jalur == null
+      ? _pengganti()
+      : Image.asset(
+          jalur,
+          fit: BoxFit.contain,
+          errorBuilder: (_, _, _) => _pengganti(),
+        );
+
   @override
   Widget build(BuildContext context) {
+    final alamat = komponen.imageUrl;
     final jalur = komponen.imageAsset;
     return SizedBox(
       width: ukuran,
@@ -50,13 +59,15 @@ class GambarKomponen extends StatelessWidget {
           borderRadius: BorderRadius.circular(radius),
           child: Padding(
             padding: EdgeInsets.all(padding),
-            child: jalur == null
-                ? _pengganti()
-                : Image.asset(
-                    jalur,
+            child: alamat != null && alamat.isNotEmpty
+                ? Image.network(
+                    alamat,
                     fit: BoxFit.contain,
-                    errorBuilder: (_, _, _) => _pengganti(),
-                  ),
+                    errorBuilder: (_, _, _) => _dariBerkas(jalur),
+                    loadingBuilder: (_, anak, progres) =>
+                        progres == null ? anak : _pengganti(),
+                  )
+                : _dariBerkas(jalur),
           ),
         ),
       ),
@@ -445,9 +456,8 @@ class JudulBagian extends StatelessWidget {
             const SizedBox(width: 6),
           ],
           Text(teks.toUpperCase(), style: RgType.overline),
-          const SizedBox(width: 10),
-          const Expanded(child: Divider(height: 1)),
-          if (aksi != null) ...[const SizedBox(width: 10), aksi!],
+          const Spacer(),
+          ?aksi,
         ],
       ),
     );
@@ -530,29 +540,35 @@ class KartuStatistik extends StatelessWidget {
         child: Padding(
               padding: const EdgeInsets.all(RgSpace.s4),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       if (sorot != null) ...[
                         Icon(Icons.warning_amber, size: 14, color: sorot),
                         const SizedBox(width: 4),
                       ],
-                      Expanded(
+                      Flexible(
                         child: Text(
                           label.toUpperCase(),
                           style: RgType.overline,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: RgSpace.s2),
-                  Text(nilai, style: RgType.numericLg),
+                  Text(nilai,
+                      style: RgType.numericLg, textAlign: TextAlign.center),
                   const SizedBox(height: 2),
-                  Text(keterangan, style: RgType.caption, maxLines: 2),
+                  Text(keterangan,
+                      style: RgType.caption,
+                      maxLines: 2,
+                      textAlign: TextAlign.center),
                 ],
               ),
             ),
@@ -692,6 +708,49 @@ class ChipSaring extends StatelessWidget {
 
 
 /// Baris label dan nilai dengan titik penuntun, seperti daftar isi manual.
+/// Baris label-nilai dua kolom. Label memakai lebar tetap supaya seluruh nilai
+/// mulai pada posisi x yang sama; nilai yang panjang turun ke baris baru di
+/// dalam kolomnya sendiri, bukan mendorong label.
+class BarisSpesifikasi extends StatelessWidget {
+  const BarisSpesifikasi({
+    super.key,
+    required this.label,
+    required this.nilai,
+    this.lebarLabel = 138,
+  });
+
+  final String label;
+  final String nilai;
+  final double lebarLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 7),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: lebarLabel,
+            child: Text(
+              label,
+              style: RgType.caption.copyWith(color: RgColors.textSecondary),
+            ),
+          ),
+          const SizedBox(width: RgSpace.s3),
+          Expanded(
+            child: Text(
+              nilai,
+              style: RgType.body,
+              textAlign: TextAlign.left,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class BarisTitik extends StatelessWidget {
   const BarisTitik({
     super.key,

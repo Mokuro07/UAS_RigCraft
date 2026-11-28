@@ -21,6 +21,11 @@ class ConstraintEngine {
   static const double marginIdealMaks = 0.35;
   static const double marginMaks = 0.50;
 
+  /// Di atas batas ini cadangan daya dinilai mubazir. Kebutuhan 550 W dengan
+  /// catu daya 1000 W menyisakan 82 persen, sedangkan 800 W hanya 45 persen
+  /// sehingga masih wajar untuk ruang upgrade.
+  static const double marginMubazir = 0.80;
+
   /// Ambang peringatan ruang bebas panjang kartu grafis.
   static const int deltaMm = 15;
 
@@ -28,7 +33,7 @@ class ConstraintEngine {
   static const double epsilon = 1.15;
 
   // ---------------------------------------------------------------- Aturan 1
-  /// kompatibel1(M, C) benar bila form factor papan induk termasuk himpunan
+  /// kompatibel1(M, C) benar bila form factor motherboard termasuk himpunan
   /// form factor yang didukung casing.
   ConstraintResult periksaFormFactor(PcComponent mb, PcComponent? casing) {
     if (casing == null) return const ConstraintResult(CompatStatus.kompatibel);
@@ -39,10 +44,10 @@ class ConstraintEngine {
       ConstraintReason(
         kode: 'R1',
         pesan: 'Tidak muat di casing',
-        terperinci: 'Papan induk berukuran ${mb.formFactor} tidak dapat dipasang '
+        terperinci: 'Motherboard berukuran ${mb.formFactor} tidak dapat dipasang '
             'pada ${casing.nama} yang hanya mendukung '
             '${casing.formFactors.join(", ")}.',
-        saran: 'Pilih papan induk berukuran '
+        saran: 'Pilih motherboard berukuran '
             '${casing.formFactors.join(" atau ")}, atau ganti casing.',
       ),
     ]);
@@ -85,7 +90,7 @@ class ConstraintEngine {
   }
 
   // ---------------------------------------------------------------- Aturan 3
-  /// kompatibel3(M, P) benar bila soket papan induk sama dengan soket prosesor.
+  /// kompatibel3(M, P) benar bila soket motherboard sama dengan soket prosesor.
   ConstraintResult periksaSoket(PcComponent mb, PcComponent? cpu) {
     if (cpu == null) return const ConstraintResult(CompatStatus.kompatibel);
     if (mb.socketType == cpu.socketType) {
@@ -96,14 +101,14 @@ class ConstraintEngine {
         kode: 'R3',
         pesan: 'Soket beda',
         terperinci: 'Prosesor ${cpu.nama} memakai soket ${cpu.socketType}, '
-            'sedangkan papan induk ini memakai ${mb.socketType}.',
-        saran: 'Pilih papan induk bersoket ${cpu.socketType}.',
+            'sedangkan motherboard ini memakai ${mb.socketType}.',
+        saran: 'Pilih motherboard bersoket ${cpu.socketType}.',
       ),
     ]);
   }
 
   /// kompatibel3(R, M) benar bila generasi memori sama dengan tipe memori
-  /// yang didukung papan induk.
+  /// yang didukung motherboard.
   ConstraintResult periksaTipeRam(PcComponent ram, PcComponent? mb) {
     if (mb == null) return const ConstraintResult(CompatStatus.kompatibel);
     if (ram.ramType == mb.ramType) {
@@ -114,7 +119,7 @@ class ConstraintEngine {
         kode: 'R3',
         pesan: 'Generasi memori beda',
         terperinci: 'Modul ${ram.nama} bertipe ${ram.ramType}, sedangkan '
-            'papan induk hanya mendukung ${mb.ramType}.',
+            'motherboard hanya mendukung ${mb.ramType}.',
         saran: 'Pilih modul ${mb.ramType}.',
       ),
     ]);
@@ -129,13 +134,15 @@ class ConstraintEngine {
       return const ConstraintResult(CompatStatus.kompatibel);
     }
     final int puncak = cpu.peakTdpWatt!;
-    final int kapasitas = cooler.maxTdpWatt!;
+    // Angka serap hasil uji lebih dipercaya daripada klaim TDP pemasaran.
+    final int kapasitas = cooler.dayaSerapWatt ?? cooler.maxTdpWatt!;
+    final String bentuk = _bentukPendingin(cooler);
     if (kapasitas < puncak) {
       return ConstraintResult(CompatStatus.tidakKompatibel, alasan: [
         ConstraintReason(
           kode: 'R4',
           pesan: 'Risiko throttling!',
-          terperinci: 'Pendingin ${cooler.nama} hanya mampu membuang '
+          terperinci: 'Pendingin ${cooler.nama} ($bentuk) hanya mampu membuang '
               '$kapasitas W, sedangkan TDP puncak ${cpu.nama} mencapai $puncak W '
               'sehingga prosesor akan menurunkan kecepatan saat beban penuh.',
           saran: 'Pilih pendingin dengan kapasitas minimal $puncak W.',
@@ -148,8 +155,9 @@ class ConstraintEngine {
         ConstraintReason(
           kode: 'R4',
           pesan: 'Cadangan termal tipis',
-          terperinci: 'Kapasitas $kapasitas W hanya ${cadangan.toStringAsFixed(2)} kali '
-              'TDP puncak $puncak W, sehingga pendingin bekerja mendekati batas.',
+          terperinci: 'Kapasitas $kapasitas W pada ${cooler.nama} ($bentuk) hanya '
+              '${cadangan.toStringAsFixed(2)} kali TDP puncak $puncak W, sehingga '
+              'pendingin bekerja mendekati batas.',
           saran: 'Pendingin dengan kapasitas di atas ${(puncak * epsilon).round()} W '
               'lebih aman untuk beban kerja panjang.',
           fatal: false,
@@ -209,8 +217,16 @@ class ConstraintEngine {
 
   // ---------------------------------------------------------------- Aturan 6
   /// daya_total = p(P) + g(G) + dasar.
-  int dayaTotal({PcComponent? cpu, PcComponent? gpu}) =>
-      (cpu?.peakTdpWatt ?? 0) + (gpu?.tdpWatt ?? 0) + dayaDasarWatt;
+  int dayaTotal({
+    PcComponent? cpu,
+    PcComponent? gpu,
+    int tambahan = 0,
+  }) =>
+      (cpu?.peakTdpWatt ?? 0) + (gpu?.tdpWatt ?? 0) + dayaDasarWatt + tambahan;
+
+  /// Batas atas anjuran catu daya: 1,9 kali daya terpakai, dibulatkan ke atas
+  /// pada kelipatan 50. Dipakai untuk menyajikan rentang, bukan satu angka.
+  int rekomendasiPsuMaks(int daya) => ((daya * 1.9) / 50).ceil() * 50;
 
   /// rekomendasi = daya terpakai + cadangan minimum 20 persen, dibulatkan ke
   /// atas pada kelipatan 50 W. Dengan begitu catu daya yang dipilih selalu
@@ -281,21 +297,162 @@ class ConstraintEngine {
       ]);
     }
 
-    if (cadangan > marginMaks) {
+    if (cadangan > marginMubazir) {
       return ConstraintResult(CompatStatus.peringatan, alasan: [
         ConstraintReason(
           kode: 'R6',
-          pesan: 'Daya berlebihan ($persen%)',
+          pesan: 'Daya jauh berlebih ($persen%)',
           terperinci: 'Kebutuhan hanya $dayaTotal W, sedangkan catu daya '
               '$kapasitas W menyisakan $persen persen. Selisih sebesar itu '
-              'jarang terpakai dan biasanya lebih mahal tanpa manfaat.',
-          saran: 'Catu daya $rekomendasi W sudah cukup dengan cadangan yang sehat.',
+              'jarang terpakai bahkan setelah upgrade besar, dan harganya lebih '
+              'mahal tanpa manfaat.',
+          saran: 'Catu daya sekitar ${(dayaTotal * 1.5).round()} W sudah cukup '
+              'bahkan untuk rencana upgrade.',
+          fatal: false,
+        ),
+      ]);
+    }
+
+    if (cadangan > marginMaks) {
+      // Bukan larangan: ruang sebesar ini wajar bila pemilik berencana
+      // mengganti prosesor atau kartu grafis yang lebih boros.
+      return ConstraintResult(CompatStatus.kompatibel, alasan: [
+        ConstraintReason(
+          kode: 'R6',
+          pesan: 'Ruang upgrade jangka panjang',
+          terperinci: 'Kebutuhan $dayaTotal W, catu daya $kapasitas W menyisakan '
+              '$persen persen. Masih wajar bila rakitan ini nanti diupgrade, '
+              'tetapi berlebihan bila tidak ada rencana itu.',
+          saran: 'Tidak perlu diganti.',
           fatal: false,
         ),
       ]);
     }
 
     return const ConstraintResult(CompatStatus.kompatibel);
+  }
+
+  // ---------------------------------------------------------------- Aturan 8
+  /// Generasi PCIe kartu grafis lebih baru dari slot motherboard: tetap bisa
+  /// dipasang, tetapi bandwidth terbatas sehingga performa tidak maksimal.
+  ConstraintResult periksaPcieGpu(PcComponent? gpu, PcComponent? mb) {
+    if (gpu?.pcieVersion == null || mb?.pcieGenGpu == null) {
+      return const ConstraintResult(CompatStatus.kompatibel);
+    }
+    final int kartu = gpu!.pcieVersion!;
+    final int slot = mb!.pcieGenGpu!;
+    if (kartu <= slot) return const ConstraintResult(CompatStatus.kompatibel);
+    return ConstraintResult(CompatStatus.peringatan, alasan: [
+      ConstraintReason(
+        kode: 'R8',
+        pesan: 'Slot PCIe lebih tua (Gen$slot)',
+        terperinci: '${gpu.nama} memakai PCIe $kartu.0, sedangkan ${mb.nama} '
+            'hanya menyediakan jalur PCIe $slot.0 untuk kartu grafis. Kartu tetap '
+            'terpasang dan berjalan, tetapi bandwidth terbatas sehingga performa '
+            'tidak maksimal pada resolusi tinggi.',
+        saran: 'Pilih motherboard dengan PCIe $kartu.0 bila ingin performa penuh.',
+        fatal: false,
+      ),
+    ]);
+  }
+
+  // ---------------------------------------------------------------- Aturan 9
+  /// Generasi PCIe penyimpanan lebih baru dari slot M.2 motherboard.
+  ConstraintResult periksaPcieSsd(PcComponent? ssd, PcComponent? mb) {
+    if (ssd?.pcieGen == null || mb?.pcieGenSsd == null) {
+      return const ConstraintResult(CompatStatus.kompatibel);
+    }
+    final int disk = ssd!.pcieGen!;
+    final int slot = mb!.pcieGenSsd!;
+    if (disk <= slot) return const ConstraintResult(CompatStatus.kompatibel);
+    return ConstraintResult(CompatStatus.peringatan, alasan: [
+      ConstraintReason(
+        kode: 'R9',
+        pesan: 'Kecepatan SSD dibatasi (slot Gen$slot)',
+        terperinci: '${ssd.nama} adalah SSD PCIe $disk.0, sedangkan slot M.2 pada '
+            '${mb.nama} hanya PCIe $slot.0. SSD tetap terbaca dan bisa dipakai '
+            'sebagai sistem, tetapi kecepatan puncaknya tidak tercapai.',
+        saran: 'Pakai SSD PCIe $slot.0, atau pilih motherboard dengan slot M.2 '
+            'PCIe $disk.0.',
+        fatal: false,
+      ),
+    ]);
+  }
+
+  // --------------------------------------------------------------- Aturan 10
+  /// Rentang tier prosesor yang dianggap seimbang untuk tiap tier kartu grafis.
+  /// Disusun dari hasil uji 1080p Tom's Hardware: batas bawah mencegah prosesor
+  /// membatasi kartu, batas atas mencegah kartu terlalu lemah untuk prosesor.
+  static const Map<int, (int, int)> pasanganSeimbang = {
+    1: (1, 4),
+    2: (1, 5),
+    3: (2, 6),
+    4: (3, 7),
+    5: (4, 8),
+    6: (5, 9),
+    7: (6, 10),
+    8: (7, 10),
+    9: (8, 10),
+    10: (9, 10),
+  };
+
+  /// Keseimbangan prosesor dan kartu grafis. Keduanya memakai skala tier 1-10
+  /// yang sama, jadi angkanya bisa dibandingkan langsung.
+  ConstraintResult periksaBottleneck(PcComponent? cpu, PcComponent? gpu) {
+    if (cpu?.tierGaming == null || gpu?.tierGaming == null) {
+      return const ConstraintResult(CompatStatus.kompatibel);
+    }
+    final int tierCpu = cpu!.tierGaming!;
+    final int tierGpu = gpu!.tierGaming!;
+    final (int min, int maks) = pasanganSeimbang[tierGpu] ?? (1, 10);
+
+    if (tierCpu < min) {
+      final int selisih = min - tierCpu;
+      return ConstraintResult(CompatStatus.peringatan, alasan: [
+        ConstraintReason(
+          kode: 'R10',
+          pesan: 'Prosesor membatasi kartu grafis',
+          terperinci: '${gpu.nama} berada di kelas $tierGpu dari 10, sedangkan '
+              '${cpu.nama} hanya kelas $tierCpu. Pada resolusi 1080p prosesor '
+              'ini akan menahan laju kartu grafis sekitar $selisih tingkat, '
+              'sehingga FPS tidak sebanding dengan harga kartunya.',
+          saran: 'Naikkan prosesor ke kelas $min sampai $maks, atau turunkan '
+              'kartu grafis ke kelas yang sepadan.',
+          fatal: false,
+        ),
+      ]);
+    }
+
+    if (tierCpu > maks) {
+      return ConstraintResult(CompatStatus.peringatan, alasan: [
+        ConstraintReason(
+          kode: 'R10',
+          pesan: 'Kartu grafis terlalu lemah untuk prosesor',
+          terperinci: '${cpu.nama} berada di kelas $tierCpu dari 10, sedangkan '
+              '${gpu.nama} hanya kelas $tierGpu. Kemampuan prosesor terbuang '
+              'karena kartu grafis menjadi penentu batas FPS.',
+          saran: 'Kartu grafis kelas $min sampai $maks lebih sepadan untuk '
+              'prosesor ini.',
+          fatal: false,
+        ),
+      ]);
+    }
+
+    return const ConstraintResult(CompatStatus.kompatibel);
+  }
+
+  /// Ringkasan bentuk pendingin untuk pesan pemeriksaan.
+  String _bentukPendingin(PcComponent k) {
+    if (!k.pendinginUdara) {
+      final r = k.radiatorSize;
+      return r == null ? 'pendingin cairan' : 'AIO radiator $r mm';
+    }
+    final bagian = <String>[
+      if (k.heatpipeCount != null) '${k.heatpipeCount} heatpipe',
+      if (k.fanCount != null) '${k.fanCount} kipas',
+      if (k.material != null) k.material!,
+    ];
+    return bagian.isEmpty ? 'pendingin udara' : 'pendingin udara ${bagian.join(', ')}';
   }
 
   /// Status form factor catu daya terhadap casing.
@@ -324,24 +481,47 @@ class ConstraintEngine {
       case ComponentType.motherboard:
         a.addAll(periksaFormFactor(kandidat, config.casing).alasan);
         a.addAll(periksaSoket(kandidat, config.cpu).alasan);
+        a.addAll(periksaPcieGpu(config.gpu, kandidat).alasan);
+        for (final st in config.storage) {
+          a.addAll(periksaPcieSsd(st, kandidat).alasan);
+        }
       case ComponentType.gpu:
         a.addAll(periksaPanjangGpu(kandidat, config.casing).alasan);
+        a.addAll(periksaPcieGpu(kandidat, config.motherboard).alasan);
+        a.addAll(periksaBottleneck(config.cpu, kandidat).alasan);
       case ComponentType.cooler:
         a.addAll(periksaTermal(kandidat, config.cpu).alasan);
         a.addAll(periksaDimensiCooler(kandidat, config.casing).alasan);
       case ComponentType.ram:
         a.addAll(periksaTipeRam(kandidat, config.motherboard).alasan);
       case ComponentType.psu:
-        a.addAll(periksaPsu(
-          kandidat,
-          dayaTotal(cpu: config.cpu, gpu: config.gpu),
-          rekomendasiPsu(dayaTotal(cpu: config.cpu, gpu: config.gpu)),
-        ).alasan);
+        final int total = dayaTotal(
+          cpu: config.cpu,
+          gpu: config.gpu,
+          tambahan: config.periferalWatt,
+        );
+        a.addAll(periksaPsu(kandidat, total, rekomendasiPsu(total)).alasan);
         a.addAll(periksaPsuFormFactor(kandidat, config.casing).alasan);
-      case ComponentType.casing:
-      case ComponentType.cpu:
       case ComponentType.storage:
-        break;
+        a.addAll(periksaPcieSsd(kandidat, config.motherboard).alasan);
+      case ComponentType.casing:
+        // Casing sering dipilih paling akhir (Mode Kebutuhan), jadi pemeriksaan
+        // harus berjalan dua arah: komponen yang sudah terpasang diuji terhadap
+        // casing yang baru diketuk.
+        if (config.motherboard != null) {
+          a.addAll(periksaFormFactor(config.motherboard!, kandidat).alasan);
+        }
+        if (config.gpu != null) {
+          a.addAll(periksaPanjangGpu(config.gpu!, kandidat).alasan);
+        }
+        if (config.cooler != null) {
+          a.addAll(periksaDimensiCooler(config.cooler!, kandidat).alasan);
+        }
+        if (config.psu != null) {
+          a.addAll(periksaPsuFormFactor(config.psu!, kandidat).alasan);
+        }
+      case ComponentType.cpu:
+        a.addAll(periksaBottleneck(kandidat, config.gpu).alasan);
     }
 
     // Alasan fatal diperiksa lebih dahulu, bahkan untuk komponen yang sedang

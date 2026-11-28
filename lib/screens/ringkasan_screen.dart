@@ -20,6 +20,10 @@ class RingkasanScreen extends StatelessWidget {
     final prov = context.watch<ConfiguratorProvider>();
     final c = prov.config;
     final status = prov.statusKeseluruhan;
+    // Jumlah komponen yang punya catatan, dipakai pada judul bagian Catatan.
+    final perhatian = c.semuaKomponen
+        .where((k) => prov.status(k).alasan.isNotEmpty)
+        .length;
 
     return Scaffold(
       appBar: AppBar(
@@ -82,7 +86,9 @@ class RingkasanScreen extends StatelessWidget {
             ),
           ],
           const SizedBox(height: RgSpace.s4),
-          const JudulBagian('Catatan', nomor: '01'),
+          JudulBagian(
+            perhatian == 0 ? 'Catatan' : 'Catatan · $perhatian perhatian',
+          ),
           ..._catatan(prov),
           const SizedBox(height: RgSpace.s5),
           Row(
@@ -259,7 +265,17 @@ class _BarisSlot extends StatelessWidget {
         ),
       );
     }
-    final status = prov.status(k);
+    final mentah = prov.status(k);
+    // Di ringkasan, "Dipilih" tidak berarti apa-apa lagi karena semua slot di
+    // sini memang sudah terisi. Yang berguna hanya cocok atau ada catatan.
+    final status = mentah.status == CompatStatus.terpilih
+        ? ConstraintResult(
+            mentah.alasan.isEmpty
+                ? CompatStatus.kompatibel
+                : CompatStatus.peringatan,
+            alasan: mentah.alasan,
+          )
+        : mentah;
     return SizedBox(
       height: 64,
       child: Row(

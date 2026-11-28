@@ -67,6 +67,7 @@ class AuthProvider extends ChangeNotifier {
 
   Peran _peran;
   String _nama = '';
+  String _pengguna = '';
   String? _pesanGalat;
   bool _aktif = false;
   List<Akun> _akun = [];
@@ -74,6 +75,9 @@ class AuthProvider extends ChangeNotifier {
 
   Peran get peran => _peran;
   String get nama => _nama;
+
+  /// Kunci akun yang dipakai menyimpan rakitan. Guest punya kuncinya sendiri.
+  String get pengguna => _pengguna.isEmpty ? 'tamu' : _pengguna;
   String? get pesanGalat => _pesanGalat;
   bool get sudahMasuk => _aktif;
   bool get admin => _peran == Peran.admin;
@@ -126,6 +130,7 @@ class AuthProvider extends ChangeNotifier {
     }
     _peran = akun.peran;
     _nama = akun.nama;
+    _pengguna = akun.pengguna;
     _pesanGalat = null;
     _aktif = true;
     notifyListeners();
@@ -160,6 +165,7 @@ class AuthProvider extends ChangeNotifier {
   void masukTamu() {
     _peran = Peran.tamu;
     _nama = 'Guest';
+    _pengguna = 'tamu';
     _pesanGalat = null;
     _aktif = true;
     notifyListeners();
@@ -172,6 +178,7 @@ class AuthProvider extends ChangeNotifier {
   void tolakTamu(String yangDiminta) {
     _peran = Peran.tamu;
     _nama = '';
+    _pengguna = '';
     _aktif = false;
     _pesanGalat = 'Masuk dulu untuk $yangDiminta. Akun guest hanya bisa melihat '
         'beranda dan profil.';
@@ -181,6 +188,7 @@ class AuthProvider extends ChangeNotifier {
   void keluar() {
     _peran = Peran.tamu;
     _nama = '';
+    _pengguna = '';
     _pesanGalat = null;
     _aktif = false;
     notifyListeners();

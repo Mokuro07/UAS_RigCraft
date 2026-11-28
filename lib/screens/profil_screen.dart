@@ -5,6 +5,8 @@ import '../data/component_repository.dart';
 import '../providers/auth_provider.dart';
 import '../providers/configurator_provider.dart';
 import '../theme/design_tokens.dart';
+import 'bundle_screen.dart';
+import 'jelajah_screen.dart';
 
 /// Profil pengguna dan pintu keluar.
 class ProfilScreen extends StatelessWidget {
@@ -52,19 +54,20 @@ class ProfilScreen extends StatelessWidget {
           const SizedBox(height: RgSpace.s5),
           const Divider(height: 1),
           _Baris(
-            ikon: Icons.inventory_2_outlined,
-            label: 'Rakitan tersimpan',
-            nilai: '${repo.riwayat.length}',
-          ),
-          _Baris(
             ikon: Icons.memory_outlined,
             label: 'Komponen di katalog',
             nilai: '${repo.semua.length}',
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const JelajahScreen()),
+            ),
           ),
           _Baris(
             ikon: Icons.layers_outlined,
             label: 'Bundle siap pakai',
             nilai: '${repo.bundles.length}',
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const BundleScreen()),
+            ),
           ),
           _Baris(
             ikon: Icons.info_outline,
@@ -167,7 +170,7 @@ class ProfilScreen extends StatelessWidget {
       ('TDP', 'Perkiraan panas yang dilepas komponen, dalam watt.'),
       ('DDR4 / DDR5', 'Jenis memori. Tidak bisa saling tukar.'),
       ('AIO', 'Pendingin cair berpompa dengan radiator.'),
-      ('Form factor', 'Ukuran papan induk: ATX, mATX, atau ITX.'),
+      ('Form factor', 'Ukuran motherboard: ATX, mATX, atau ITX.'),
       ('PSU', 'Catu daya. Wattnya harus cukup untuk seluruh komponen.'),
     ];
     showDialog<void>(

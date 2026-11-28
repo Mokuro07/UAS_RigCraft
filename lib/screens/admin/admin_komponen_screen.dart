@@ -10,7 +10,10 @@ import 'admin_form_komponen_screen.dart';
 
 /// Pengelolaan katalog: cari, ubah, hapus, tambah.
 class AdminKomponenScreen extends StatefulWidget {
-  const AdminKomponenScreen({super.key});
+  const AdminKomponenScreen({super.key, this.tipeAwal});
+
+  /// Dipakai saat dibuka dari kartu sebaran kategori di dasbor.
+  final ComponentType? tipeAwal;
 
   @override
   State<AdminKomponenScreen> createState() => _AdminKomponenScreenState();
@@ -19,7 +22,7 @@ class AdminKomponenScreen extends StatefulWidget {
 class _AdminKomponenScreenState extends State<AdminKomponenScreen> {
   final _cari = TextEditingController();
   String _kueri = '';
-  ComponentType? _tipe;
+  late ComponentType? _tipe = widget.tipeAwal;
 
   @override
   void dispose() {

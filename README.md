@@ -53,9 +53,23 @@ Verifikasi terpusat di `lib/providers/auth_provider.dart`.
 
 ## Katalog dan sumber data
 
-`assets/data/catalog.json` berisi **143 komponen** pada delapan kategori
-(prosesor 30, casing 25, pendingin 19, kartu grafis 17, penyimpanan 15,
-motherboard 14, memori 12, catu daya 11) dan **6 bundle** siap pakai.
+`assets/data/catalog.json` berisi **173 komponen** pada delapan kategori
+(prosesor 38, casing 25, kartu grafis 22, motherboard 22, pendingin 19,
+memori 18, penyimpanan 18, catu daya 11) dan **6 bundle** siap pakai.
+
+Katalog mencakup dua platform sekaligus: DDR5 dengan PCIe 4/5, dan **DDR4
+dengan PCIe 3** supaya rakitan hemat tetap bisa disusun. Setiap kartu grafis
+menyimpan generasi PCIe-nya, begitu pula jalur kartu grafis dan slot M.2 pada
+papan induk, sehingga aplikasi bisa memberi catatan saat komponen yang lebih
+baru dipasang pada jalur yang lebih tua.
+
+Prosesornya mencakup AM5 dan LGA1851 untuk platform DDR5, serta AM4, LGA1700,
+dan LGA1200 untuk platform DDR4. Semua prosesor DDR4 yang dipakai masih dijual
+baru. Rakitan termurah di katalog ini sekarang sekitar Rp14,9 juta.
+
+Setiap prosesor dan kartu grafis menyimpan kelas performa 1-10 dari hasil uji
+1080p, sehingga aplikasi bisa memperingatkan prosesor yang membatasi kartu
+grafis atau sebaliknya. Metodenya di `docs/bottleneck.md`.
 
 Sumber:
 

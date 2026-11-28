@@ -179,10 +179,27 @@ void main() {
       expect(r.alasanUtama!.fatal, isFalse);
     });
 
-    test('cadangan di atas 50 persen diberi peringatan berlebihan', () {
+    test('cadangan 50-80 persen hanya catatan ruang upgrade', () {
+      // Kebutuhan 400 W dengan catu daya 650 W menyisakan 63 persen. Itu wajar
+      // bila pemilik berencana upgrade, jadi bukan peringatan.
       final r = e.periksaPsu(c('psu-03'), 400, 480);
-      expect(r.status, CompatStatus.peringatan, reason: 'cadangan 63 persen');
-      expect(r.alasanUtama!.pesan.toLowerCase(), contains('berlebihan'));
+      expect(r.status, CompatStatus.kompatibel);
+      expect(r.alasanUtama!.pesan, contains('Ruang upgrade'));
+      expect(r.alasanUtama!.fatal, isFalse);
+    });
+
+    test('cadangan di atas 80 persen dinilai mubazir', () {
+      // Kebutuhan 350 W dengan catu daya 1000 W menyisakan 186 persen.
+      const besar = PcComponent(
+        type: ComponentType.psu,
+        id: 'psu-uji-1000',
+        nama: 'Catu daya uji 1000W',
+        harga: 1,
+        wattage: 1000,
+      );
+      final r = e.periksaPsu(besar, 350, 420);
+      expect(r.status, CompatStatus.peringatan);
+      expect(r.alasanUtama!.pesan.toLowerCase(), contains('berlebih'));
     });
 
     test('catu daya di bawah kebutuhan tidak layak', () {

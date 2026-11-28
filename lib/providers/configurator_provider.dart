@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/component_repository.dart';
 import '../models/build_config.dart';
@@ -30,14 +33,90 @@ class ConfiguratorProvider extends ChangeNotifier {
     this.engine = const ConstraintEngine(),
     this.harga = const PriceCalculator(),
     this.termal = const ThermalAnalyzer(),
+    this.simpanOtomatis = true,
   }) : repo = repository ?? ComponentRepository() {
     // Katalog dapat berubah dari layar admin; penyusun rakitan harus ikut
     // membangun ulang daftar kandidatnya.
     repo.addListener(notifyListeners);
+    // Setiap perubahan disimpan, supaya rakitan tetap ada setelah keluar akun.
+    addListener(_simpanKeDisk);
+  }
+
+  /// Rakitan disimpan per akun, bukan satu kunci bersama: dua pengguna di
+  /// perangkat yang sama tidak boleh saling menimpa rakitan.
+  static String kunciRakitan(String akun) => 'rigcraft.rakitan.$akun';
+
+  String _akun = 'tamu';
+  String get akun => _akun;
+
+  /// Menahan penyimpanan otomatis saat rakitan sedang dimuat, supaya keadaan
+  /// kosong sementara tidak menimpa rakitan akun yang baru dibuka.
+  bool _memuat = false;
+
+  Future<void> _simpanKeDisk() async {
+    if (!simpanOtomatis || _memuat) return;
+    try {
+      final sp = await SharedPreferences.getInstance();
+      await sp.setString(kunciRakitan(_akun), jsonEncode({
+        'langkah': _langkah,
+        'config': _config.toJson(),
+      }));
+    } catch (e) {
+      debugPrint('Rakitan gagal disimpan: $e');
+    }
+  }
+
+  /// Berpindah akun: rakitan yang sedang dikerjakan disimpan dulu, lalu
+  /// rakitan milik akun tujuan dimuat.
+  Future<void> gantiAkun(String akunBaru) async {
+    if (akunBaru == _akun) return;
+    await _simpanKeDisk();
+    _memuat = true;
+    _akun = akunBaru;
+    _config = const BuildConfig();
+    _langkah = 0;
+    notifyListeners();
+    await pulihkanSesiTerakhir();
+    _memuat = false;
+  }
+
+  /// Memulihkan rakitan milik akun yang sedang aktif.
+  Future<void> pulihkanSesiTerakhir() async {
+    try {
+      final sp = await SharedPreferences.getInstance();
+      final mentah = sp.getString(kunciRakitan(_akun));
+      if (mentah == null) return;
+      final j = jsonDecode(mentah) as Map<String, dynamic>;
+      final cfg = BuildConfig.dariJson(
+        (j['config'] as Map).cast<String, dynamic>(),
+        (id) {
+          for (final k in repo.semua) {
+            if (k.id == id) return k;
+          }
+          return null;
+        },
+      );
+      _config = cfg;
+      _langkah = (j['langkah'] as int? ?? 0).clamp(0, cfg.langkah.length - 1);
+      notifyListeners();
+    } catch (e) {
+      debugPrint('Rakitan gagal dipulihkan: $e');
+    }
+  }
+
+  /// Menghapus rakitan tersimpan.
+  Future<void> lupakanRakitan() async {
+    try {
+      final sp = await SharedPreferences.getInstance();
+      await sp.remove(kunciRakitan(_akun));
+    } catch (e) {
+      debugPrint('Rakitan gagal dihapus: $e');
+    }
   }
 
   @override
   void dispose() {
+    removeListener(_simpanKeDisk);
     repo.removeListener(notifyListeners);
     super.dispose();
   }
@@ -46,6 +125,10 @@ class ConfiguratorProvider extends ChangeNotifier {
   final ConstraintEngine engine;
   final PriceCalculator harga;
   final ThermalAnalyzer termal;
+
+  /// Penyusun milik admin memakai true: draf bundle tidak boleh menimpa
+  /// rakitan pribadi pengguna di perangkat yang sama.
+  final bool simpanOtomatis;
 
   BuildConfig _config = const BuildConfig();
   BuildConfig get config => _config;
@@ -89,6 +172,59 @@ class ConfiguratorProvider extends ChangeNotifier {
   }
 
   /// Merek yang benar-benar ada pada satu jenis komponen.
+  /// Kunci faset untuk tiap jenis: yang membedakan bentuk atau platform.
+  static String? kunciFaset(ComponentType t) => switch (t) {
+        ComponentType.casing => 'formFactors',
+        ComponentType.motherboard => 'formFactor',
+        ComponentType.ram => 'ramType',
+        ComponentType.storage => 'storageInterface',
+        ComponentType.psu => 'psuFormFactor',
+        ComponentType.cooler => 'coolerType',
+        ComponentType.cpu => 'socketType',
+        ComponentType.gpu => null,
+      };
+
+  static String labelFaset(ComponentType t) => switch (t) {
+        ComponentType.casing => 'Ukuran',
+        ComponentType.motherboard => 'Form factor',
+        ComponentType.ram => 'Tipe memori',
+        ComponentType.storage => 'Antarmuka',
+        ComponentType.psu => 'Ukuran',
+        ComponentType.cooler => 'Jenis',
+        ComponentType.cpu => 'Socket',
+        ComponentType.gpu => 'Ukuran',
+      };
+
+  static List<String> nilaiFaset(PcComponent k) => switch (k.type) {
+        ComponentType.casing => k.formFactors,
+        ComponentType.motherboard => [?k.formFactor],
+        ComponentType.ram => [?k.ramType],
+        ComponentType.storage => [?k.storageInterface],
+        ComponentType.psu => [?k.psuFormFactor],
+        ComponentType.cooler => [?k.coolerType],
+        ComponentType.cpu => [?k.socketType],
+        ComponentType.gpu => const [],
+      };
+
+  String? get fasetAktif => _faset;
+  String? _faset;
+
+  void aturFaset(String? v) {
+    if (_faset == v) return;
+    _faset = v;
+    notifyListeners();
+  }
+
+  List<String> fasetTersedia(ComponentType t) {
+    if (kunciFaset(t) == null) return const [];
+    final set = <String>{};
+    for (final k in repo.byType(t)) {
+      set.addAll(nilaiFaset(k));
+    }
+    set.removeWhere((e) => e.isEmpty);
+    return set.toList()..sort();
+  }
+
   List<String> merekTersedia(ComponentType t) {
     final set = <String>{for (final k in repo.byType(t)) k.merek};
     set.removeWhere((e) => e.isEmpty);
@@ -105,6 +241,7 @@ class ConfiguratorProvider extends ChangeNotifier {
   List<PcComponent> kandidatTerfilter(ComponentType t) {
     final list = repo.byType(t).where((k) {
       if (_merek != null && k.merek != _merek) return false;
+      if (_faset != null && !nilaiFaset(k).contains(_faset)) return false;
       return true;
     }).toList();
 
@@ -180,6 +317,34 @@ class ConfiguratorProvider extends ChangeNotifier {
     };
   }
 
+  /// Rincian daya yang menempel pada catu daya, termasuk periferal di luar
+  /// komponen inti: monitor, keyboard, mouse, dan kipas casing.
+  List<(String, int)> get rincianDaya => [
+        ('Prosesor', _config.cpu?.peakTdpWatt ?? 0),
+        ('Kartu grafis', _config.gpu?.tdpWatt ?? 0),
+        ('Motherboard, memori, penyimpanan, kipas', ConstraintEngine.dayaDasarWatt),
+        if (_config.periferalWatt > 0)
+          ('Monitor, keyboard, mouse', _config.periferalWatt),
+      ];
+
+  /// Total daya seluruh sistem, termasuk periferal.
+  int get dayaSistem =>
+      rincianDaya.fold(0, (jumlah, baris) => jumlah + baris.$2);
+
+  /// Rekomendasi catu daya untuk daya sistem lengkap.
+  int get rekomendasiPsuSistem => engine.rekomendasiPsu(dayaSistem);
+
+  /// Rentang anjuran catu daya, mis. "550-800 W". Satu angka menyesatkan:
+  /// batas bawah menjaga cadangan daya, batas atas memberi ruang upgrade.
+  String get rentangPsuSistem =>
+      '$rekomendasiPsuSistem-${engine.rekomendasiPsuMaks(dayaSistem)} W';
+
+  /// Mengatur perkiraan daya periferal (monitor, keyboard, mouse).
+  void aturPeriferal(int watt) {
+    _config = _config.copyWith(periferalWatt: watt.clamp(0, 200));
+    notifyListeners();
+  }
+
   /// Kandidat yang boleh dipilih pada langkah saat ini.
   List<PcComponent> get kandidatTersedia =>
       kandidat(tipeSaatIni).where((k) => status(k).bolehDipilih).toList();
@@ -189,6 +354,7 @@ class ConfiguratorProvider extends ChangeNotifier {
     if (_config.mode == mode) return;
     _config = _config.copyWith(mode: mode);
     _langkah = 0;
+    _faset = null;
     _notifikasi = 'Mode diubah ke ${mode.label}. Langkah pemilihan disusun ulang.';
     notifyListeners();
   }
@@ -232,6 +398,18 @@ class ConfiguratorProvider extends ChangeNotifier {
     }
     final hasil = engine.periksa(komponen, _config);
     if (!hasil.bolehDipilih) {
+      // Mengganti casing ketika komponen lain sudah terpasang: casing tetap
+      // dipakai, lalu komponen yang tidak muat dilepas dengan pemberitahuan.
+      // Tanpa jalur ini pengguna terkunci dan harus melepas semuanya manual.
+      if (komponen.type == ComponentType.casing) {
+        final sebelum = _config;
+        _config = _config.copyWith(casing: komponen);
+        if (_jalankanAutoReset()) {
+          notifyListeners();
+          return;
+        }
+        _config = sebelum;
+      }
       _notifikasi = hasil.alasanUtama?.pesan ?? 'Komponen tidak kompatibel.';
       notifyListeners();
       return;

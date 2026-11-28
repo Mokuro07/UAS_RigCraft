@@ -7,6 +7,7 @@ import '../providers/configurator_provider.dart';
 import '../theme/design_tokens.dart';
 import '../utils/currency_formatter.dart';
 import '../widgets/daftar_komponen.dart';
+import '../widgets/panel_daya.dart';
 import '../widgets/visual.dart';
 import 'ringkasan_screen.dart';
 
@@ -50,10 +51,17 @@ class PenyusunScreen extends StatelessWidget {
           Expanded(
             child: psuTerkunci
                 ? _PsuTerkunci(prov: prov)
-                : DaftarKomponen(
-                    key: ValueKey(tipe),
-                    tipe: tipe,
-                    paddingBawah: RgSpace.s4,
+                : Column(
+                    children: [
+                      if (tipe == ComponentType.psu) PanelDaya(prov: prov),
+                      Expanded(
+                        child: DaftarKomponen(
+                          key: ValueKey(tipe),
+                          tipe: tipe,
+                          paddingBawah: RgSpace.s4,
+                        ),
+                      ),
+                    ],
                   ),
           ),
         ],
@@ -91,6 +99,7 @@ class PenyusunScreen extends StatelessWidget {
     if (ya == true) prov.bersihkan();
   }
 }
+
 
 /// Keadaan ketika langkah catu daya belum boleh diisi.
 class _PsuTerkunci extends StatelessWidget {
@@ -354,7 +363,7 @@ class _BarBawah extends StatelessWidget {
                     padding: EdgeInsets.zero,
                     foregroundColor: RgColors.textSecondary,
                   ),
-                  child: const Text('Lewati'),
+                  child: const Text('Lewati', maxLines: 1, softWrap: false),
                 ),
               ),
               const SizedBox(width: RgSpace.s2),
@@ -363,7 +372,7 @@ class _BarBawah extends StatelessWidget {
                 child: OutlinedButton(
                   onPressed: pertama ? null : () => prov.mundur(),
                   style: OutlinedButton.styleFrom(padding: EdgeInsets.zero),
-                  child: const Text('Kembali'),
+                  child: const Text('Kembali', maxLines: 1, softWrap: false),
                 ),
               ),
               const SizedBox(width: RgSpace.s2),

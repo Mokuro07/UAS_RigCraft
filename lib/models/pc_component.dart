@@ -69,8 +69,30 @@ class PcComponent {
   final int? wattage;
   final String? efficiency;
 
+  // generasi PCIe: motherboard punya dua jalur terpisah, GPU dan SSD
+  final int? pcieGenGpu;
+  final int? pcieGenSsd;
+  final int? pcieVersion; // pada kartu grafis
+  final int? pcieGen; // pada penyimpanan
+
+  // performa terukur, dipakai aturan keseimbangan prosesor dan kartu grafis
+  final int? tierGaming; // 1-10, skala sama untuk CPU dan GPU
+  final double? tierPersen; // posisi relatif terhadap part tercepat
+  final int? skorSingle; // Cinebench R23 single-core
+  final int? skorMulti; // Cinebench R23 multi-core
+  final int? skorTimeSpy; // 3DMark Time Spy Graphics
+
+  // pendingin
+  final int? heatpipeCount;
+  final String? material;
+  final int? fanCount;
+  final int? dayaSerapWatt;
+
   final String? kategoriId;
   final String? imageAsset;
+
+  /// Alamat foto yang diisi admin. Dipakai lebih dulu daripada berkas bawaan.
+  final String? imageUrl;
 
   /// Asal angka harga: "dataset" bila diambil langsung dari baris dataset,
   /// "median-kategori" bila memakai median kategori. Dipakai layar Sumber Data
@@ -118,7 +140,21 @@ class PcComponent {
     this.efficiency,
     this.kategoriId,
     this.imageAsset,
+    this.imageUrl,
     this.hargaSumber,
+    this.pcieGenGpu,
+    this.pcieGenSsd,
+    this.pcieVersion,
+    this.pcieGen,
+    this.tierGaming,
+    this.tierPersen,
+    this.skorSingle,
+    this.skorMulti,
+    this.skorTimeSpy,
+    this.heatpipeCount,
+    this.material,
+    this.fanCount,
+    this.dayaSerapWatt,
     this.ketersediaan = 'Tersedia',
     this.spesifikasiLengkap = const {},
   });
@@ -293,7 +329,21 @@ class PcComponent {
         efficiency: _s(j['efficiency']),
         kategoriId: _s(j['kategoriId']),
         imageAsset: _s(j['imageAsset']),
+        imageUrl: _s(j['imageUrl']),
         hargaSumber: _s(j['hargaSumber']),
+        pcieGenGpu: _i(j['pcieGenGpu']),
+        pcieGenSsd: _i(j['pcieGenSsd']),
+        pcieVersion: _i(j['pcieVersion']),
+        pcieGen: _i(j['pcieGen']),
+        tierGaming: _i(j['tierGaming']),
+        tierPersen: (j['tierPersen'] as num?)?.toDouble(),
+        skorSingle: _i(j['skorSingle']),
+        skorMulti: _i(j['skorMulti']),
+        skorTimeSpy: _i(j['skorTimeSpy']),
+        heatpipeCount: _i(j['heatpipeCount']),
+        material: _s(j['material']),
+        fanCount: _i(j['fanCount']),
+        dayaSerapWatt: _i(j['dayaSerapWatt']),
         ketersediaan: _s(j['ketersediaan']) ?? 'Tersedia',
         spesifikasiLengkap: <String, String>{
           for (final e in ((j['spesifikasi'] as Map?) ?? const {}).entries)
@@ -336,6 +386,20 @@ class PcComponent {
     int? wattage,
     String? efficiency,
     String? imageAsset,
+    String? imageUrl,
+    int? pcieGenGpu,
+    int? pcieGenSsd,
+    int? pcieVersion,
+    int? pcieGen,
+    int? tierGaming,
+    double? tierPersen,
+    int? skorSingle,
+    int? skorMulti,
+    int? skorTimeSpy,
+    int? heatpipeCount,
+    String? material,
+    int? fanCount,
+    int? dayaSerapWatt,
   }) {
     T? pilih<T>(String kunci, T? baru, T? lama) =>
         kosongkan.containsKey(kunci) ? null : (baru ?? lama);
@@ -379,6 +443,19 @@ class PcComponent {
       kategoriId: kategoriId,
       imageAsset: pilih('imageAsset', imageAsset, this.imageAsset),
       hargaSumber: hargaSumber,
+      pcieGenGpu: pcieGenGpu ?? this.pcieGenGpu,
+      pcieGenSsd: pcieGenSsd ?? this.pcieGenSsd,
+      pcieVersion: pcieVersion ?? this.pcieVersion,
+      pcieGen: pcieGen ?? this.pcieGen,
+      tierGaming: tierGaming ?? this.tierGaming,
+      tierPersen: tierPersen ?? this.tierPersen,
+      skorSingle: skorSingle ?? this.skorSingle,
+      skorMulti: skorMulti ?? this.skorMulti,
+      skorTimeSpy: skorTimeSpy ?? this.skorTimeSpy,
+      heatpipeCount: heatpipeCount ?? this.heatpipeCount,
+      material: material ?? this.material,
+      fanCount: fanCount ?? this.fanCount,
+      dayaSerapWatt: dayaSerapWatt ?? this.dayaSerapWatt,
       ketersediaan: ketersediaan,
       spesifikasiLengkap: spesifikasiLengkap,
     );

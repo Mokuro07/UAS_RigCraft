@@ -2,7 +2,7 @@
  "meta": {
   "dibuatPada": "2026-11-27T20:47:56+07:00",
   "versi": "1.0.0",
-  "jumlahTotal": 143,
+  "jumlahTotal": 173,
   "jumlahPerTipe": {
    "casing": 30,
    "cpu": 30,
@@ -77,7 +77,9 @@
   "sumberHarga": "Viraindo dan Rakitan, diambil 28 November 2026. Setiap harga toko menyertakan URL bukti pada kolom hargaUrl.",
   "dibuangTanpaHarga": 81,
   "sumberKetersediaan": "Status stok dari rakitan.com dan viraindo.com, 28 November 2026. Komponen dianggap Tersedia bila salah satu toko masih menjualnya.",
-  "sumberSpesifikasi": "Spesifikasi teknis dari halaman resmi produsen; 122 item keyakinan tinggi, 21 dari retailer. Lihat docs/spesifikasi-komponen.md."
+  "sumberSpesifikasi": "Spesifikasi teknis dari halaman resmi produsen; 122 item keyakinan tinggi, 21 dari retailer. Lihat docs/spesifikasi-komponen.md.",
+  "catatanPendingin": "dayaSerapWatt adalah perkiraan beban panas yang bisa dibuang pendingin. Dua pendingin memakai hasil uji terukur (Dark Rock Pro 5 220 W, Peerless Assassin 120 SE 200 W dari Tom's Hardware); sisanya klaim TDP pemasaran dan ditandai lewat kolom dayaSerapKeyakinan.",
+  "sumberPerforma": "Skor Cinebench R23 dari CPU-Monkey, 3DMark Time Spy dari NanoReview, tier 1-10 dari kolom 1080p Gaming Score Tom's Hardware yang dinormalisasi ke part tercepat lalu dipotong per 10 persen. Metodenya di docs/bottleneck.md."
  },
  "komponen": [
   {
@@ -112,7 +114,11 @@
     "Memori didukung": "DDR5-5600",
     "PCIe": "PCIe 5.0",
     "Grafis terintegrasi": "AMD Radeon Graphics"
-   }
+   },
+   "tierGaming": 8,
+   "tierPersen": 72.6,
+   "skorSingle": 2207,
+   "skorMulti": 17689
   },
   {
    "id": "cpu-ryzen-7-9700x",
@@ -146,7 +152,11 @@
     "Memori didukung": "DDR5-5600",
     "PCIe": "PCIe 5.0",
     "Grafis terintegrasi": "AMD Radeon Graphics"
-   }
+   },
+   "tierGaming": 8,
+   "tierPersen": 78.5,
+   "skorSingle": 2206,
+   "skorMulti": 23127
   },
   {
    "id": "cpu-ryzen-7-9800x3d",
@@ -180,7 +190,11 @@
     "Memori didukung": "DDR5-5600",
     "PCIe": "PCIe 5.0",
     "Grafis terintegrasi": "AMD Radeon Graphics"
-   }
+   },
+   "tierGaming": 10,
+   "tierPersen": 97.0,
+   "skorSingle": 2095,
+   "skorMulti": 23163
   },
   {
    "id": "cpu-ryzen-9-9900x",
@@ -214,7 +228,11 @@
     "Memori didukung": "DDR5-5600",
     "PCIe": "PCIe 5.0",
     "Grafis terintegrasi": "AMD Radeon Graphics"
-   }
+   },
+   "tierGaming": 8,
+   "tierPersen": 73.9,
+   "skorSingle": 2231,
+   "skorMulti": 32960
   },
   {
    "id": "cpu-core-i5-14600k",
@@ -249,7 +267,11 @@
     "Memori didukung": "DDR5-5600",
     "PCIe": "PCIe 5.0",
     "Grafis terintegrasi": "Intel UHD Graphics 770"
-   }
+   },
+   "tierGaming": 8,
+   "tierPersen": 72.8,
+   "skorSingle": 2097,
+   "skorMulti": 24683
   },
   {
    "id": "cpu-core-ultra-7-265k",
@@ -281,7 +303,11 @@
     "Memori didukung": "DDR5-6400",
     "PCIe": "PCIe 5.0",
     "Grafis terintegrasi": "Intel Graphics"
-   }
+   },
+   "tierGaming": 8,
+   "tierPersen": 70.3,
+   "skorSingle": 2261,
+   "skorMulti": 35315
   },
   {
    "id": "cpu-ryzen-9-9950x3d2-dual-edition",
@@ -315,7 +341,11 @@
     "Memori didukung": "DDR5-5600",
     "PCIe": "PCIe 5.0",
     "Grafis terintegrasi": "AMD Radeon Graphics"
-   }
+   },
+   "tierGaming": 10,
+   "tierPersen": 95.7,
+   "skorSingle": 2234,
+   "skorMulti": 42720
   },
   {
    "id": "cpu-ryzen-9-9950x3d",
@@ -349,7 +379,11 @@
     "Memori didukung": "DDR5-5600",
     "PCIe": "PCIe 5.0",
     "Grafis terintegrasi": "AMD Radeon Graphics"
-   }
+   },
+   "tierGaming": 10,
+   "tierPersen": 95.7,
+   "skorSingle": 2262,
+   "skorMulti": 42246
   },
   {
    "id": "cpu-ryzen-9-9950x",
@@ -383,7 +417,11 @@
     "Memori didukung": "DDR5-5600",
     "PCIe": "PCIe 5.0",
     "Grafis terintegrasi": "AMD Radeon Graphics"
-   }
+   },
+   "tierGaming": 8,
+   "tierPersen": 76.9,
+   "skorSingle": 2262,
+   "skorMulti": 42871
   },
   {
    "id": "cpu-ryzen-9-9900x3d",
@@ -417,7 +455,11 @@
     "Memori didukung": "DDR5-5600",
     "PCIe": "PCIe 5.0",
     "Grafis terintegrasi": "AMD Radeon Graphics"
-   }
+   },
+   "tierGaming": 9,
+   "tierPersen": 86.9,
+   "skorSingle": 2231,
+   "skorMulti": 32960
   },
   {
    "id": "cpu-ryzen-7-9850x3d",
@@ -451,7 +493,11 @@
     "Memori didukung": "DDR5-5600",
     "PCIe": "PCIe 5.0",
     "Grafis terintegrasi": "AMD Radeon Graphics with 2.2 GHz base and maximum dynamic frequency"
-   }
+   },
+   "tierGaming": 10,
+   "tierPersen": 100.0,
+   "skorSingle": 2261,
+   "skorMulti": 23685
   },
   {
    "id": "cpu-core-ultra-9-285k",
@@ -486,7 +532,11 @@
     "Memori didukung": "DDR5-6400",
     "PCIe": "PCIe 5.0",
     "Grafis terintegrasi": "Intel Graphics"
-   }
+   },
+   "tierGaming": 8,
+   "tierPersen": 71.8,
+   "skorSingle": 2380,
+   "skorMulti": 42620
   },
   {
    "id": "cpu-core-ultra-7-265kf",
@@ -517,7 +567,11 @@
     "Socket": "LGA 1851",
     "Memori didukung": "DDR5-6400",
     "PCIe": "PCIe 5.0"
-   }
+   },
+   "tierGaming": 8,
+   "tierPersen": 70.3,
+   "skorSingle": 2261,
+   "skorMulti": 35315
   },
   {
    "id": "cpu-core-ultra-5-245kf",
@@ -551,7 +605,11 @@
     "Daya turbo maks (W)": "159",
     "Memori didukung": "DDR5-6400",
     "PCIe": "PCIe 5.0"
-   }
+   },
+   "tierGaming": 7,
+   "tierPersen": 67.1,
+   "skorSingle": 2175,
+   "skorMulti": 25188
   },
   {
    "id": "cpu-core-ultra-5-225f",
@@ -585,7 +643,11 @@
     "Daya turbo maks (W)": "121",
     "Memori didukung": "DDR5-6400",
     "PCIe": "PCIe 5.0"
-   }
+   },
+   "tierGaming": 7,
+   "tierPersen": 62.5,
+   "skorSingle": 2081,
+   "skorMulti": 17020
   },
   {
    "id": "cpu-core-ultra-5-225",
@@ -620,7 +682,11 @@
     "Memori didukung": "DDR5-6400",
     "PCIe": "PCIe 5.0",
     "Grafis terintegrasi": "Intel Graphics"
-   }
+   },
+   "tierGaming": 7,
+   "tierPersen": 62.5,
+   "skorSingle": 2081,
+   "skorMulti": 17020
   },
   {
    "id": "cpu-core-i7-14700k",
@@ -655,7 +721,11 @@
     "Memori didukung": "DDR5-5600",
     "PCIe": "PCIe 5.0",
     "Grafis terintegrasi": "Intel UHD Graphics 770"
-   }
+   },
+   "tierGaming": 8,
+   "tierPersen": 76.4,
+   "skorSingle": 2228,
+   "skorMulti": 36245
   },
   {
    "id": "cpu-core-i7-14700kf",
@@ -689,7 +759,11 @@
     "Daya turbo maks (W)": "253",
     "Memori didukung": "DDR5-5600",
     "PCIe": "PCIe 5.0"
-   }
+   },
+   "tierGaming": 8,
+   "tierPersen": 76.4,
+   "skorSingle": 2228,
+   "skorMulti": 36245
   },
   {
    "id": "cpu-core-i9-14900k",
@@ -724,7 +798,11 @@
     "Memori didukung": "DDR5-5600",
     "PCIe": "PCIe 5.0",
     "Grafis terintegrasi": "Intel UHD Graphics 770"
-   }
+   },
+   "tierGaming": 8,
+   "tierPersen": 78.2,
+   "skorSingle": 2358,
+   "skorMulti": 38712
   },
   {
    "id": "cpu-core-i9-14900kf",
@@ -758,7 +836,11 @@
     "Daya turbo maks (W)": "253",
     "Memori didukung": "DDR5-5600",
     "PCIe": "PCIe 5.0"
-   }
+   },
+   "tierGaming": 8,
+   "tierPersen": 78.2,
+   "skorSingle": 2358,
+   "skorMulti": 38712
   },
   {
    "id": "cpu-ryzen-9-7950x3d",
@@ -792,7 +874,11 @@
     "Memori didukung": "DDR5-5200",
     "PCIe": "PCIe 5.0",
     "Grafis terintegrasi": "AMD Radeon Graphics"
-   }
+   },
+   "tierGaming": 9,
+   "tierPersen": 83.9,
+   "skorSingle": 2043,
+   "skorMulti": 38581
   },
   {
    "id": "cpu-ryzen-9-7950x",
@@ -826,7 +912,11 @@
     "Memori didukung": "DDR5-5200",
     "PCIe": "PCIe 5.0",
     "Grafis terintegrasi": "AMD Radeon Graphics"
-   }
+   },
+   "tierGaming": 8,
+   "tierPersen": 71.0,
+   "skorSingle": 2072,
+   "skorMulti": 38640
   },
   {
    "id": "cpu-ryzen-9-7900x",
@@ -859,7 +949,11 @@
     "TDP (W)": "170",
     "Memori didukung": "DDR5-5200",
     "Grafis terintegrasi": "AMD Radeon Graphics"
-   }
+   },
+   "tierGaming": 7,
+   "tierPersen": 69.2,
+   "skorSingle": 2034,
+   "skorMulti": 29654
   },
   {
    "id": "cpu-ryzen-9-7900",
@@ -893,7 +987,11 @@
     "Memori didukung": "DDR5-5200",
     "PCIe": "PCIe 5.0",
     "Grafis terintegrasi": "AMD Radeon Graphics"
-   }
+   },
+   "tierGaming": 7,
+   "tierPersen": 69.2,
+   "skorSingle": 1964,
+   "skorMulti": 28905
   },
   {
    "id": "cpu-ryzen-7-7800x3d",
@@ -926,7 +1024,11 @@
     "Memori didukung": "DDR5-5200",
     "PCIe": "PCIe 5.0",
     "Grafis terintegrasi": "AMD Radeon Graphics"
-   }
+   },
+   "tierGaming": 9,
+   "tierPersen": 85.6,
+   "skorSingle": 1811,
+   "skorMulti": 17762
   },
   {
    "id": "cpu-ryzen-7-7700x",
@@ -960,7 +1062,11 @@
     "Memori didukung": "DDR5-5200",
     "PCIe": "PCIe 5.0",
     "Grafis terintegrasi": "AMD Radeon Graphics"
-   }
+   },
+   "tierGaming": 8,
+   "tierPersen": 70.6,
+   "skorSingle": 2010,
+   "skorMulti": 20399
   },
   {
    "id": "cpu-ryzen-5-7600x",
@@ -994,7 +1100,11 @@
     "Memori didukung": "DDR5-5200",
     "PCIe": "PCIe 5.0",
     "Grafis terintegrasi": "AMD Radeon Graphics"
-   }
+   },
+   "tierGaming": 7,
+   "tierPersen": 67.3,
+   "skorSingle": 1976,
+   "skorMulti": 15315
   },
   {
    "id": "cpu-ryzen-5-7600",
@@ -1028,7 +1138,11 @@
     "Memori didukung": "DDR5-5200",
     "PCIe": "PCIe 5.0",
     "Grafis terintegrasi": "AMD Radeon Graphics"
-   }
+   },
+   "tierGaming": 7,
+   "tierPersen": 67.3,
+   "skorSingle": 1868,
+   "skorMulti": 14540
   },
   {
    "id": "cpu-ryzen-7-8700g",
@@ -1062,7 +1176,9 @@
     "Memori didukung": "DDR5-5200",
     "PCIe": "PCIe 4.0",
     "Grafis terintegrasi": "AMD Radeon 780M"
-   }
+   },
+   "skorSingle": 1833,
+   "skorMulti": 18040
   },
   {
    "id": "cpu-ryzen-5-8600g",
@@ -1095,7 +1211,9 @@
     "Memori didukung": "DDR5-5200",
     "PCIe": "PCIe 4.0",
     "Grafis terintegrasi": "AMD Radeon 760M"
-   }
+   },
+   "skorSingle": 1792,
+   "skorMulti": 14067
   },
   {
    "id": "gpu-rog-astral-rtx-5080-oc",
@@ -1120,7 +1238,11 @@
     "Bus memori (bit)": "256",
     "Clock boost (MHz)": "2790",
     "Panjang (mm)": "357.6"
-   }
+   },
+   "pcieVersion": 5,
+   "tierGaming": 9,
+   "tierPersen": 81.9,
+   "skorTimeSpy": 33000
   },
   {
    "id": "gpu-rog-astral-geforce-rtx-5090-32gb-gddr7-oc",
@@ -1145,7 +1267,11 @@
     "Bus memori (bit)": "512",
     "Clock boost (MHz)": "2610",
     "Panjang (mm)": "357.6"
-   }
+   },
+   "pcieVersion": 5,
+   "tierGaming": 10,
+   "tierPersen": 100.0,
+   "skorTimeSpy": 46873
   },
   {
    "id": "gpu-prime-geforce-rtx-5070-12gb-gddr7-oc-editi",
@@ -1171,7 +1297,11 @@
     "Clock boost (MHz)": "2587",
     "PCIe": "PCIe 5.0",
     "Panjang (mm)": "304.0"
-   }
+   },
+   "pcieVersion": 5,
+   "tierGaming": 7,
+   "tierPersen": 65.1,
+   "skorTimeSpy": 22708
   },
   {
    "id": "gpu-tuf-gaming-geforce-rtx-5060-ti-8gb-gddr7-o",
@@ -1197,7 +1327,11 @@
     "Clock boost (MHz)": "2692",
     "PCIe": "PCIe 5.0",
     "Panjang (mm)": "302.0"
-   }
+   },
+   "pcieVersion": 5,
+   "tierGaming": 5,
+   "tierPersen": 49.3,
+   "skorTimeSpy": 15958
   },
   {
    "id": "gpu-dual-geforce-rtx-5060-ti-8gb-gddr7-oc-edit",
@@ -1223,7 +1357,11 @@
     "Clock boost (MHz)": "2632",
     "PCIe": "PCIe 5.0",
     "Panjang (mm)": "229.0"
-   }
+   },
+   "pcieVersion": 5,
+   "tierGaming": 5,
+   "tierPersen": 49.3,
+   "skorTimeSpy": 15958
   },
   {
    "id": "gpu-dual-geforce-rtx-5060-8gb-gddr7-oc-edition",
@@ -1249,7 +1387,11 @@
     "Clock boost (MHz)": "2565",
     "PCIe": "PCIe 5.0",
     "Panjang (mm)": "228.0"
-   }
+   },
+   "pcieVersion": 5,
+   "tierGaming": 5,
+   "tierPersen": 43.4,
+   "skorTimeSpy": 13751
   },
   {
    "id": "gpu-dual-geforce-rtx-5050-8gb-gddr6",
@@ -1275,7 +1417,11 @@
     "Clock boost (MHz)": "2602",
     "PCIe": "PCIe 5.0",
     "Panjang (mm)": "203.0"
-   }
+   },
+   "pcieVersion": 5,
+   "tierGaming": 4,
+   "tierPersen": 34.0,
+   "skorTimeSpy": 10200
   },
   {
    "id": "gpu-prime-geforce-rtx-5050-8gb-gddr6-oc-editio",
@@ -1301,7 +1447,11 @@
     "Clock boost (MHz)": "2707",
     "PCIe": "PCIe 5.0",
     "Panjang (mm)": "268.3"
-   }
+   },
+   "pcieVersion": 5,
+   "tierGaming": 4,
+   "tierPersen": 34.0,
+   "skorTimeSpy": 10200
   },
   {
    "id": "gpu-pulse-radeon-rx-9070-xt-16gb-11348-03-20g",
@@ -1329,7 +1479,11 @@
     "Panjang (mm)": "320.0",
     "Port keluaran": "2x HDMI®",
     "Arsitektur": "RDNA 4"
-   }
+   },
+   "pcieVersion": 5,
+   "tierGaming": 8,
+   "tierPersen": 76.9,
+   "skorTimeSpy": 29556
   },
   {
    "id": "gpu-challenger-radeon-rx-9070-16gb-rx9070-cl-1",
@@ -1351,7 +1505,11 @@
    "spesifikasi": {
     "Bus memori (bit)": "256",
     "Clock boost (MHz)": "2520"
-   }
+   },
+   "pcieVersion": 5,
+   "tierGaming": 7,
+   "tierPersen": 69.1,
+   "skorTimeSpy": 26693
   },
   {
    "id": "gpu-pulse-radeon-rx-9070-gre-oc-12gb-11354-01",
@@ -1379,7 +1537,10 @@
     "Panjang (mm)": "280.0",
     "Port keluaran": "2x HDMI® 2.1b",
     "Arsitektur": "RDNA 4"
-   }
+   },
+   "pcieVersion": 5,
+   "tierGaming": 6,
+   "tierPersen": 59.2
   },
   {
    "id": "gpu-pulse-radeon-rx-9060-xt-oc-8gb-11350-04-20",
@@ -1407,7 +1568,11 @@
     "Panjang (mm)": "244.0",
     "Port keluaran": "2x HDMI®",
     "Arsitektur": "RDNA 4"
-   }
+   },
+   "pcieVersion": 5,
+   "tierGaming": 5,
+   "tierPersen": 45.7,
+   "skorTimeSpy": 16348
   },
   {
    "id": "gpu-pulse-radeon-rx-7800-xt-16gb-11330-02-20g",
@@ -1435,7 +1600,11 @@
     "Panjang (mm)": "280.0",
     "Port keluaran": "2x HDMI",
     "Arsitektur": "RDNA 3"
-   }
+   },
+   "pcieVersion": 4,
+   "tierGaming": 6,
+   "tierPersen": 58.1,
+   "skorTimeSpy": 20095
   },
   {
    "id": "gpu-challenger-radeon-rx-7600-oc-8gb-rx7600-cl",
@@ -1456,7 +1625,11 @@
    "ketersediaan": "Tersedia",
    "spesifikasi": {
     "Clock boost (MHz)": "2695"
-   }
+   },
+   "pcieVersion": 4,
+   "tierGaming": 4,
+   "tierPersen": 34.3,
+   "skorTimeSpy": 10931
   },
   {
    "id": "gpu-challenger-intel-arc-b580-oc-12gb-b580-cl",
@@ -1482,7 +1655,11 @@
     "Clock boost (MHz)": "2740",
     "Port keluaran": "1x HDMI™ 2.1a",
     "Arsitektur": "Xe2-HPG"
-   }
+   },
+   "pcieVersion": 4,
+   "tierGaming": 4,
+   "tierPersen": 35.1,
+   "skorTimeSpy": 14685
   },
   {
    "id": "gpu-challenger-intel-arc-b570-oc-10gb-b570-cl",
@@ -1508,7 +1685,11 @@
     "Clock boost (MHz)": "2600",
     "Port keluaran": "1x HDMI™ 2.1a",
     "Arsitektur": "Xe2-HPG"
-   }
+   },
+   "pcieVersion": 4,
+   "tierGaming": 4,
+   "tierPersen": 31.1,
+   "skorTimeSpy": 12564
   },
   {
    "id": "gpu-radeon-rx-590",
@@ -1529,7 +1710,11 @@
    "spesifikasi": {
     "Bus memori (bit)": "256",
     "PCIe": "PCIe 3.0"
-   }
+   },
+   "pcieVersion": 3,
+   "tierGaming": 2,
+   "tierPersen": 19.1,
+   "skorTimeSpy": 4778
   },
   {
    "id": "mb-b650-tomahawk-wifi",
@@ -1562,7 +1747,9 @@
     "Generasi PCIe": "PCIe 4.0",
     "Chip LAN": "Realtek RTL8125BG 2.5Gbps LAN",
     "Wi-Fi": "Wi-Fi 6E"
-   }
+   },
+   "pcieGenGpu": 4,
+   "pcieGenSsd": 4
   },
   {
    "id": "mb-rog-crosshair-x870e-hero",
@@ -1594,7 +1781,9 @@
     "Generasi PCIe": "PCIe 5.0",
     "Chip LAN": "1 x Intel 2.5Gb Ethernet",
     "Wi-Fi": "Wi-Fi 7"
-   }
+   },
+   "pcieGenGpu": 5,
+   "pcieGenSsd": 5
   },
   {
    "id": "mb-z890-tomahawk-wifi",
@@ -1626,7 +1815,9 @@
     "Slot M.2": "4",
     "Generasi PCIe": "PCIe 5.0",
     "Chip LAN": "Intel Killer E5000B 5Gbps LAN"
-   }
+   },
+   "pcieGenGpu": 5,
+   "pcieGenSsd": 5
   },
   {
    "id": "mb-b860-pro-rs",
@@ -1656,7 +1847,9 @@
     "Slot M.2": "1",
     "Generasi PCIe": "PCIe 5.0",
     "Chip LAN": "- 2.5 Gigabit LAN 10/100/1000/2500 Mb/s"
-   }
+   },
+   "pcieGenGpu": 5,
+   "pcieGenSsd": 5
   },
   {
    "id": "mb-b860m-x-gen5-wifi",
@@ -1687,7 +1880,9 @@
     "Generasi PCIe": "PCIe 5.0",
     "Chip LAN": "- 2.5 Gigabit LAN 10/100/1000/2500 Mb/s",
     "Wi-Fi": "- 802.11axe Wi-Fi 6E Module"
-   }
+   },
+   "pcieGenGpu": 5,
+   "pcieGenSsd": 5
   },
   {
    "id": "mb-b860i-wifi",
@@ -1717,7 +1912,9 @@
     "Generasi PCIe": "PCIe 5.0",
     "Chip LAN": "1 x 2.5 Gigabit LAN 10/100/1000/2500 Mb/s (Dragon RTL8125BG)",
     "Wi-Fi": "- 802.11axe Wi-Fi 6E Module"
-   }
+   },
+   "pcieGenGpu": 5,
+   "pcieGenSsd": 5
   },
   {
    "id": "mb-rog-strix-b860-i-gaming-wifi",
@@ -1748,7 +1945,9 @@
     "Generasi PCIe": "PCIe 5.0",
     "Chip LAN": "1 x Intel 2.5Gb Ethernet",
     "Wi-Fi": "Wi-Fi 7"
-   }
+   },
+   "pcieGenGpu": 5,
+   "pcieGenSsd": 5
   },
   {
    "id": "mb-prime-z890-p-wifi",
@@ -1781,7 +1980,9 @@
     "Generasi PCIe": "PCIe 5.0",
     "Chip LAN": "1 x Realtek 2.5Gb Ethernet",
     "Wi-Fi": "Wi-Fi 7"
-   }
+   },
+   "pcieGenGpu": 5,
+   "pcieGenSsd": 5
   },
   {
    "id": "mb-tuf-gaming-x870-plus-wifi",
@@ -1814,7 +2015,9 @@
     "Generasi PCIe": "PCIe 5.0",
     "Chip LAN": "1 x Realtek 2.5Gb Ethernet",
     "Wi-Fi": "Wi-Fi 7"
-   }
+   },
+   "pcieGenGpu": 5,
+   "pcieGenSsd": 5
   },
   {
    "id": "mb-tuf-gaming-b850-plus-wifi",
@@ -1847,7 +2050,9 @@
     "Generasi PCIe": "PCIe 5.0",
     "Chip LAN": "1 x Realtek 2.5Gb Ethernet",
     "Wi-Fi": "Wi-Fi 7"
-   }
+   },
+   "pcieGenGpu": 5,
+   "pcieGenSsd": 5
   },
   {
    "id": "mb-rog-strix-b850-i-gaming-wifi",
@@ -1879,7 +2084,9 @@
     "Generasi PCIe": "PCIe 5.0",
     "Chip LAN": "1 x Intel 2.5Gb Ethernet",
     "Wi-Fi": "Wi-Fi 7"
-   }
+   },
+   "pcieGenGpu": 5,
+   "pcieGenSsd": 5
   },
   {
    "id": "mb-rog-strix-b650-a-gaming-wifi",
@@ -1911,7 +2118,9 @@
     "Generasi PCIe": "PCIe 4.0",
     "Chip LAN": "1 x Intel 2.5Gb Ethernet",
     "Wi-Fi": "Wi-Fi 6E"
-   }
+   },
+   "pcieGenGpu": 4,
+   "pcieGenSsd": 4
   },
   {
    "id": "mb-x670etmahawifi",
@@ -1939,7 +2148,9 @@
     "Generasi PCIe": "PCIe 5.0",
     "Chip LAN": "1 x 2.5 Gb/s",
     "Wi-Fi": "Wi-Fi 6E"
-   }
+   },
+   "pcieGenGpu": 5,
+   "pcieGenSsd": 5
   },
   {
    "id": "mb-prime-x670-p",
@@ -1967,7 +2178,9 @@
     "Slot M.2": "3",
     "Generasi PCIe": "PCIe 5.0",
     "Chip LAN": "1 x 2.5 Gb/s"
-   }
+   },
+   "pcieGenGpu": 5,
+   "pcieGenSsd": 5
   },
   {
    "id": "ram-trident-z5-neo-32gb-2x16gb-ddr5-6000-cl30",
@@ -2319,7 +2532,8 @@
    "spesifikasi": {
     "Kapasitas (GB)": "2000",
     "Jenis NAND": "TLC"
-   }
+   },
+   "pcieGen": 4
   },
   {
    "id": "storage-t705-2tb",
@@ -2341,7 +2555,8 @@
    "spesifikasi": {
     "Kapasitas (GB)": "2000",
     "Jenis NAND": "TLC"
-   }
+   },
+   "pcieGen": 5
   },
   {
    "id": "storage-black-sn850x-4tb",
@@ -2363,7 +2578,8 @@
    "spesifikasi": {
     "Kapasitas (GB)": "4000",
     "Jenis NAND": "TLC"
-   }
+   },
+   "pcieGen": 4
   },
   {
    "id": "storage-9100-pro-1tb",
@@ -2390,7 +2606,8 @@
     "Baca (MB/s)": "14700",
     "Tulis (MB/s)": "13300",
     "Ketahanan (TBW)": "600"
-   }
+   },
+   "pcieGen": 5
   },
   {
    "id": "storage-9100-pro-2tb",
@@ -2417,7 +2634,8 @@
     "Baca (MB/s)": "14700",
     "Tulis (MB/s)": "13400",
     "Ketahanan (TBW)": "1200"
-   }
+   },
+   "pcieGen": 5
   },
   {
    "id": "storage-9100-pro-4tb",
@@ -2444,7 +2662,8 @@
     "Baca (MB/s)": "14800",
     "Tulis (MB/s)": "13400",
     "Ketahanan (TBW)": "2400"
-   }
+   },
+   "pcieGen": 5
   },
   {
    "id": "storage-990-pro-1tb",
@@ -2470,7 +2689,8 @@
     "Baca (MB/s)": "7450",
     "Tulis (MB/s)": "6900",
     "Ketahanan (TBW)": "600"
-   }
+   },
+   "pcieGen": 4
   },
   {
    "id": "storage-990-pro-4tb",
@@ -2493,7 +2713,8 @@
     "Kapasitas (GB)": "4000",
     "Faktor bentuk": "M.2 (2280)",
     "Jenis NAND": "V-NAND"
-   }
+   },
+   "pcieGen": 4
   },
   {
    "id": "storage-990-evo-plus-4tb",
@@ -2518,7 +2739,8 @@
     "Faktor bentuk": "M.2 (2280)",
     "Controller": "In-House Controller",
     "Jenis NAND": "TLC"
-   }
+   },
+   "pcieGen": 4
   },
   {
    "id": "storage-870-evo-2tb",
@@ -2567,7 +2789,8 @@
     "Kapasitas (GB)": "2000",
     "Faktor bentuk": "M.2 2280",
     "Jenis NAND": "TLC"
-   }
+   },
+   "pcieGen": 5
   },
   {
    "id": "storage-wd-black-sn8100-4tb",
@@ -2590,7 +2813,8 @@
     "Kapasitas (GB)": "4000",
     "Faktor bentuk": "M.2 2280",
     "Jenis NAND": "TLC"
-   }
+   },
+   "pcieGen": 5
   },
   {
    "id": "storage-wd-black-sn850x-8tb",
@@ -2613,7 +2837,8 @@
     "Kapasitas (GB)": "8000",
     "Faktor bentuk": "M.2 2280",
     "Jenis NAND": "TLC"
-   }
+   },
+   "pcieGen": 4
   },
   {
    "id": "storage-wd-black-sn7100-1tb",
@@ -2634,7 +2859,8 @@
    "ketersediaan": "Tersedia",
    "spesifikasi": {
     "Kapasitas (GB)": "1000"
-   }
+   },
+   "pcieGen": 4
   },
   {
    "id": "storage-xpg-sx8200-pro-1tb-3d-nand-pcie-gen3-nvme",
@@ -2656,7 +2882,8 @@
     "Kapasitas (GB)": "1024",
     "Faktor bentuk": "M.2 2280",
     "Jenis NAND": "TLC"
-   }
+   },
+   "pcieGen": 3
   },
   {
    "id": "psu-rm750x-2024-750w-80-gold",
@@ -3621,7 +3848,15 @@
     "Ukuran kipas (mm)": "140",
     "Putaran kipas (RPM)": "1500",
     "Dukungan socket": "AM5, AM4, LGA1700, LGA1851, LGA1954, LGA1156, LGA1155, LGA1150, LGA1151, LGA1200"
-   }
+   },
+   "heatpipeCount": 6,
+   "material": "Aluminium fin nickel-plated, copper base nickel-plated, 6x heatpipe tembaga 6 mm, sambungan soldered",
+   "fanCount": 2,
+   "fanSizeMm": 140,
+   "noiseDba": 24.6,
+   "socketSupport": "AM5, AM4, LGA1700, LGA1851, LGA1954, LGA1156, LGA1155, LGA1150, LGA1151, LGA1200",
+   "dayaSerapWatt": 225,
+   "dayaSerapKeyakinan": "sedang"
   },
   {
    "id": "cooler-nh-u12s-redux",
@@ -3644,7 +3879,15 @@
     "Ukuran kipas (mm)": "120",
     "Putaran kipas (RPM)": "1700",
     "Dukungan socket": "AM5, AM4, LGA1700, LGA1851, LGA1954, LGA1156, LGA1155, LGA1150, LGA1151, LGA1200"
-   }
+   },
+   "heatpipeCount": 4,
+   "material": "Aluminium fin nickel-plated, copper base nickel-plated, 4x heatpipe tembaga 6 mm, sambungan press-fit",
+   "fanCount": 1,
+   "fanSizeMm": 120,
+   "noiseDba": 25.1,
+   "socketSupport": "AM5, AM4, LGA1700, LGA1851, LGA1954, LGA1156, LGA1155, LGA1150, LGA1151, LGA1200",
+   "dayaSerapWatt": 160,
+   "dayaSerapKeyakinan": "sedang"
   },
   {
    "id": "cooler-nh-l12s",
@@ -3667,7 +3910,15 @@
     "Ukuran kipas (mm)": "120",
     "Putaran kipas (RPM)": "1850",
     "Dukungan socket": "AM5, AM4, LGA1700, LGA1851, LGA1954, LGA1156, LGA1155, LGA1150, LGA1151, LGA1200"
-   }
+   },
+   "heatpipeCount": 4,
+   "material": "Aluminium fin nickel-plated, copper base nickel-plated, 4x heatpipe tembaga 6 mm, sambungan soldered",
+   "fanCount": 1,
+   "fanSizeMm": 120,
+   "noiseDba": 23.9,
+   "socketSupport": "AM5, AM4, LGA1700, LGA1851, LGA1954, LGA1156, LGA1155, LGA1150, LGA1151, LGA1200",
+   "dayaSerapWatt": 110,
+   "dayaSerapKeyakinan": "sedang"
   },
   {
    "id": "cooler-nh-l9i-17xx-chromax-black",
@@ -3690,7 +3941,15 @@
     "Ukuran kipas (mm)": "92",
     "Putaran kipas (RPM)": "2500",
     "Dukungan socket": "LGA1700, LGA1851, LGA1954"
-   }
+   },
+   "heatpipeCount": 2,
+   "material": "Aluminium fin nickel-plated, copper base nickel-plated, 2x heatpipe tembaga 6 mm, sambungan soldered",
+   "fanCount": 1,
+   "fanSizeMm": 92,
+   "noiseDba": 23.6,
+   "socketSupport": "LGA1700, LGA1851, LGA1954",
+   "dayaSerapWatt": 75,
+   "dayaSerapKeyakinan": "sedang"
   },
   {
    "id": "cooler-nh-l9x65",
@@ -3713,7 +3972,15 @@
     "TDP maks (W)": "270",
     "Putaran kipas (RPM)": "1500",
     "Dukungan socket": "AM5 / AM4"
-   }
+   },
+   "heatpipeCount": 4,
+   "material": "Aluminium fin nickel-plated, copper base nickel-plated, 4x heatpipe tembaga 6 mm, sambungan soldered",
+   "fanCount": 1,
+   "fanSizeMm": 92,
+   "noiseDba": 23.6,
+   "socketSupport": "AM5, AM4, LGA1700, LGA1851, LGA1954, LGA1156, LGA1155, LGA1150, LGA1151, LGA1200",
+   "dayaSerapWatt": 85,
+   "dayaSerapKeyakinan": "sedang"
   },
   {
    "id": "cooler-dark-rock-pro-5",
@@ -3736,7 +4003,15 @@
     "TDP maks (W)": "270",
     "Putaran kipas (RPM)": "1500",
     "Dukungan socket": "AM5 / AM4"
-   }
+   },
+   "heatpipeCount": 7,
+   "material": "Aluminium fin, copper base CNC machined, 7x heatpipe 6 mm, lapisan ceramic coating",
+   "fanCount": 2,
+   "fanSizeMm": 135,
+   "noiseDba": 23.3,
+   "socketSupport": "AM5, AM4, LGA1851, LGA1700, LGA1200, LGA1150, LGA1151, LGA1155",
+   "dayaSerapWatt": 220,
+   "dayaSerapKeyakinan": "tinggi"
   },
   {
    "id": "cooler-dark-rock-slim",
@@ -3759,7 +4034,15 @@
     "Ukuran kipas (mm)": "92",
     "Putaran kipas (RPM)": "2500",
     "Dukungan socket": "AM5, AM4, LGA1700, LGA1851, LGA1954, LGA1156, LGA1155, LGA1150, LGA1151, LGA1200"
-   }
+   },
+   "heatpipeCount": 4,
+   "material": "Aluminium fin, copper base CNC machined, 4x heatpipe 6 mm, lapisan ceramic coating",
+   "fanCount": 1,
+   "fanSizeMm": 120,
+   "noiseDba": 23.6,
+   "socketSupport": "AM5, AM4, LGA1700, LGA1200, LGA2066, LGA1150, LGA1151, LGA1155, LGA2011(-3)",
+   "dayaSerapWatt": 180,
+   "dayaSerapKeyakinan": "sedang"
   },
   {
    "id": "cooler-pure-rock-3-black",
@@ -3776,7 +4059,15 @@
    "imageAsset": "assets/images/komponen/cooler-pure-rock-3-black.jpg",
    "hargaUrl": "https://viraindo.com/cooler.html",
    "hargaCocok": "mirip",
-   "ketersediaan": "Tersedia"
+   "ketersediaan": "Tersedia",
+   "heatpipeCount": 4,
+   "material": "Aluminium fin, base aluminium/tembaga, 4x heatpipe 6 mm direct touch, lapisan electrophoresis",
+   "fanCount": 1,
+   "fanSizeMm": 120,
+   "noiseDba": 31.2,
+   "socketSupport": "AM5, AM4, LGA1851, LGA1700, LGA1200, LGA1150, LGA1151, LGA1155",
+   "dayaSerapWatt": 190,
+   "dayaSerapKeyakinan": "sedang"
   },
   {
    "id": "cooler-pure-rock-lp",
@@ -3796,7 +4087,15 @@
    "ketersediaan": "Tersedia",
    "spesifikasi": {
     "Jenis pendingin": "Air cooler"
-   }
+   },
+   "heatpipeCount": 3,
+   "material": "Aluminium fin, copper base CNC machined, 3x heatpipe 6 mm, lapisan electrophoresis",
+   "fanCount": 1,
+   "fanSizeMm": 92,
+   "noiseDba": 30.6,
+   "socketSupport": "AM5, AM4, LGA1700, LGA1200, LGA1150, LGA1151, LGA1155",
+   "dayaSerapWatt": 100,
+   "dayaSerapKeyakinan": "sedang"
   },
   {
    "id": "cooler-peerless-assassin-120-se",
@@ -3819,7 +4118,15 @@
     "Putaran kipas (RPM)": "1550",
     "Kebisingan (dBA)": "25.6",
     "Dukungan socket": "AM4/AM5"
-   }
+   },
+   "heatpipeCount": 6,
+   "material": "Aluminium fin, copper base C1100 nickel-plated, 6x heatpipe tembaga 6 mm",
+   "fanCount": 2,
+   "fanSizeMm": 120,
+   "noiseDba": 25.6,
+   "socketSupport": "AM4, AM5, LGA115X, LGA1200, LGA1700, LGA1851",
+   "dayaSerapWatt": 200,
+   "dayaSerapKeyakinan": "tinggi"
   },
   {
    "id": "cooler-phantom-spirit-120-se",
@@ -3842,7 +4149,15 @@
     "Putaran kipas (RPM)": "1500",
     "Kebisingan (dBA)": "25.6",
     "Dukungan socket": "AM4/AM5"
-   }
+   },
+   "heatpipeCount": 7,
+   "material": "Aluminium fin, copper base C1100 nickel-plated, 7x heatpipe tembaga 6 mm",
+   "fanCount": 2,
+   "fanSizeMm": 120,
+   "noiseDba": 25.6,
+   "socketSupport": "AM4, AM5, LGA115X, LGA1200, LGA1700, LGA1851",
+   "dayaSerapWatt": 280,
+   "dayaSerapKeyakinan": "sedang"
   },
   {
    "id": "cooler-hyper-212-black",
@@ -3863,7 +4178,15 @@
    "spesifikasi": {
     "Jenis pendingin": "Air cooler",
     "Dukungan socket": "LGA 1851 / 1700 / 1200 / 1151 / 1150 / 1155 / 1156 socket"
-   }
+   },
+   "heatpipeCount": 4,
+   "material": "Aluminium fin, 4x heatpipe tembaga direct contact",
+   "fanCount": 1,
+   "fanSizeMm": 120,
+   "noiseDba": 32.8,
+   "socketSupport": "AM5, AM4, LGA1851, LGA1700, LGA1200, LGA1151, LGA1150, LGA1155, LGA1156",
+   "dayaSerapWatt": 210,
+   "dayaSerapKeyakinan": "sedang"
   },
   {
    "id": "cooler-hyper-212-rgb-black-edition",
@@ -3884,7 +4207,14 @@
    "spesifikasi": {
     "Jenis pendingin": "Air cooler",
     "Putaran kipas (RPM)": "2000"
-   }
+   },
+   "heatpipeCount": 4,
+   "material": "Aluminium fin, 4x heatpipe tembaga direct contact (Direct Contact Technology)",
+   "fanCount": 1,
+   "fanSizeMm": 120,
+   "socketSupport": "AM5, AM4, LGA1851, LGA1700, LGA1200, LGA1151, LGA1150, LGA1155, LGA1156",
+   "dayaSerapWatt": 140,
+   "dayaSerapKeyakinan": "sedang"
   },
   {
    "id": "cooler-hyper-212-3dhp-black",
@@ -3906,7 +4236,15 @@
     "Jenis pendingin": "Air cooler",
     "Putaran kipas (RPM)": "2050",
     "Dukungan socket": "LGA 1851 / 1700 / 1200 / 1151 / 1150 / 1155 / 1156 socket"
-   }
+   },
+   "heatpipeCount": 2,
+   "material": "Aluminium fin, 2x heatpipe 3DHP tembaga (base tembaga solid, direct contact)",
+   "fanCount": 1,
+   "fanSizeMm": 120,
+   "noiseDba": 22.6,
+   "socketSupport": "AM5, AM4, LGA1851, LGA1700, LGA1200, LGA1151, LGA1150, LGA1155, LGA1156",
+   "dayaSerapWatt": 230,
+   "dayaSerapKeyakinan": "sedang"
   },
   {
    "id": "cooler-h7",
@@ -3926,7 +4264,15 @@
    "ketersediaan": "Tersedia",
    "spesifikasi": {
     "Jenis pendingin": "Air cooler"
-   }
+   },
+   "heatpipeCount": 3,
+   "material": "Aluminium fin (Hive Fin), copper base C1100 nickel-plated, 3x heatpipe 6 mm",
+   "fanCount": 1,
+   "fanSizeMm": 120,
+   "noiseDba": 25,
+   "socketSupport": "AM4, AM3+, AM3, AM2+, AM2, FM2+, FM2, FM1, LGA1150, LGA1151, LGA1155, LGA1156, LGA1366, LGA2011",
+   "dayaSerapWatt": 140,
+   "dayaSerapKeyakinan": "sedang"
   },
   {
    "id": "cooler-shadow-rock-3",
@@ -3950,7 +4296,15 @@
     "Ukuran kipas (mm)": "120",
     "Putaran kipas (RPM)": "1600",
     "Kebisingan (dBA)": "24.4"
-   }
+   },
+   "heatpipeCount": 5,
+   "material": "Aluminium fin, base aluminium/tembaga, 5x heatpipe 6 mm direct touch, permukaan brushed",
+   "fanCount": 1,
+   "fanSizeMm": 120,
+   "noiseDba": 24.4,
+   "socketSupport": "AM5, AM4, LGA1700, LGA1200, LGA2066, LGA1150, LGA1151, LGA1155, LGA2011(-3)",
+   "dayaSerapWatt": 190,
+   "dayaSerapKeyakinan": "sedang"
   },
   {
    "id": "cooler-shadow-rock-lp",
@@ -3972,7 +4326,15 @@
     "Jenis pendingin": "Air cooler",
     "TDP maks (W)": "130",
     "Putaran kipas (RPM)": "1500"
-   }
+   },
+   "heatpipeCount": 4,
+   "material": "Aluminium fin, copper base CNC machined, 4x heatpipe 6 mm, permukaan brushed",
+   "fanCount": 1,
+   "fanSizeMm": 120,
+   "noiseDba": 25.5,
+   "socketSupport": "AM5, AM4, LGA1700, LGA1200, LGA1150, LGA1151, LGA1155, LGA2011 Square ILM",
+   "dayaSerapWatt": 130,
+   "dayaSerapKeyakinan": "sedang"
   },
   {
    "id": "cooler-dark-rock-4",
@@ -3996,7 +4358,15 @@
     "Ukuran kipas (mm)": "135",
     "Putaran kipas (RPM)": "1400",
     "Kebisingan (dBA)": "21.4"
-   }
+   },
+   "heatpipeCount": 6,
+   "material": "Aluminium fin, copper base CNC machined, 6x heatpipe 6 mm, lapisan ceramic coating",
+   "fanCount": 1,
+   "fanSizeMm": 135,
+   "noiseDba": 21.4,
+   "socketSupport": "AM5, AM4, LGA1700, LGA1200, LGA2066, LGA1150, LGA1151, LGA1155, LGA2011(-3)",
+   "dayaSerapWatt": 200,
+   "dayaSerapKeyakinan": "sedang"
   },
   {
    "id": "cooler-pure-rock-2",
@@ -4020,7 +4390,975 @@
     "Ukuran kipas (mm)": "120",
     "Putaran kipas (RPM)": "1500",
     "Kebisingan (dBA)": "26.8"
+   },
+   "heatpipeCount": 4,
+   "material": "Aluminium fin, base aluminium/tembaga, 4x heatpipe 6 mm direct touch, permukaan brushed",
+   "fanCount": 1,
+   "fanSizeMm": 120,
+   "noiseDba": 26.8,
+   "socketSupport": "AM5, AM4, LGA1700, LGA1200, LGA2066, LGA1150, LGA1151, LGA1155, LGA2011(-3)",
+   "dayaSerapWatt": 150,
+   "dayaSerapKeyakinan": "sedang"
+  },
+  {
+   "id": "gpu-rtx-3050-6gb",
+   "type": "gpu",
+   "nama": "Manli GeForce RTX 3050 6GB GDDR6 Nebula Dual Fan",
+   "harga": 3725000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=MAVGANVD0024X",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/gpu-rtx-3050-6gb.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.rakitan.com/product-detail.html?kode=MAVGANVD0024X",
+   "lastVerified": "2026-11-29",
+   "vramGb": 6,
+   "lengthMm": 214,
+   "tdpWatt": 70,
+   "pcieVersion": 4,
+   "spesifikasi": {
+    "Arsitektur": "Ampere",
+    "VRAM (GB)": "6",
+    "Jenis VRAM": "GDDR6",
+    "Bus memori (bit)": "96",
+    "Clock boost (MHz)": "1470",
+    "PCIe": "PCIe 4.0 x8",
+    "Panjang (mm)": "214",
+    "TDP (W)": "70"
+   },
+   "tierGaming": 3,
+   "tierPersen": 21.9,
+   "skorTimeSpy": 6235
+  },
+  {
+   "id": "gpu-rtx-3050-8gb",
+   "type": "gpu",
+   "nama": "ASUS Dual GeForce RTX 3050 V2 OC Edition 8GB GDDR6",
+   "harga": 3900000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://viraindo.com/vga.html",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/gpu-rtx-3050-8gb.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx3050-o8g-v2/techspec/",
+   "lastVerified": "2026-11-29",
+   "vramGb": 8,
+   "lengthMm": 200,
+   "tdpWatt": 130,
+   "pcieVersion": 4,
+   "spesifikasi": {
+    "Arsitektur": "Ampere",
+    "VRAM (GB)": "8",
+    "Jenis VRAM": "GDDR6",
+    "Bus memori (bit)": "128",
+    "Clock boost (MHz)": "1852",
+    "PCIe": "PCIe 4.0 x8",
+    "Panjang (mm)": "200",
+    "TDP (W)": "130"
+   },
+   "tierGaming": 3,
+   "tierPersen": 21.9,
+   "skorTimeSpy": 6235
+  },
+  {
+   "id": "gpu-rtx-4060-8gb",
+   "type": "gpu",
+   "nama": "ASUS GeForce RTX 4060 LP BRK OC Edition 8GB GDDR6",
+   "harga": 5050000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://viraindo.com/vga.html",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/gpu-rtx-4060-8gb.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.asus.com/motherboards-components/graphics-cards/asus/rtx4060-o8g-lp-brk/techspec/",
+   "lastVerified": "2026-11-29",
+   "vramGb": 8,
+   "lengthMm": 188,
+   "tdpWatt": 115,
+   "pcieVersion": 4,
+   "spesifikasi": {
+    "Arsitektur": "Ada Lovelace",
+    "VRAM (GB)": "8",
+    "Jenis VRAM": "GDDR6",
+    "Bus memori (bit)": "128",
+    "Clock boost (MHz)": "2520",
+    "PCIe": "PCIe 4.0 x8",
+    "Panjang (mm)": "188",
+    "TDP (W)": "115",
+    "Profil": "Low profile (2 slot)"
+   },
+   "tierGaming": 4,
+   "tierPersen": 35.1,
+   "skorTimeSpy": 10615
+  },
+  {
+   "id": "gpu-rtx-4060-ti-8gb",
+   "type": "gpu",
+   "nama": "ASUS Prime GeForce RTX 4060 Ti 8GB GDDR6 OC Edition",
+   "harga": 6950000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://viraindo.com/vga.html",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/gpu-rtx-4060-ti-8gb.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.asus.com/motherboards-components/graphics-cards/prime/prime-rtx4060ti-o8g/techspec/",
+   "lastVerified": "2026-11-29",
+   "vramGb": 8,
+   "lengthMm": 269,
+   "tdpWatt": 160,
+   "pcieVersion": 4,
+   "spesifikasi": {
+    "Arsitektur": "Ada Lovelace",
+    "VRAM (GB)": "8",
+    "Jenis VRAM": "GDDR6",
+    "Bus memori (bit)": "128",
+    "Clock boost (MHz)": "2610",
+    "PCIe": "PCIe 4.0 x8",
+    "Panjang (mm)": "269",
+    "TDP (W)": "160",
+    "Slot": "2.5 slot"
+   },
+   "tierGaming": 5,
+   "tierPersen": 43.2,
+   "skorTimeSpy": 13479
+  },
+  {
+   "id": "gpu-rtx-3060-12gb",
+   "type": "gpu",
+   "nama": "Palit GeForce RTX 3060 12GB GDDR6 Infinity 2 OC",
+   "harga": 8150000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=PLVGANVD0101X",
+   "ketersediaan": "Habis",
+   "imageAsset": "assets/images/komponen/gpu-rtx-3060-12gb.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.rakitan.com/product-detail.html?kode=PLVGANVD0101X",
+   "lastVerified": "2026-11-29",
+   "vramGb": 12,
+   "lengthMm": 247,
+   "tdpWatt": 170,
+   "pcieVersion": 4,
+   "spesifikasi": {
+    "Arsitektur": "Ampere",
+    "VRAM (GB)": "12",
+    "Jenis VRAM": "GDDR6",
+    "Bus memori (bit)": "192",
+    "Clock boost (MHz)": "1792",
+    "PCIe": "PCIe 4.0 x16",
+    "Panjang (mm)": "247.3",
+    "TDP (W)": "170",
+    "Slot": "2 slot"
+   },
+   "tierGaming": 4,
+   "tierPersen": 30.2,
+   "skorTimeSpy": 8754
+  },
+  {
+   "id": "mb-prime-b550m-a",
+   "type": "motherboard",
+   "nama": "ASUS Prime B550M-A WIFI II",
+   "harga": 1600000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://viraindo.com/motherboard.html",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/mb-prime-b550m-a.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b550m-a-wifi-ii/techspec/",
+   "lastVerified": "2026-11-29",
+   "socketType": "AM4",
+   "formFactor": "mATX",
+   "ramSlots": 4,
+   "maxRamSpeed": 4866,
+   "pcieGenGpu": 4,
+   "pcieGenSsd": 4,
+   "ramType": "DDR4",
+   "spesifikasi": {
+    "Chipset": "AMD B550",
+    "Socket": "AM4",
+    "Faktor bentuk": "mATX (24.4 x 24.4 cm)",
+    "Tipe memori": "DDR4",
+    "Slot memori": "4",
+    "Memori maks (GB)": "128",
+    "Kecepatan memori maks (MT/s)": "4866 (OC)",
+    "Slot M.2": "2",
+    "Generasi PCIe": "PCIe 4.0 x16",
+    "M.2": "PCIe 4.0 x4",
+    "Chip LAN": "Realtek 1Gb Ethernet",
+    "Wi-Fi": "Wi-Fi 6"
    }
+  },
+  {
+   "id": "mb-msi-b550m-pro-vdh",
+   "type": "motherboard",
+   "nama": "MSI B550M Pro-VDH WiFi",
+   "harga": 1625000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://viraindo.com/motherboard.html",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/mb-msi-b550m-pro-vdh.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.rakitan.com/product-detail.html?kode=MSMBAAM4037X",
+   "lastVerified": "2026-11-29",
+   "catatanRamSpeed": "halaman sumber tidak mencantumkan kecepatan OC; dipakai plafon JEDEC DDR4 3200",
+   "socketType": "AM4",
+   "formFactor": "mATX",
+   "ramSlots": 4,
+   "maxRamSpeed": 3200,
+   "pcieGenGpu": 4,
+   "pcieGenSsd": 4,
+   "ramType": "DDR4",
+   "spesifikasi": {
+    "Chipset": "AMD B550",
+    "Socket": "AM4",
+    "Faktor bentuk": "mATX",
+    "Tipe memori": "DDR4",
+    "Slot memori": "4",
+    "Memori maks (GB)": "128",
+    "Slot M.2": "2",
+    "Generasi PCIe": "PCIe 4.0 x16",
+    "M.2": "PCIe 4.0 x4"
+   }
+  },
+  {
+   "id": "mb-gigabyte-a520m-k-v2",
+   "type": "motherboard",
+   "nama": "Gigabyte A520M K V2",
+   "harga": 805000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://viraindo.com/motherboard.html",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/mb-gigabyte-a520m-k-v2.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.rakitan.com/product-detail.html?kode=GBMBAAM44044",
+   "lastVerified": "2026-11-29",
+   "socketType": "AM4",
+   "formFactor": "mATX",
+   "ramSlots": 2,
+   "maxRamSpeed": 5100,
+   "pcieGenGpu": 3,
+   "pcieGenSsd": 3,
+   "ramType": "DDR4",
+   "spesifikasi": {
+    "Chipset": "AMD A520",
+    "Socket": "AM4",
+    "Faktor bentuk": "mATX (23.3 x 19.8 cm)",
+    "Tipe memori": "DDR4",
+    "Slot memori": "2",
+    "Memori maks (GB)": "64",
+    "Kecepatan memori maks (MT/s)": "5100 (OC)",
+    "Slot M.2": "1",
+    "Generasi PCIe": "PCIe 3.0 x16",
+    "M.2": "PCIe 3.0 x4"
+   }
+  },
+  {
+   "id": "mb-b450m-steel-legend",
+   "type": "motherboard",
+   "nama": "ASRock B450M Steel Legend",
+   "harga": 1360000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://viraindo.com/motherboard.html",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/mb-b450m-steel-legend.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.rakitan.com/product-detail.html?kode=ASRMBAAM4010X",
+   "lastVerified": "2026-11-29",
+   "socketType": "AM4",
+   "formFactor": "mATX",
+   "ramSlots": 4,
+   "maxRamSpeed": 3200,
+   "pcieGenGpu": 3,
+   "pcieGenSsd": 3,
+   "ramType": "DDR4",
+   "spesifikasi": {
+    "Chipset": "AMD B450",
+    "Socket": "AM4",
+    "Faktor bentuk": "mATX",
+    "Tipe memori": "DDR4",
+    "Slot memori": "4",
+    "Memori maks (GB)": "64",
+    "Kecepatan memori maks (MT/s)": "3200",
+    "Slot M.2": "1",
+    "Generasi PCIe": "PCIe 3.0 x16",
+    "M.2": "PCIe 3.0 x4",
+    "Chip LAN": "Realtek RTL8111H"
+   }
+  },
+  {
+   "id": "mb-msi-pro-b760m-a-ddr4",
+   "type": "motherboard",
+   "nama": "MSI PRO B760M-A WiFi DDR4",
+   "harga": 2425000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=MSMB1700041X",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/mb-msi-pro-b760m-a-ddr4.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.rakitan.com/product-detail.html?kode=MSMB1700041X",
+   "lastVerified": "2026-11-29",
+   "socketType": "LGA1700",
+   "formFactor": "mATX",
+   "ramSlots": 4,
+   "maxRamSpeed": 4000,
+   "pcieGenGpu": 4,
+   "pcieGenSsd": 4,
+   "ramType": "DDR4",
+   "spesifikasi": {
+    "Chipset": "Intel B760",
+    "Socket": "LGA 1700",
+    "Faktor bentuk": "mATX (24.4 x 24.4 cm)",
+    "Tipe memori": "DDR4",
+    "Slot memori": "4",
+    "Memori maks (GB)": "128",
+    "Kecepatan memori maks (MT/s)": "4000+ (OC)",
+    "Slot M.2": "2",
+    "Generasi PCIe": "PCIe 4.0 x16",
+    "M.2": "PCIe 4.0 x4",
+    "Wi-Fi": "Wi-Fi 6E"
+   }
+  },
+  {
+   "id": "mb-prime-b760m-a-d4",
+   "type": "motherboard",
+   "nama": "ASUS Prime B760M-A D4",
+   "harga": 1750000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://viraindo.com/motherboard.html",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/mb-prime-b760m-a-d4.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b760m-a-d4/techspec/",
+   "lastVerified": "2026-11-29",
+   "socketType": "LGA1700",
+   "formFactor": "mATX",
+   "ramSlots": 4,
+   "maxRamSpeed": 5333,
+   "pcieGenGpu": 4,
+   "pcieGenSsd": 4,
+   "ramType": "DDR4",
+   "spesifikasi": {
+    "Chipset": "Intel B760",
+    "Socket": "LGA 1700",
+    "Faktor bentuk": "mATX (24.4 x 24.4 cm)",
+    "Tipe memori": "DDR4",
+    "Slot memori": "4",
+    "Memori maks (GB)": "128",
+    "Kecepatan memori maks (MT/s)": "5333 (OC)",
+    "Slot M.2": "2",
+    "Generasi PCIe": "PCIe 4.0 x16",
+    "M.2": "PCIe 4.0 x4"
+   }
+  },
+  {
+   "id": "mb-prime-h610m-e-d4",
+   "type": "motherboard",
+   "nama": "ASUS Prime H610M-E D4",
+   "harga": 1795000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://www.tokopedia.com/d-m-i/asus-prime-h610m-e-d4-socket-lga-1700-ddr4-usb3-2-sata3-m-atx",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/mb-prime-h610m-e-d4.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.asus.com/motherboards-components/motherboards/prime/prime-h610m-e-d4/techspec/",
+   "lastVerified": "2026-11-29",
+   "socketType": "LGA1700",
+   "formFactor": "mATX",
+   "ramSlots": 2,
+   "maxRamSpeed": 3200,
+   "pcieGenGpu": 4,
+   "pcieGenSsd": 3,
+   "ramType": "DDR4",
+   "spesifikasi": {
+    "Chipset": "Intel H610",
+    "Socket": "LGA 1700",
+    "Faktor bentuk": "mATX (24.4 x 21.1 cm)",
+    "Tipe memori": "DDR4",
+    "Slot memori": "2",
+    "Memori maks (GB)": "64",
+    "Kecepatan memori maks (MT/s)": "3200",
+    "Slot M.2": "2",
+    "Generasi PCIe": "PCIe 4.0 x16",
+    "M.2": "PCIe 3.0 x4"
+   }
+  },
+  {
+   "id": "mb-asrock-b560-pro4",
+   "type": "motherboard",
+   "nama": "ASRock B560 Pro4",
+   "harga": 1836000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://www.rakitan.com/product-detail.html?kode=ASRMB1200024X",
+   "ketersediaan": "Habis",
+   "imageAsset": "assets/images/komponen/mb-asrock-b560-pro4.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.rakitan.com/product-detail.html?kode=ASRMB1200024X",
+   "lastVerified": "2026-11-29",
+   "socketType": "LGA1200",
+   "formFactor": "ATX",
+   "ramSlots": 4,
+   "maxRamSpeed": 4800,
+   "pcieGenGpu": 4,
+   "pcieGenSsd": 4,
+   "ramType": "DDR4",
+   "spesifikasi": {
+    "Chipset": "Intel B560",
+    "Socket": "LGA 1200",
+    "Faktor bentuk": "ATX",
+    "Tipe memori": "DDR4",
+    "Slot memori": "4",
+    "Memori maks (GB)": "128",
+    "Kecepatan memori maks (MT/s)": "4800 (OC)",
+    "Slot M.2": "3",
+    "Generasi PCIe": "PCIe 4.0 x16",
+    "M.2": "PCIe 4.0 x4",
+    "Chip LAN": "Intel I219-V"
+   }
+  },
+  {
+   "id": "ram-fury-beast-16gb-3200-cl16",
+   "type": "ram",
+   "nama": "Kingston FURY Beast DDR4 16GB (2x8GB) 3200 CL16",
+   "harga": 2800000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://viraindo.com/memory.html",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/ram-fury-beast-16gb-3200-cl16.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.kingston.com/en/memory/gaming/kingston-fury-beast-ddr4",
+   "lastVerified": "2026-11-29",
+   "ramType": "DDR4",
+   "capacityGb": 16,
+   "speedMhz": 3200,
+   "modules": 2,
+   "casLatency": 16,
+   "spesifikasi": {
+    "Tipe memori": "DDR4",
+    "Konfigurasi kit": "2x8GB",
+    "Kapasitas (GB)": "16",
+    "Kecepatan (MT/s)": "3200",
+    "CAS latency": "16",
+    "Tegangan (V)": "1.35",
+    "Kode": "KF432C16BBK2/16"
+   }
+  },
+  {
+   "id": "ram-vengeance-lpx-16gb-3200-cl16",
+   "type": "ram",
+   "nama": "Corsair Vengeance LPX DDR4 16GB (2x8GB) 3200 CL16",
+   "harga": 3100000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://viraindo.com/memory.html",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/ram-vengeance-lpx-16gb-3200-cl16.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.corsair.com/us/en/p/memory/cmk16gx4m2e3200c16/vengeance-lpx-16gb-2x8gb-ddr4-3200mhz-c16-memory-kit-black-cmk16gx4m2e3200c16",
+   "lastVerified": "2026-11-29",
+   "ramType": "DDR4",
+   "capacityGb": 16,
+   "speedMhz": 3200,
+   "modules": 2,
+   "casLatency": 16,
+   "spesifikasi": {
+    "Tipe memori": "DDR4",
+    "Konfigurasi kit": "2x8GB",
+    "Kapasitas (GB)": "16",
+    "Kecepatan (MT/s)": "3200",
+    "CAS latency": "16",
+    "Tegangan (V)": "1.35",
+    "Profil": "Low profile",
+    "Kode": "CMK16GX4M2E3200C16"
+   }
+  },
+  {
+   "id": "ram-delta-rgb-32gb-3600-cl18",
+   "type": "ram",
+   "nama": "Team T-Force Delta RGB DDR4 32GB (2x16GB) 3600 CL18",
+   "harga": 4550000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://viraindo.com/memory.html",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/ram-delta-rgb-32gb-3600-cl18.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.teamgroupinc.com/en/product-detail/memory/T-FORCE/delta-rgb-ddr4-black/delta-rgb-ddr4-black-TF3D432G3600HC18JDC01/",
+   "lastVerified": "2026-11-29",
+   "ramType": "DDR4",
+   "capacityGb": 32,
+   "speedMhz": 3600,
+   "modules": 2,
+   "casLatency": 18,
+   "spesifikasi": {
+    "Tipe memori": "DDR4",
+    "Konfigurasi kit": "2x16GB",
+    "Kapasitas (GB)": "32",
+    "Kecepatan (MT/s)": "3600",
+    "CAS latency": "18",
+    "Tegangan (V)": "1.35",
+    "Pencahayaan RGB": "True",
+    "Kode": "TF3D432G3600HC18J"
+   }
+  },
+  {
+   "id": "ram-delta-rgb-16gb-3200-cl16",
+   "type": "ram",
+   "nama": "Team T-Force Delta RGB DDR4 16GB (2x8GB) 3200 CL16",
+   "harga": 2400000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://viraindo.com/memory.html",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/ram-delta-rgb-16gb-3200-cl16.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.teamgroupinc.com/en/product-detail/memory/T-FORCE/delta-rgb-ddr4-black/delta-rgb-ddr4-black-TF3D416G3200HC16CDC01/",
+   "lastVerified": "2026-11-29",
+   "ramType": "DDR4",
+   "capacityGb": 16,
+   "speedMhz": 3200,
+   "modules": 2,
+   "casLatency": 16,
+   "spesifikasi": {
+    "Tipe memori": "DDR4",
+    "Konfigurasi kit": "2x8GB",
+    "Kapasitas (GB)": "16",
+    "Kecepatan (MT/s)": "3200",
+    "CAS latency": "16",
+    "Tegangan (V)": "1.35",
+    "Pencahayaan RGB": "True",
+    "Kode": "TF3D416G3200HC16CD"
+   }
+  },
+  {
+   "id": "ram-gammix-d35-32gb-3200",
+   "type": "ram",
+   "nama": "ADATA XPG Gammix D35 DDR4 32GB (2x16GB) 3200 CL16",
+   "harga": 3950000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://viraindo.com/memory.html",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/ram-gammix-d35-32gb-3200.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.rakitan.com/product-detail.html?kode=ADRAMDDR5D025X",
+   "lastVerified": "2026-11-29",
+   "ramType": "DDR4",
+   "capacityGb": 32,
+   "speedMhz": 3200,
+   "modules": 2,
+   "casLatency": 16,
+   "spesifikasi": {
+    "Tipe memori": "DDR4",
+    "Konfigurasi kit": "2x16GB",
+    "Kapasitas (GB)": "32",
+    "Kecepatan (MT/s)": "3200",
+    "CAS latency": "16",
+    "Tegangan (V)": "1.35",
+    "Kode": "AX4U320016G16A-DTBKD35"
+   }
+  },
+  {
+   "id": "ram-fury-beast-8gb-3200",
+   "type": "ram",
+   "nama": "Kingston FURY Beast DDR4 8GB (1x8GB) 3200 CL16",
+   "harga": 1930000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://viraindo.com/memory.html",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/ram-fury-beast-8gb-3200.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.kingston.com/en/memory/gaming/kingston-fury-beast-ddr4",
+   "lastVerified": "2026-11-29",
+   "ramType": "DDR4",
+   "capacityGb": 8,
+   "speedMhz": 3200,
+   "modules": 1,
+   "casLatency": 16,
+   "spesifikasi": {
+    "Tipe memori": "DDR4",
+    "Konfigurasi kit": "1x8GB",
+    "Kapasitas (GB)": "8",
+    "Kecepatan (MT/s)": "3200",
+    "CAS latency": "16",
+    "Tegangan (V)": "1.35",
+    "Kode": "KF432C16BB/8"
+   }
+  },
+  {
+   "id": "storage-biwin-nv3500-1tb",
+   "type": "storage",
+   "nama": "Biwin Black Opal NV3500 1TB NVMe",
+   "harga": 2250000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://viraindo.com/storage.html",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/storage-biwin-nv3500-1tb.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://viraindo.com/storage.html",
+   "lastVerified": "2026-11-29",
+   "capacityGb": 1000,
+   "storageInterface": "NVMe",
+   "readMbps": 3500,
+   "writeMbps": 3000,
+   "pcieGen": 3,
+   "spesifikasi": {
+    "Kapasitas (GB)": "1000",
+    "Antarmuka": "NVMe PCIe 3.0 x4",
+    "Faktor bentuk": "M.2 2280",
+    "Baca (MB/s)": "3500",
+    "Tulis (MB/s)": "3000"
+   }
+  },
+  {
+   "id": "storage-wd-blue-sn570-1tb",
+   "type": "storage",
+   "nama": "WD Blue SN570 1TB NVMe",
+   "harga": 1930000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://www.tokopedia.com/mediacompbali/ssd-wd-blue-1tb-sn570-nvme-m-2-2280-3500-mb-s-wds100t3b0c",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/storage-wd-blue-sn570-1tb.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.westerndigital.com/products/internal-drives/wd-blue-sn570-nvme-ssd?sku=WDS100T3B0C",
+   "lastVerified": "2026-11-29",
+   "capacityGb": 1000,
+   "storageInterface": "NVMe",
+   "readMbps": 3500,
+   "writeMbps": 3000,
+   "pcieGen": 3,
+   "spesifikasi": {
+    "Kapasitas (GB)": "1000",
+    "Antarmuka": "NVMe PCIe 3.0 x4",
+    "Faktor bentuk": "M.2 2280",
+    "Baca (MB/s)": "3500",
+    "Tulis (MB/s)": "3000",
+    "Kode": "WDS100T3B0C"
+   }
+  },
+  {
+   "id": "storage-samsung-980-500gb",
+   "type": "storage",
+   "nama": "Samsung 980 500GB NVMe",
+   "harga": 2000000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://viraindo.com/storage.html",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/storage-samsung-980-500gb.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://semiconductor.samsung.com/consumer-storage/internal-ssd/980/",
+   "lastVerified": "2026-11-29",
+   "capacityGb": 500,
+   "storageInterface": "NVMe",
+   "readMbps": 3500,
+   "writeMbps": 3000,
+   "pcieGen": 3,
+   "spesifikasi": {
+    "Kapasitas (GB)": "500",
+    "Antarmuka": "NVMe PCIe 3.0 x4",
+    "Faktor bentuk": "M.2 2280",
+    "Baca (MB/s)": "3500",
+    "Tulis (MB/s)": "3000",
+    "Kode": "MZ-V8V500BW"
+   }
+  },
+  {
+   "id": "cpu-ryzen-5-5600",
+   "type": "cpu",
+   "nama": "AMD Ryzen 5 5600",
+   "harga": 2300000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/cpu-ryzen-5-5600.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600.html",
+   "lastVerified": "2026-11-29",
+   "catatanTdp": "peakTdpWatt = PPT resmi AMD untuk TDP 65 W (88 W); bukan estimasi.",
+   "socketType": "AM4",
+   "coreCount": 6,
+   "baseTdpWatt": 65,
+   "peakTdpWatt": 88,
+   "ramType": "DDR4",
+   "pcieVersion": 4,
+   "spesifikasi": {
+    "Arsitektur": "Zen 3",
+    "Jumlah core": "6",
+    "Jumlah thread": "12",
+    "Clock dasar (GHz)": "3.5",
+    "Clock boost (GHz)": "4.4",
+    "Cache L3 (MB)": "32",
+    "Socket": "AM4",
+    "TDP (W)": "65",
+    "Daya turbo maks (W)": "88",
+    "Memori didukung": "DDR4-3200",
+    "PCIe": "PCIe 4.0",
+    "Grafis terintegrasi": "Tidak ada (perlu GPU diskrit)"
+   },
+   "tierGaming": 6,
+   "tierPersen": 53.8,
+   "skorSingle": 1504,
+   "skorMulti": 11077
+  },
+  {
+   "id": "cpu-ryzen-5-5500",
+   "type": "cpu",
+   "nama": "AMD Ryzen 5 5500",
+   "harga": 1600000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/cpu-ryzen-5-5500.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5500.html",
+   "lastVerified": "2026-11-29",
+   "catatanTdp": "peakTdpWatt = PPT resmi 88 W. CATATAN: halaman resmi AMD menyebut PCIe 3.0 (bukan 4.0) untuk Ryzen 5 5500.",
+   "socketType": "AM4",
+   "coreCount": 6,
+   "baseTdpWatt": 65,
+   "peakTdpWatt": 88,
+   "ramType": "DDR4",
+   "pcieVersion": 3,
+   "spesifikasi": {
+    "Arsitektur": "Zen 3 (Cezanne)",
+    "Jumlah core": "6",
+    "Jumlah thread": "12",
+    "Clock dasar (GHz)": "3.6",
+    "Clock boost (GHz)": "4.2",
+    "Cache L3 (MB)": "16",
+    "Socket": "AM4",
+    "TDP (W)": "65",
+    "Daya turbo maks (W)": "88",
+    "Memori didukung": "DDR4-3200",
+    "PCIe": "PCIe 3.0",
+    "Grafis terintegrasi": "Tidak ada (perlu GPU diskrit)"
+   },
+   "tierGaming": 5,
+   "tierPersen": 45.3,
+   "skorSingle": 1396,
+   "skorMulti": 10940
+  },
+  {
+   "id": "cpu-ryzen-7-5700x",
+   "type": "cpu",
+   "nama": "AMD Ryzen 7 5700X",
+   "harga": 3600000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/cpu-ryzen-7-5700x.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700x.html",
+   "lastVerified": "2026-11-29",
+   "catatanTdp": "peakTdpWatt = PPT resmi AMD untuk TDP 65 W (88 W).",
+   "socketType": "AM4",
+   "coreCount": 8,
+   "baseTdpWatt": 65,
+   "peakTdpWatt": 88,
+   "ramType": "DDR4",
+   "pcieVersion": 4,
+   "spesifikasi": {
+    "Arsitektur": "Zen 3",
+    "Jumlah core": "8",
+    "Jumlah thread": "16",
+    "Clock dasar (GHz)": "3.4",
+    "Clock boost (GHz)": "4.6",
+    "Cache L3 (MB)": "32",
+    "Socket": "AM4",
+    "TDP (W)": "65",
+    "Daya turbo maks (W)": "88",
+    "Memori didukung": "DDR4-3200",
+    "PCIe": "PCIe 4.0",
+    "Grafis terintegrasi": "Tidak ada (perlu GPU diskrit)"
+   },
+   "tierGaming": 6,
+   "tierPersen": 54.5,
+   "skorSingle": 1531,
+   "skorMulti": 14309
+  },
+  {
+   "id": "cpu-ryzen-7-5700x3d",
+   "type": "cpu",
+   "nama": "AMD Ryzen 7 5700X3D",
+   "harga": 3950000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/cpu-ryzen-7-5700x3d.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700x3d.html",
+   "lastVerified": "2026-11-29",
+   "catatanTdp": "peakTdpWatt = PPT resmi AMD untuk TDP 105 W (142 W).",
+   "socketType": "AM4",
+   "coreCount": 8,
+   "baseTdpWatt": 105,
+   "peakTdpWatt": 142,
+   "ramType": "DDR4",
+   "pcieVersion": 4,
+   "spesifikasi": {
+    "Arsitektur": "Zen 3 + 3D V-Cache",
+    "Jumlah core": "8",
+    "Jumlah thread": "16",
+    "Clock dasar (GHz)": "3.0",
+    "Clock boost (GHz)": "4.1",
+    "Cache L3 (MB)": "96",
+    "Socket": "AM4",
+    "TDP (W)": "105",
+    "Daya turbo maks (W)": "142",
+    "Memori didukung": "DDR4-3200",
+    "PCIe": "PCIe 4.0",
+    "Grafis terintegrasi": "Tidak ada (perlu GPU diskrit)"
+   },
+   "tierGaming": 7,
+   "tierPersen": 67.5,
+   "skorSingle": 1365,
+   "skorMulti": 13786
+  },
+  {
+   "id": "cpu-core-i3-12100f",
+   "type": "cpu",
+   "nama": "Intel Core i3-12100F",
+   "harga": 1500000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/cpu-core-i3-12100f.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.intel.com/content/www/us/en/products/sku/132223/intel-core-i312100f-processor-12m-cache-up-to-4-30-ghz/specifications.html",
+   "lastVerified": "2026-11-29",
+   "catatanTdp": "baseTdpWatt = Processor Base Power ARK 58 W; peakTdpWatt = Maximum Turbo Power ARK 89 W.",
+   "socketType": "LGA1700",
+   "coreCount": 4,
+   "baseTdpWatt": 58,
+   "peakTdpWatt": 89,
+   "ramType": "DDR4",
+   "pcieVersion": 4,
+   "spesifikasi": {
+    "Arsitektur": "Alder Lake (Intel 7)",
+    "Jumlah core": "4 (4P + 0E)",
+    "Jumlah thread": "8",
+    "Clock dasar (GHz)": "3.3",
+    "Clock boost (GHz)": "4.3",
+    "Cache L3 (MB)": "12",
+    "Socket": "LGA1700",
+    "TDP (W)": "58",
+    "Daya turbo maks (W)": "89",
+    "Memori didukung": "DDR4-3200 / DDR5-4800",
+    "PCIe": "PCIe 4.0",
+    "Grafis terintegrasi": "Tidak ada (perlu GPU diskrit)"
+   },
+   "tierGaming": 5,
+   "tierPersen": 48.5,
+   "skorSingle": 1658,
+   "skorMulti": 8443
+  },
+  {
+   "id": "cpu-core-i5-12400f",
+   "type": "cpu",
+   "nama": "Intel Core i5-12400F",
+   "harga": 2500000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/cpu-core-i5-12400f.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.intel.com/content/www/us/en/products/sku/134587/intel-core-i512400f-processor-18m-cache-up-to-4-40-ghz/specifications.html",
+   "lastVerified": "2026-11-29",
+   "catatanTdp": "baseTdpWatt = Processor Base Power ARK 65 W; peakTdpWatt = Maximum Turbo Power ARK 117 W (bukan 65 x 1.35).",
+   "socketType": "LGA1700",
+   "coreCount": 6,
+   "baseTdpWatt": 65,
+   "peakTdpWatt": 117,
+   "ramType": "DDR4",
+   "pcieVersion": 4,
+   "spesifikasi": {
+    "Arsitektur": "Alder Lake (Intel 7)",
+    "Jumlah core": "6 (6P + 0E)",
+    "Jumlah thread": "12",
+    "Clock dasar (GHz)": "2.5",
+    "Clock boost (GHz)": "4.4",
+    "Cache L3 (MB)": "18",
+    "Socket": "LGA1700",
+    "TDP (W)": "65",
+    "Daya turbo maks (W)": "117",
+    "Memori didukung": "DDR4-3200 / DDR5-4800",
+    "PCIe": "PCIe 4.0",
+    "Grafis terintegrasi": "Tidak ada (perlu GPU diskrit)"
+   },
+   "tierGaming": 6,
+   "tierPersen": 54.8,
+   "skorSingle": 1623,
+   "skorMulti": 12454
+  },
+  {
+   "id": "cpu-core-i5-13400f",
+   "type": "cpu",
+   "nama": "Intel Core i5-13400F",
+   "harga": 3100000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/cpu-core-i5-13400f.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.intel.com/content/www/us/en/products/sku/230501/intel-core-i513400f-processor-20m-cache-up-to-4-60-ghz/specifications.html",
+   "lastVerified": "2026-11-29",
+   "catatanTdp": "baseTdpWatt = Processor Base Power ARK 65 W; peakTdpWatt = Maximum Turbo Power ARK 148 W.",
+   "socketType": "LGA1700",
+   "coreCount": 10,
+   "baseTdpWatt": 65,
+   "peakTdpWatt": 148,
+   "ramType": "DDR4",
+   "pcieVersion": 4,
+   "spesifikasi": {
+    "Arsitektur": "Raptor Lake (Intel 7)",
+    "Jumlah core": "10 (6P + 4E)",
+    "Jumlah thread": "16",
+    "Clock dasar (GHz)": "2.5 (P) / 1.8 (E)",
+    "Clock boost (GHz)": "4.6 (P) / 3.3 (E)",
+    "Cache L3 (MB)": "20",
+    "Socket": "LGA1700",
+    "TDP (W)": "65",
+    "Daya turbo maks (W)": "148",
+    "Memori didukung": "DDR4-3200 / DDR5-4800",
+    "PCIe": "PCIe 4.0",
+    "Grafis terintegrasi": "Tidak ada (perlu GPU diskrit)"
+   },
+   "tierGaming": 6,
+   "tierPersen": 58.6,
+   "skorSingle": 1794,
+   "skorMulti": 15890
+  },
+  {
+   "id": "cpu-core-i5-10400f",
+   "type": "cpu",
+   "nama": "Intel Core i5-10400F",
+   "harga": 2200000,
+   "hargaSumber": "toko",
+   "hargaUrl": "https://viraindo.com/proc.html",
+   "ketersediaan": "Tersedia",
+   "imageAsset": "assets/images/komponen/cpu-core-i5-10400f.jpg",
+   "hargaCocok": "persis",
+   "sumberSpesifikasi": "https://www.intel.com/content/www/us/en/products/sku/199278/intel-core-i510400f-processor-12m-cache-up-to-4-30-ghz/specifications.html",
+   "lastVerified": "2026-11-29",
+   "catatanTdp": "Intel ARK hanya mencantumkan TDP 65 W untuk Comet Lake; tidak ada angka Maximum Turbo Power resmi, jadi peakTdpWatt = 65 (bukan karangan).",
+   "socketType": "LGA1200",
+   "coreCount": 6,
+   "baseTdpWatt": 65,
+   "peakTdpWatt": 65,
+   "ramType": "DDR4",
+   "pcieVersion": 3,
+   "spesifikasi": {
+    "Arsitektur": "Comet Lake (14 nm)",
+    "Jumlah core": "6",
+    "Jumlah thread": "12",
+    "Clock dasar (GHz)": "2.9",
+    "Clock boost (GHz)": "4.3",
+    "Cache L3 (MB)": "12",
+    "Socket": "LGA1200",
+    "TDP (W)": "65",
+    "Daya turbo maks (W)": "65",
+    "Memori didukung": "DDR4-2666",
+    "PCIe": "PCIe 3.0",
+    "Grafis terintegrasi": "Tidak ada (perlu GPU diskrit)"
+   },
+   "tierGaming": 5,
+   "tierPersen": 43.0,
+   "skorSingle": 1120,
+   "skorMulti": 8191
   }
  ],
  "bundle": [
@@ -4031,17 +5369,17 @@
    "deskripsi": "Untuk tugas, kelas daring, dan pekerjaan kantor ringan. Seluruh komponen dipilih yang paling murah namun tetap lolos pemeriksaan.",
    "komponenIds": [
     "case-meshify-2-compact",
-    "cpu-ryzen-5-7600x",
-    "mb-prime-x670-p",
-    "gpu-dual-geforce-rtx-5060-8gb-gddr7-oc-edition",
-    "cooler-pure-rock-2",
-    "ram-trident-z5-neo-32gb-2x16gb-ddr5-6000-cl30",
-    "storage-990-pro-1tb",
+    "cpu-core-i5-10400f",
+    "mb-asrock-b560-pro4",
+    "gpu-rtx-3050-6gb",
+    "cooler-nh-l9i-17xx-chromax-black",
+    "ram-fury-beast-8gb-3200",
+    "storage-samsung-980-500gb",
     "psu-smart-600"
    ],
-   "totalHarga": 28730000,
-   "daya": 367,
-   "rekomendasiPsu": 450
+   "totalHarga": 14921000,
+   "daya": 215,
+   "rekomendasiPsu": 300
   },
   {
    "id": "bundle-2",
@@ -4050,16 +5388,16 @@
    "deskripsi": "Main gim modern di 1080p dengan setelan tinggi. Titik seimbang antara harga dan frame rate.",
    "komponenIds": [
     "case-meshify-2-compact",
-    "cpu-ryzen-7-9850x3d",
+    "cpu-ryzen-7-7700x",
     "mb-b650-tomahawk-wifi",
-    "gpu-pulse-radeon-rx-9060-xt-oc-8gb-11350-04-20",
-    "cooler-dark-rock-slim",
+    "gpu-challenger-radeon-rx-7600-oc-8gb-rx7600-cl",
+    "cooler-pure-rock-2",
     "ram-trident-z5-neo-32gb-2x16gb-ddr5-6000-cl30",
-    "storage-990-pro-1tb",
+    "storage-samsung-980-500gb",
     "psu-smart-600"
    ],
-   "totalHarga": 34610000,
-   "daya": 412,
+   "totalHarga": 25430000,
+   "daya": 387,
    "rekomendasiPsu": 500
   },
   {
@@ -4069,17 +5407,17 @@
    "deskripsi": "Untuk monitor 1440p 144 Hz. Kartu grafis dan pendingin dipilih agar tidak menurunkan performa saat sesi panjang.",
    "komponenIds": [
     "case-meshify-2-compact",
-    "cpu-ryzen-9-7950x3d",
+    "cpu-ryzen-9-7900x",
     "mb-x670etmahawifi",
-    "gpu-challenger-intel-arc-b580-oc-12gb-b580-cl",
-    "cooler-dark-rock-slim",
+    "gpu-challenger-intel-arc-b570-oc-10gb-b570-cl",
+    "cooler-hyper-212-3dhp-black",
     "ram-trident-z5-neo-32gb-2x16gb-ddr5-6000-cl30",
-    "storage-990-pro-1tb",
+    "storage-samsung-980-500gb",
     "psu-smart-600"
    ],
-   "totalHarga": 36210000,
-   "daya": 432,
-   "rekomendasiPsu": 550
+   "totalHarga": 28085000,
+   "daya": 460,
+   "rekomendasiPsu": 600
   },
   {
    "id": "bundle-4",
@@ -4088,17 +5426,17 @@
    "deskripsi": "Penyuntingan video dan desain grafis. Memori besar dan penyimpanan cepat untuk berkas proyek.",
    "komponenIds": [
     "case-meshify-2-compact",
-    "cpu-ryzen-9-7950x",
+    "cpu-ryzen-9-9950x3d",
     "mb-tuf-gaming-x870-plus-wifi",
-    "gpu-pulse-radeon-rx-9070-gre-oc-12gb-11354-01",
-    "cooler-hyper-212-3dhp-black",
+    "gpu-challenger-intel-arc-b580-oc-12gb-b580-cl",
+    "cooler-dark-rock-4",
     "ram-trident-z5-neo-32gb-2x16gb-ddr5-6000-cl30",
-    "storage-990-pro-1tb",
-    "psu-rm750x-2024-750w-80-gold"
+    "storage-samsung-980-500gb",
+    "psu-smart-600"
    ],
-   "totalHarga": 40608000,
-   "daya": 550,
-   "rekomendasiPsu": 700
+   "totalHarga": 36045000,
+   "daya": 470,
+   "rekomendasiPsu": 600
   },
   {
    "id": "bundle-5",
@@ -4107,17 +5445,17 @@
    "deskripsi": "Casing kecil yang tidak memakan meja. Seluruh komponen dipilih agar tetap muat dan tidak kepanasan.",
    "komponenIds": [
     "case-meshify-2-compact",
-    "cpu-ryzen-9-9900x",
+    "cpu-ryzen-7-7800x3d",
     "mb-rog-strix-b650-a-gaming-wifi",
-    "gpu-dual-geforce-rtx-5060-ti-8gb-gddr7-oc-edit",
+    "gpu-challenger-radeon-rx-7600-oc-8gb-rx7600-cl",
     "cooler-dark-rock-slim",
     "ram-trident-z5-neo-32gb-2x16gb-ddr5-6000-cl30",
-    "storage-990-pro-1tb",
+    "storage-samsung-980-500gb",
     "psu-smart-600"
    ],
-   "totalHarga": 34010000,
-   "daya": 422,
-   "rekomendasiPsu": 550
+   "totalHarga": 27710000,
+   "daya": 407,
+   "rekomendasiPsu": 500
   },
   {
    "id": "bundle-6",
@@ -4126,15 +5464,15 @@
    "deskripsi": "Untuk kompilasi, simulasi, dan pengolahan data. Prioritas pada jumlah inti dan keandalan catu daya.",
    "komponenIds": [
     "case-meshify-2-compact",
-    "cpu-core-ultra-7-265kf",
-    "mb-prime-z890-p-wifi",
-    "gpu-challenger-radeon-rx-9070-16gb-rx9070-cl-1",
-    "cooler-peerless-assassin-120-se",
+    "cpu-ryzen-9-7950x",
+    "mb-tuf-gaming-x870-plus-wifi",
+    "gpu-pulse-radeon-rx-9070-gre-oc-12gb-11354-01",
+    "cooler-hyper-212-3dhp-black",
     "ram-trident-z5-neo-32gb-2x16gb-ddr5-6000-cl30",
-    "storage-990-pro-1tb",
+    "storage-samsung-980-500gb",
     "psu-rm750x-2024-750w-80-gold"
    ],
-   "totalHarga": 37633000,
+   "totalHarga": 38408000,
    "daya": 550,
    "rekomendasiPsu": 700
   }

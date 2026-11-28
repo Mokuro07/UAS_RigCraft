@@ -25,6 +25,10 @@ class BuildConfig {
   final List<PcComponent> storage;
   final PcComponent? psu;
 
+  /// Daya komponen di luar prosesor dan kartu grafis yang ikut menempel pada
+  /// catu daya: kipas casing, monitor, keyboard, dan mouse.
+  final int periferalWatt;
+
   const BuildConfig({
     this.mode = BuildMode.casingFirst,
     this.kategoriId,
@@ -37,6 +41,7 @@ class BuildConfig {
     this.ram = const [],
     this.storage = const [],
     this.psu,
+    this.periferalWatt = 40,
   });
 
   /// Urutan langkah pada Mode Estetika (Casing-First).
@@ -121,6 +126,7 @@ class BuildConfig {
     List<PcComponent>? ram,
     List<PcComponent>? storage,
     PcComponent? psu,
+    int? periferalWatt,
     bool hapusCasing = false,
     bool hapusCpu = false,
     bool hapusMotherboard = false,
@@ -139,9 +145,57 @@ class BuildConfig {
       cooler: hapusCooler ? null : (cooler ?? this.cooler),
       ram: ram ?? this.ram,
       storage: storage ?? this.storage,
+      periferalWatt: periferalWatt ?? this.periferalWatt,
       psu: hapusPsu ? null : (psu ?? this.psu),
     );
   }
+
+  /// Menyimpan hanya id komponen; katalog bisa berubah sehingga objek utuh
+  /// tidak aman disimpan mentah.
+  Map<String, dynamic> toJson() => {
+        'mode': mode.name,
+        'kategoriId': kategoriId,
+        'budget': budget,
+        'periferalWatt': periferalWatt,
+        'casing': casing?.id,
+        'cpu': cpu?.id,
+        'motherboard': motherboard?.id,
+        'gpu': gpu?.id,
+        'cooler': cooler?.id,
+        'ram': ram.map((e) => e.id).toList(),
+        'storage': storage.map((e) => e.id).toList(),
+        'psu': psu?.id,
+      };
+
+  /// Memulihkan rakitan. Komponen yang id-nya sudah tidak ada di katalog
+  /// dilewati, bukan membuat pemulihan gagal seluruhnya.
+  static BuildConfig dariJson(
+    Map<String, dynamic> j,
+    PcComponent? Function(String id) cari,
+  ) {
+    PcComponent? satu(dynamic v) => v is String ? cari(v) : null;
+    List<PcComponent> banyak(dynamic v) => v is List
+        ? v.whereType<String>().map(cari).whereType<PcComponent>().toList()
+        : const <PcComponent>[];
+    return BuildConfig(
+      mode: BuildMode.values.firstWhere(
+        (m) => m.name == j['mode'],
+        orElse: () => BuildMode.casingFirst,
+      ),
+      kategoriId: j['kategoriId'] as String?,
+      budget: j['budget'] as int?,
+      periferalWatt: (j['periferalWatt'] as int?) ?? 40,
+      casing: satu(j['casing']),
+      cpu: satu(j['cpu']),
+      motherboard: satu(j['motherboard']),
+      gpu: satu(j['gpu']),
+      cooler: satu(j['cooler']),
+      ram: banyak(j['ram']),
+      storage: banyak(j['storage']),
+      psu: satu(j['psu']),
+    );
+  }
+
 }
 
 /// Rakitan yang sudah tersimpan pada basis data lokal (tabel rakitan).

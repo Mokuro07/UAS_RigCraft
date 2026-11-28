@@ -22,8 +22,22 @@ class RigCraftApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => AuthProvider()..muat()),
         ChangeNotifierProvider(create: (_) => ComponentRepository()..muat()),
         ChangeNotifierProvider(
-          create: (ctx) =>
-              ConfiguratorProvider(repository: ctx.read<ComponentRepository>()),
+          create: (ctx) {
+            final repo = ctx.read<ComponentRepository>();
+            final auth = ctx.read<AuthProvider>();
+            final prov = ConfiguratorProvider(repository: repo);
+            // Rakitan disimpan per akun. Setiap kali akun berganti (masuk,
+            // keluar, ganti pengguna), rakitan lama disimpan dan rakitan milik
+            // akun baru dimuat.
+            auth.addListener(() {
+              if (auth.sudahMasuk) prov.gantiAkun(auth.pengguna);
+            });
+            Future.doWhile(() async {
+              await Future<void>.delayed(const Duration(milliseconds: 40));
+              return !repo.siap;
+            }).then((_) => prov.pulihkanSesiTerakhir());
+            return prov;
+          },
         ),
       ],
       child: MaterialApp(
