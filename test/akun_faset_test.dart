@@ -111,15 +111,20 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 60));
 
       // Draf bundle admin memakai provider tanpa simpan otomatis.
-      final admin =
-          ConfiguratorProvider(repository: repo, simpanOtomatis: false);
+      final admin = ConfiguratorProvider(
+        repository: repo,
+        simpanOtomatis: false,
+      );
       admin.pilih(_katalog[3]);
       await Future<void>.delayed(const Duration(milliseconds: 60));
 
       final baru = ConfiguratorProvider(repository: repo);
       await baru.pulihkanSesiTerakhir();
-      expect(baru.config.cpu?.id, 'cpu-a',
-          reason: 'draf admin tidak boleh menggeser rakitan pengguna');
+      expect(
+        baru.config.cpu?.id,
+        'cpu-a',
+        reason: 'draf admin tidak boleh menggeser rakitan pengguna',
+      );
     });
   });
 

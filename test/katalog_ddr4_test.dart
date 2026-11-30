@@ -30,11 +30,16 @@ void main() {
   group('Katalog punya pilihan DDR4 dan Gen3', () {
     test('ada papan induk DDR4 dengan jalur PCIe 3 dan 4', () {
       final ddr4 = komponen
-          .where((k) => k.type == ComponentType.motherboard && k.ramType == 'DDR4')
+          .where(
+            (k) => k.type == ComponentType.motherboard && k.ramType == 'DDR4',
+          )
           .toList();
       expect(ddr4.length, greaterThanOrEqualTo(5));
-      expect(ddr4.any((k) => k.pcieGenGpu == 3), isTrue,
-          reason: 'perlu papan PCIe 3 untuk menguji batas bandwidth');
+      expect(
+        ddr4.any((k) => k.pcieGenGpu == 3),
+        isTrue,
+        reason: 'perlu papan PCIe 3 untuk menguji batas bandwidth',
+      );
       expect(ddr4.any((k) => k.pcieGenGpu == 4), isTrue);
     });
 
@@ -53,8 +58,11 @@ void main() {
     test('setiap kartu grafis punya generasi PCIe', () {
       final gpu = komponen.where((k) => k.type == ComponentType.gpu).toList();
       final kosong = gpu.where((k) => k.pcieVersion == null).toList();
-      expect(kosong, isEmpty,
-          reason: 'tanpa pcieVersion, aturan R8 tidak pernah berjalan');
+      expect(
+        kosong,
+        isEmpty,
+        reason: 'tanpa pcieVersion, aturan R8 tidak pernah berjalan',
+      );
     });
   });
 
@@ -74,7 +82,10 @@ void main() {
       );
 
       final cfg = BuildConfig(motherboard: mb);
-      expect(e.periksa(ramDdr4, cfg).status, isNot(CompatStatus.tidakKompatibel));
+      expect(
+        e.periksa(ramDdr4, cfg).status,
+        isNot(CompatStatus.tidakKompatibel),
+      );
       expect(e.periksa(ramDdr5, cfg).status, CompatStatus.tidakKompatibel);
     });
 
@@ -116,21 +127,26 @@ void main() {
 
   group('Detail pendingin', () {
     test('setiap pendingin menyebut jumlah heatpipe dan bahannya', () {
-      final cooler =
-          komponen.where((k) => k.type == ComponentType.cooler).toList();
+      final cooler = komponen
+          .where((k) => k.type == ComponentType.cooler)
+          .toList();
       expect(cooler, isNotEmpty);
       for (final k in cooler) {
         expect(k.material, isNotNull, reason: '${k.nama} tanpa material');
         if (k.pendinginUdara) {
-          expect(k.heatpipeCount, isNotNull,
-              reason: '${k.nama} pendingin udara tanpa jumlah heatpipe');
+          expect(
+            k.heatpipeCount,
+            isNotNull,
+            reason: '${k.nama} pendingin udara tanpa jumlah heatpipe',
+          );
         }
       }
     });
 
     test('angka serap tersedia untuk seluruh pendingin', () {
-      final cooler =
-          komponen.where((k) => k.type == ComponentType.cooler).toList();
+      final cooler = komponen
+          .where((k) => k.type == ComponentType.cooler)
+          .toList();
       expect(cooler.every((k) => k.dayaSerapWatt != null), isTrue);
     });
   });

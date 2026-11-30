@@ -27,6 +27,21 @@ class Kerangka extends StatelessWidget {
   }
 }
 
+/// Jalan pintas antar-tab dari dalam layar mana pun (mis. ketuk avatar di
+/// Beranda untuk membuka Profil).
+class NavScope extends InheritedWidget {
+  const NavScope({super.key, required this.buka, required super.child});
+
+  /// Membuka tab berdasarkan label nav ("Profil", "Rakit", ...).
+  final void Function(String label) buka;
+
+  static NavScope? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<NavScope>();
+
+  @override
+  bool updateShouldNotify(NavScope oldWidget) => false;
+}
+
 class _Item {
   const _Item(this.label, this.ikon, this.ikonAktif, this.bangun);
   final String label;
@@ -124,7 +139,7 @@ class _NavShellState extends State<_NavShell> {
     // pertama supaya indeks tidak menunjuk layar yang salah.
     if (_indeks >= item.length) _indeks = 0;
 
-    return Scaffold(
+    final isi = Scaffold(
       body: IndexedStack(
         index: _indeks,
         children: [for (final i in item) i.bangun()],
@@ -137,6 +152,14 @@ class _NavShellState extends State<_NavShell> {
             NavItemData(label: i.label, ikon: i.ikon, ikonAktif: i.ikonAktif),
         ],
       ),
+    );
+
+    return NavScope(
+      buka: (label) {
+        final i = item.indexWhere((e) => e.label == label);
+        if (i >= 0 && i != _indeks) setState(() => _indeks = i);
+      },
+      child: isi,
     );
   }
 }

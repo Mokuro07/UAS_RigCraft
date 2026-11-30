@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_radius.dart' show AppRadius;
 import '../theme/app_spacing.dart' show AppSpacing;
+import '../theme/design_tokens.dart' show RgColors;
 
 /// Kartu bergradien: kartu putih modern dengan sudut besar dan bayangan
 /// berlapis lembut, atau push gradient berwarna (hero, aksi cepat).
@@ -47,7 +48,13 @@ class GradientCard extends StatelessWidget {
                 end: Alignment.bottomRight,
               ),
         borderRadius: BorderRadius.circular(r),
-        border: border,
+        // Di mode gelap permukaan kartu hanya sedikit lebih terang dari latar,
+        // jadi beri garis rambut supaya batasnya terbaca.
+        border:
+            border ??
+            (gradien == null && RgColors.gelap
+                ? Border.all(color: RgColors.border)
+                : null),
         boxShadow: bayangan,
       ),
       clipBehavior: Clip.antiAlias,

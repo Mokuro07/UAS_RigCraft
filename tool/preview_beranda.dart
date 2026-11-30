@@ -50,7 +50,10 @@ class _PratinjauState extends State<Pratinjau> {
       sandi: 'rahasia1',
       ulangiSandi: 'rahasia1',
     );
-    _auth.masuk('sigit', 'rahasia1');
+    // ?login=1 menampilkan layar masuk (tanpa sesi).
+    if (Uri.base.queryParameters['login'] != '1') {
+      _auth.masuk('sigit', 'rahasia1');
+    }
     // Isi rakitan contoh dengan urutan langkah asli supaya lolos pemeriksaan.
     for (final t in _prov.langkahAktif) {
       for (final k in _repo.byType(t)) {

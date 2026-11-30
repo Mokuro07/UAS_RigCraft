@@ -22,6 +22,7 @@ import '../widgets/section_header.dart';
 import '../widgets/status_chip.dart';
 import '../widgets/visual.dart';
 import 'bundle_screen.dart';
+import 'kerangka.dart';
 import 'jelajah_screen.dart';
 import 'penyusun_screen.dart';
 import 'rakitan_screen.dart';
@@ -158,21 +159,29 @@ class _Header extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 2),
-              Container(
-                width: 40,
-                height: 40,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: RgColors.gradientPrimary,
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
+              Pressable(
+                key: const Key('avatar-profil'),
+                onTap: () => NavScope.maybeOf(context)?.buka('Profil'),
+                child: Container(
+                  width: 40,
+                  height: 40,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: RgColors.gradientPrimary,
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: RgColors.surface.withValues(alpha: 0.9),
+                      width: 2,
+                    ),
                   ),
-                  shape: BoxShape.circle,
-                ),
-                child: Text(
-                  inisial,
-                  style: RgType.label.copyWith(color: Colors.white),
+                  child: Text(
+                    inisial,
+                    style: RgType.label.copyWith(color: Colors.white),
+                  ),
                 ),
               ),
             ],
@@ -274,11 +283,16 @@ class _KartuHero extends StatelessWidget {
           MascotBubble(
             pesan: pesan,
             pakaiAvatar: false,
-            warnaGelembung: RgColors.surface,
-            warnaTeks: RgColors.textPrimary,
+            warnaGelembung: Colors.white.withValues(alpha: 0.16),
+            warnaTeks: Colors.white,
           ),
-          const SizedBox(height: 14),
-          StatusChip(status: status),
+          const SizedBox(height: 10),
+          StatusChip(
+            status: status,
+            padat: false,
+            warna: Colors.white,
+            latar: Colors.white.withValues(alpha: 0.24),
+          ),
           const SizedBox(height: 16),
           PrimaryButton(
             label: 'Lanjut merakit',

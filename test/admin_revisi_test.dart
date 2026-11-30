@@ -52,8 +52,8 @@ const _katalog = [
 ];
 
 Widget _bungkus(Widget anak, {ComponentRepository? repo}) {
-  final r = repo ??
-      ComponentRepository(awal: _katalog, pakaiPenyimpanan: false);
+  final r =
+      repo ?? ComponentRepository(awal: _katalog, pakaiPenyimpanan: false);
   return MultiProvider(
     providers: [
       ChangeNotifierProvider(create: (_) => AuthProvider()),
@@ -79,10 +79,12 @@ void main() {
 
   group('Judul bagian', () {
     testWidgets('tanpa garis panjang di kanan', (tester) async {
-      await tester.pumpWidget(MaterialApp(
-        theme: bangunTema(),
-        home: const Scaffold(body: JudulBagian('Terbaru')),
-      ));
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: bangunTema(),
+          home: const Scaffold(body: JudulBagian('Terbaru')),
+        ),
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('TERBARU'), findsOneWidget);
@@ -92,19 +94,21 @@ void main() {
 
   group('Kartu statistik', () {
     testWidgets('teksnya rata tengah, bukan kiri ke kanan', (tester) async {
-      await tester.pumpWidget(MaterialApp(
-        theme: bangunTema(),
-        home: const Scaffold(
-          body: SizedBox(
-            width: 300,
-            child: KartuStatistik(
-              label: 'Komponen',
-              nilai: '173',
-              keterangan: 'Delapan kategori',
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: bangunTema(),
+          home: const Scaffold(
+            body: SizedBox(
+              width: 300,
+              child: KartuStatistik(
+                label: 'Komponen',
+                nilai: '173',
+                keterangan: 'Delapan kategori',
+              ),
             ),
           ),
         ),
-      ));
+      );
       await tester.pumpAndSettle();
 
       final judul = tester.widget<Text>(find.text('KOMPONEN'));
@@ -135,24 +139,28 @@ void main() {
 
       // Kartu sebaran ada di dalam Wrap; label "Prosesor" juga muncul di daftar
       // Terbaru, jadi pencarian dibatasi ke Wrap.
-      await tester.tap(find
-          .descendant(of: find.byType(Wrap), matching: find.text('Prosesor'))
-          .first);
+      await tester.tap(
+        find
+            .descendant(of: find.byType(Wrap), matching: find.text('Prosesor'))
+            .first,
+      );
       await tester.pumpAndSettle();
 
-      final layar =
-          tester.widget<AdminKomponenScreen>(find.byType(AdminKomponenScreen));
+      final layar = tester.widget<AdminKomponenScreen>(
+        find.byType(AdminKomponenScreen),
+      );
       expect(layar.tipeAwal, ComponentType.cpu);
     });
   });
 
   group('Formulir komponen admin', () {
-    testWidgets('kartu grafis punya isian generasi PCIe dan kelas performa',
-        (tester) async {
+    testWidgets('kartu grafis punya isian generasi PCIe dan kelas performa', (
+      tester,
+    ) async {
       await layarTinggi(tester);
-      await tester.pumpWidget(_bungkus(
-        const AdminFormKomponenScreen(tipeAwal: ComponentType.gpu),
-      ));
+      await tester.pumpWidget(
+        _bungkus(const AdminFormKomponenScreen(tipeAwal: ComponentType.gpu)),
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('Generasi PCIe'), findsOneWidget);
@@ -161,21 +169,24 @@ void main() {
 
     testWidgets('motherboard punya dua jalur PCIe terpisah', (tester) async {
       await layarTinggi(tester);
-      await tester.pumpWidget(_bungkus(
-        const AdminFormKomponenScreen(tipeAwal: ComponentType.motherboard),
-      ));
+      await tester.pumpWidget(
+        _bungkus(
+          const AdminFormKomponenScreen(tipeAwal: ComponentType.motherboard),
+        ),
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('PCIe jalur kartu grafis'), findsOneWidget);
       expect(find.text('PCIe slot M.2'), findsOneWidget);
     });
 
-    testWidgets('ada bagian foto produk dan spesifikasi lengkap',
-        (tester) async {
+    testWidgets('ada bagian foto produk dan spesifikasi lengkap', (
+      tester,
+    ) async {
       await layarTinggi(tester);
-      await tester.pumpWidget(_bungkus(
-        const AdminFormKomponenScreen(tipeAwal: ComponentType.cpu),
-      ));
+      await tester.pumpWidget(
+        _bungkus(const AdminFormKomponenScreen(tipeAwal: ComponentType.cpu)),
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('FOTO PRODUK'), findsOneWidget);
@@ -187,9 +198,9 @@ void main() {
 
     testWidgets('menambah baris spesifikasi menambah isian', (tester) async {
       await layarTinggi(tester);
-      await tester.pumpWidget(_bungkus(
-        const AdminFormKomponenScreen(tipeAwal: ComponentType.cpu),
-      ));
+      await tester.pumpWidget(
+        _bungkus(const AdminFormKomponenScreen(tipeAwal: ComponentType.cpu)),
+      );
       await tester.pumpAndSettle();
 
       final sebelum = find.widgetWithText(TextField, 'Label').evaluate().length;
@@ -206,7 +217,8 @@ void main() {
       await tester.pumpAndSettle();
 
       final geser = find.byWidgetPredicate(
-        (w) => w is SingleChildScrollView && w.scrollDirection == Axis.horizontal,
+        (w) =>
+            w is SingleChildScrollView && w.scrollDirection == Axis.horizontal,
       );
       expect(geser, findsOneWidget);
     });
@@ -216,17 +228,19 @@ void main() {
     testWidgets('hanya dua baris chip, bukan tiga', (tester) async {
       await layarTinggi(tester);
       final repo = ComponentRepository(awal: _katalog, pakaiPenyimpanan: false);
-      await tester.pumpWidget(_bungkus(
-        Scaffold(
-          body: Consumer<ConfiguratorProvider>(
-            builder: (ctx, prov, _) => DaftarKomponen(
-              tipe: ComponentType.motherboard,
-              modeJelajah: true,
+      await tester.pumpWidget(
+        _bungkus(
+          Scaffold(
+            body: Consumer<ConfiguratorProvider>(
+              builder: (ctx, prov, _) => DaftarKomponen(
+                tipe: ComponentType.motherboard,
+                modeJelajah: true,
+              ),
             ),
           ),
+          repo: repo,
         ),
-        repo: repo,
-      ));
+      );
       await tester.pumpAndSettle();
 
       // Tepat dua baris chip mendatar: merek+ukuran, lalu urutan.
@@ -253,17 +267,17 @@ void main() {
           .toList();
       final repo = ComponentRepository(awal: semua, pakaiPenyimpanan: false);
 
-      await tester.pumpWidget(_bungkus(
-        Scaffold(
-          body: Consumer<ConfiguratorProvider>(
-            builder: (ctx, prov, _) => DaftarKomponen(
-              tipe: ComponentType.casing,
-              modeJelajah: true,
+      await tester.pumpWidget(
+        _bungkus(
+          Scaffold(
+            body: Consumer<ConfiguratorProvider>(
+              builder: (ctx, prov, _) =>
+                  DaftarKomponen(tipe: ComponentType.casing, modeJelajah: true),
             ),
           ),
+          repo: repo,
         ),
-        repo: repo,
-      ));
+      );
       await tester.pumpAndSettle();
 
       final baris = find.byWidgetPredicate(
@@ -275,8 +289,9 @@ void main() {
   });
 
   group('Penyusun bundle admin', () {
-    testWidgets('mulai dari casing dan menampilkan satu langkah saja',
-        (tester) async {
+    testWidgets('mulai dari casing dan menampilkan satu langkah saja', (
+      tester,
+    ) async {
       await layarTinggi(tester);
       await tester.pumpWidget(_bungkus(const AdminBundleBuilderScreen()));
       await tester.pumpAndSettle();
@@ -325,7 +340,9 @@ void main() {
       expect(t.maxLines, 1);
       expect(t.softWrap, isFalse);
       // Tinggi tombol tetap satu baris, bukan dua.
-      final kotak = tester.getSize(find.widgetWithText(OutlinedButton, 'Kembali'));
+      final kotak = tester.getSize(
+        find.widgetWithText(OutlinedButton, 'Kembali'),
+      );
       expect(kotak.height, lessThan(56));
     });
 
@@ -340,7 +357,9 @@ void main() {
       expect(find.text('Pilih Prosesor'), findsOneWidget);
     });
 
-    testWidgets('langkah terakhir menawarkan halaman identitas', (tester) async {
+    testWidgets('langkah terakhir menawarkan halaman identitas', (
+      tester,
+    ) async {
       await layarTinggi(tester);
       await tester.pumpWidget(_bungkus(const AdminBundleBuilderScreen()));
       await tester.pumpAndSettle();
@@ -357,8 +376,9 @@ void main() {
       expect(find.text('PERKIRAAN DAYA SISTEM'), findsOneWidget);
     });
 
-    testWidgets('halaman identitas muncul setelah menekan tombol terakhir',
-        (tester) async {
+    testWidgets('halaman identitas muncul setelah menekan tombol terakhir', (
+      tester,
+    ) async {
       await layarTinggi(tester);
       await tester.pumpWidget(_bungkus(const AdminBundleBuilderScreen()));
       await tester.pumpAndSettle();
@@ -372,7 +392,10 @@ void main() {
 
       expect(find.byType(AdminBundleIdentitasScreen), findsOneWidget);
       expect(find.text('IDENTITAS BUNDLE'), findsOneWidget);
-      expect(find.widgetWithText(FilledButton, 'Simpan bundle'), findsOneWidget);
+      expect(
+        find.widgetWithText(FilledButton, 'Simpan bundle'),
+        findsOneWidget,
+      );
     });
   });
 }

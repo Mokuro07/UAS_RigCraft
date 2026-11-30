@@ -19,53 +19,53 @@ import 'package:rigcraft/widgets/visual.dart';
 
 /// Katalog kecil yang pasti, supaya pengujian tidak bergantung berkas aset.
 List<PcComponent> katalogUji() => const [
-      PcComponent(
-        type: ComponentType.cpu,
-        id: 'cpu-a',
-        nama: 'Ryzen 5 7600',
-        harga: 3000000,
-        socketType: 'AM5',
-        coreCount: 6,
-        baseTdpWatt: 65,
-        peakTdpWatt: 88,
-        ramType: 'DDR5',
-        maxRamSpeed: 5200,
-      ),
-      PcComponent(
-        type: ComponentType.cpu,
-        id: 'cpu-b',
-        nama: 'Core i5-13400F',
-        harga: 2800000,
-        socketType: 'LGA1700',
-        coreCount: 10,
-        baseTdpWatt: 65,
-        peakTdpWatt: 148,
-        ramType: 'DDR4',
-        maxRamSpeed: 3200,
-      ),
-      PcComponent(
-        type: ComponentType.motherboard,
-        id: 'mb-a',
-        nama: 'B650M Pro',
-        harga: 1900000,
-        socketType: 'AM5',
-        formFactor: 'mATX',
-        ramType: 'DDR5',
-        ramSlots: 4,
-        maxRamSpeed: 6400,
-      ),
-      PcComponent(
-        type: ComponentType.casing,
-        id: 'case-a',
-        nama: 'H5 Flow',
-        harga: 1200000,
-        supportedFormFactors: 'ATX,mATX,ITX',
-        maxGpuLengthMm: 365,
-        maxCoolerHeightMm: 165,
-        supportedRadiator: '120,240',
-        psuFormFactor: 'ATX',
-      ),
-    ];
+  PcComponent(
+    type: ComponentType.cpu,
+    id: 'cpu-a',
+    nama: 'Ryzen 5 7600',
+    harga: 3000000,
+    socketType: 'AM5',
+    coreCount: 6,
+    baseTdpWatt: 65,
+    peakTdpWatt: 88,
+    ramType: 'DDR5',
+    maxRamSpeed: 5200,
+  ),
+  PcComponent(
+    type: ComponentType.cpu,
+    id: 'cpu-b',
+    nama: 'Core i5-13400F',
+    harga: 2800000,
+    socketType: 'LGA1700',
+    coreCount: 10,
+    baseTdpWatt: 65,
+    peakTdpWatt: 148,
+    ramType: 'DDR4',
+    maxRamSpeed: 3200,
+  ),
+  PcComponent(
+    type: ComponentType.motherboard,
+    id: 'mb-a',
+    nama: 'B650M Pro',
+    harga: 1900000,
+    socketType: 'AM5',
+    formFactor: 'mATX',
+    ramType: 'DDR5',
+    ramSlots: 4,
+    maxRamSpeed: 6400,
+  ),
+  PcComponent(
+    type: ComponentType.casing,
+    id: 'case-a',
+    nama: 'H5 Flow',
+    harga: 1200000,
+    supportedFormFactors: 'ATX,mATX,ITX',
+    maxGpuLengthMm: 365,
+    maxCoolerHeightMm: 165,
+    supportedRadiator: '120,240',
+    psuFormFactor: 'ATX',
+  ),
+];
 
 Widget bungkus({
   required Widget anak,
@@ -95,16 +95,18 @@ void main() {
   group('Kartu komponen', () {
     testWidgets('menampilkan nama, harga, dan status', (tester) async {
       final k = katalogUji().first;
-      await tester.pumpWidget(bungkus(
-        anak: Scaffold(
-          body: KartuKomponen(
-            komponen: k,
-            status: const ConstraintResult(CompatStatus.kompatibel),
-            terpilih: false,
-            onTap: () {},
+      await tester.pumpWidget(
+        bungkus(
+          anak: Scaffold(
+            body: KartuKomponen(
+              komponen: k,
+              status: const ConstraintResult(CompatStatus.kompatibel),
+              terpilih: false,
+              onTap: () {},
+            ),
           ),
         ),
-      ));
+      );
 
       expect(find.text('Ryzen 5 7600'), findsOneWidget);
       expect(find.text('Cocok'), findsOneWidget);
@@ -113,16 +115,18 @@ void main() {
 
     testWidgets('komponen terpilih memakai ikon terpilih', (tester) async {
       final k = katalogUji().first;
-      await tester.pumpWidget(bungkus(
-        anak: Scaffold(
-          body: KartuKomponen(
-            komponen: k,
-            status: const ConstraintResult(CompatStatus.terpilih),
-            terpilih: true,
-            onTap: () {},
+      await tester.pumpWidget(
+        bungkus(
+          anak: Scaffold(
+            body: KartuKomponen(
+              komponen: k,
+              status: const ConstraintResult(CompatStatus.terpilih),
+              terpilih: true,
+              onTap: () {},
+            ),
           ),
         ),
-      ));
+      );
       expect(find.byIcon(Icons.radio_button_checked), findsWidgets);
       expect(find.text('Dipilih'), findsOneWidget);
     });
@@ -140,8 +144,9 @@ void main() {
       expect(find.text('Nama pengguna atau kata sandi salah.'), findsWidgets);
     });
 
-    testWidgets('akun hasil daftar bisa masuk dan membuka beranda',
-        (tester) async {
+    testWidgets('akun hasil daftar bisa masuk dan membuka beranda', (
+      tester,
+    ) async {
       final auth = AuthProvider();
       final galat = await auth.daftar(
         nama: 'Seva',
@@ -162,12 +167,17 @@ void main() {
       // Nav melayang hanya memberi label pada tab aktif; daftar tab diperiksa
       // dari data nav-nya.
       final nav = tester.widget<FloatingNavBar>(find.byType(FloatingNavBar));
-      expect(nav.item.map((e) => e.label),
-          ['Beranda', 'Rakit', 'Siap Pakai', 'Profil']);
+      expect(nav.item.map((e) => e.label), [
+        'Beranda',
+        'Rakit',
+        'Siap Pakai',
+        'Profil',
+      ]);
     });
 
-    testWidgets('layar masuk tidak menampilkan kredensial apa pun',
-        (tester) async {
+    testWidgets('layar masuk tidak menampilkan kredensial apa pun', (
+      tester,
+    ) async {
       await tester.pumpWidget(bungkus(anak: const Kerangka()));
       expect(find.text('AKUN CONTOH'), findsNothing);
       expect(find.textContaining('user123'), findsNothing);
@@ -184,8 +194,26 @@ void main() {
 
       expect(find.text('ADMIN'), findsOneWidget);
       final nav = tester.widget<FloatingNavBar>(find.byType(FloatingNavBar));
-      expect(nav.item.map((e) => e.label),
-          containsAll(['Ringkasan', 'Komponen', 'Bundle', 'Profil']));
+      expect(
+        nav.item.map((e) => e.label),
+        containsAll(['Ringkasan', 'Komponen', 'Bundle', 'Profil']),
+      );
+    });
+
+    testWidgets('avatar di beranda membuka tab Profil', (tester) async {
+      final auth = AuthProvider()..masukTamu();
+      await tester.pumpWidget(bungkus(anak: const Kerangka(), auth: auth));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('avatar-profil')));
+      await tester.pumpAndSettle();
+
+      final nav = tester.widget<FloatingNavBar>(find.byType(FloatingNavBar));
+      expect(
+        nav.indeks,
+        nav.item.indexWhere((e) => e.label == 'Profil'),
+        reason: 'mengetuk avatar harus pindah ke tab Profil',
+      );
     });
 
     testWidgets('tamu tidak melihat menu admin', (tester) async {
@@ -255,10 +283,13 @@ void main() {
     });
 
     testWidgets('hapus komponen menghilangkannya dari daftar', (tester) async {
-      final repo =
-          ComponentRepository(awal: katalogUji(), pakaiPenyimpanan: false);
-      await tester
-          .pumpWidget(bungkus(anak: const AdminKomponenScreen(), repo: repo));
+      final repo = ComponentRepository(
+        awal: katalogUji(),
+        pakaiPenyimpanan: false,
+      );
+      await tester.pumpWidget(
+        bungkus(anak: const AdminKomponenScreen(), repo: repo),
+      );
       await tester.pumpAndSettle();
 
       await tester.tap(find.byTooltip('Hapus Ryzen 5 7600'));
@@ -276,8 +307,10 @@ void main() {
 
   group('Repositori', () {
     test('tambah, ubah, dan hapus komponen', () async {
-      final repo =
-          ComponentRepository(awal: katalogUji(), pakaiPenyimpanan: false);
+      final repo = ComponentRepository(
+        awal: katalogUji(),
+        pakaiPenyimpanan: false,
+      );
       const baru = PcComponent(
         type: ComponentType.psu,
         id: 'psu-a',
@@ -288,8 +321,11 @@ void main() {
         psuFormFactor: 'ATX',
       );
       expect(await repo.tambahKomponen(baru), isTrue);
-      expect(await repo.tambahKomponen(baru), isFalse,
-          reason: 'id ganda ditolak');
+      expect(
+        await repo.tambahKomponen(baru),
+        isFalse,
+        reason: 'id ganda ditolak',
+      );
       expect(repo.byType(ComponentType.psu).length, 1);
 
       await repo.ubahKomponen(baru.copyWith(harga: 999000));
@@ -300,8 +336,10 @@ void main() {
     });
 
     test('id baru tidak bentrok', () {
-      final repo =
-          ComponentRepository(awal: katalogUji(), pakaiPenyimpanan: false);
+      final repo = ComponentRepository(
+        awal: katalogUji(),
+        pakaiPenyimpanan: false,
+      );
       expect(repo.idBaru(ComponentType.gpu), 'gpu-baru-1');
     });
   });
@@ -317,12 +355,16 @@ void main() {
 
     testWidgets('isian lengkap menyimpan komponen baru', (tester) async {
       await siapkan(tester);
-      final repo =
-          ComponentRepository(awal: katalogUji(), pakaiPenyimpanan: false);
+      final repo = ComponentRepository(
+        awal: katalogUji(),
+        pakaiPenyimpanan: false,
+      );
       await tester.pumpWidget(
-          bungkus(
-              anak: const AdminFormKomponenScreen(tipeAwal: ComponentType.cooler),
-              repo: repo));
+        bungkus(
+          anak: const AdminFormKomponenScreen(tipeAwal: ComponentType.cooler),
+          repo: repo,
+        ),
+      );
       await tester.pumpAndSettle();
 
       // Urutan isian: nama, harga, lalu kolom teknis pendingin.
@@ -353,11 +395,14 @@ void main() {
 
     testWidgets('isian wajib kosong menolak simpan', (tester) async {
       await siapkan(tester);
-      final repo =
-          ComponentRepository(awal: katalogUji(), pakaiPenyimpanan: false);
+      final repo = ComponentRepository(
+        awal: katalogUji(),
+        pakaiPenyimpanan: false,
+      );
       final sebelum = repo.semua.length;
       await tester.pumpWidget(
-          bungkus(anak: const AdminFormKomponenScreen(), repo: repo));
+        bungkus(anak: const AdminFormKomponenScreen(), repo: repo),
+      );
       await tester.pumpAndSettle();
 
       await tester.tap(find.widgetWithText(TextButton, 'Simpan'));
@@ -370,8 +415,10 @@ void main() {
 
   group('Bundle', () {
     test('tambah, ubah, hapus bundle', () async {
-      final repo =
-          ComponentRepository(awal: katalogUji(), pakaiPenyimpanan: false);
+      final repo = ComponentRepository(
+        awal: katalogUji(),
+        pakaiPenyimpanan: false,
+      );
       const b = Bundle(
         id: 'bundle-1',
         nama: 'Uji Bundle',

@@ -54,7 +54,10 @@ class RigCraftApp extends StatelessWidget {
           theme: bangunTemaTerang(),
           darkTheme: bangunTemaGelap(),
           themeMode: tema.mode,
-          home: const Kerangka(),
+          // Kunci berubah saat mode berganti supaya seluruh pohon widget
+          // dibangun ulang; teks dengan gaya eksplisit tidak ikut InheritedWidget
+          // tema, jadi tanpa ini warnanya bisa tertinggal mode lama.
+          home: Kerangka(key: ValueKey(tema.gelap)),
         ),
       ),
     );

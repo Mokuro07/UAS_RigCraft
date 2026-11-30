@@ -67,51 +67,50 @@ const _ssdGen4 = PcComponent(
 );
 
 List<PcComponent> _katalog() => const [
-      _cpu,
-      _mbGen4,
-      _mbGen3,
-      _gpuGen5,
-      _ssdGen4,
-      PcComponent(
-        type: ComponentType.casing,
-        id: 'cs-atx',
-        nama: 'Casing ATX',
-        harga: 900000,
-        supportedFormFactors: 'ATX,Micro-ATX,Mini-ITX',
-        maxGpuLengthMm: 380,
-        maxCoolerHeightMm: 170,
-      ),
-      PcComponent(
-        type: ComponentType.cooler,
-        id: 'cl-uji',
-        nama: 'Pendingin Uji',
-        harga: 600000,
-        coolerType: 'Udara',
-        heightMm: 155,
-        maxTdpWatt: 180,
-        heatpipeCount: 6,
-        fanCount: 2,
-        material: 'tembaga dan aluminium',
-        dayaSerapWatt: 200,
-      ),
-      PcComponent(
-        type: ComponentType.ram,
-        id: 'ram-a',
-        nama: 'Memori A',
-        harga: 1200000,
-        ramType: 'DDR5',
-        capacityGb: 32,
-        speedMhz: 6000,
-      ),
-      PcComponent(
-        type: ComponentType.psu,
-        id: 'psu-a',
-        nama: 'PSU 750W',
-        harga: 1100000,
-        wattage: 750,
-      ),
-    ];
-
+  _cpu,
+  _mbGen4,
+  _mbGen3,
+  _gpuGen5,
+  _ssdGen4,
+  PcComponent(
+    type: ComponentType.casing,
+    id: 'cs-atx',
+    nama: 'Casing ATX',
+    harga: 900000,
+    supportedFormFactors: 'ATX,Micro-ATX,Mini-ITX',
+    maxGpuLengthMm: 380,
+    maxCoolerHeightMm: 170,
+  ),
+  PcComponent(
+    type: ComponentType.cooler,
+    id: 'cl-uji',
+    nama: 'Pendingin Uji',
+    harga: 600000,
+    coolerType: 'Udara',
+    heightMm: 155,
+    maxTdpWatt: 180,
+    heatpipeCount: 6,
+    fanCount: 2,
+    material: 'tembaga dan aluminium',
+    dayaSerapWatt: 200,
+  ),
+  PcComponent(
+    type: ComponentType.ram,
+    id: 'ram-a',
+    nama: 'Memori A',
+    harga: 1200000,
+    ramType: 'DDR5',
+    capacityGb: 32,
+    speedMhz: 6000,
+  ),
+  PcComponent(
+    type: ComponentType.psu,
+    id: 'psu-a',
+    nama: 'PSU 750W',
+    harga: 1100000,
+    wattage: 750,
+  ),
+];
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -129,8 +128,10 @@ void main() {
     });
 
     test('GPU yang lebih tua dari slot tidak diberi catatan', () {
-      expect(e.periksaPcieGpu(_gpuGen5, _mbGen3).status,
-          CompatStatus.peringatan);
+      expect(
+        e.periksaPcieGpu(_gpuGen5, _mbGen3).status,
+        CompatStatus.peringatan,
+      );
       const gpuGen3 = PcComponent(
         type: ComponentType.gpu,
         id: 'gpu-lama',
@@ -138,7 +139,10 @@ void main() {
         harga: 1000000,
         pcieVersion: 3,
       );
-      expect(e.periksaPcieGpu(gpuGen3, _mbGen4).status, CompatStatus.kompatibel);
+      expect(
+        e.periksaPcieGpu(gpuGen3, _mbGen4).status,
+        CompatStatus.kompatibel,
+      );
     });
 
     test('SSD PCIe 4 di slot PCIe 3 dipertimbangkan, bukan ditolak', () {
@@ -149,8 +153,10 @@ void main() {
     });
 
     test('SSD PCIe 4 di slot PCIe 4 lolos', () {
-      expect(e.periksaPcieSsd(_ssdGen4, _mbGen4).status,
-          CompatStatus.kompatibel);
+      expect(
+        e.periksaPcieSsd(_ssdGen4, _mbGen4).status,
+        CompatStatus.kompatibel,
+      );
     });
   });
 
@@ -174,16 +180,21 @@ void main() {
         heatpipeCount: 4,
       );
       final r = e.periksaTermal(cooler, cpuPanas);
-      expect(r.status, CompatStatus.tidakKompatibel,
-          reason: 'klaim 250 W, hasil uji 180 W, prosesor 190 W');
+      expect(
+        r.status,
+        CompatStatus.tidakKompatibel,
+        reason: 'klaim 250 W, hasil uji 180 W, prosesor 190 W',
+      );
       expect(r.alasanUtama!.terperinci, contains('4 heatpipe'));
     });
   });
 
   group('Daya sistem', () {
     test('rincian daya memuat periferal di luar komponen inti', () {
-      final repo =
-          ComponentRepository(awal: _katalog(), pakaiPenyimpanan: false);
+      final repo = ComponentRepository(
+        awal: _katalog(),
+        pakaiPenyimpanan: false,
+      );
       final p = ConfiguratorProvider(repository: repo)
         ..pilih(_cpu)
         ..pilih(_gpuGen5);
@@ -198,8 +209,10 @@ void main() {
     });
 
     test('periferal bisa dimatikan', () {
-      final repo =
-          ComponentRepository(awal: _katalog(), pakaiPenyimpanan: false);
+      final repo = ComponentRepository(
+        awal: _katalog(),
+        pakaiPenyimpanan: false,
+      );
       final p = ConfiguratorProvider(repository: repo)
         ..pilih(_cpu)
         ..pilih(_gpuGen5)
@@ -211,8 +224,10 @@ void main() {
 
   group('Rakitan bertahan setelah keluar akun', () {
     test('rakitan dipulihkan pada sesi berikutnya', () async {
-      final repo =
-          ComponentRepository(awal: _katalog(), pakaiPenyimpanan: false);
+      final repo = ComponentRepository(
+        awal: _katalog(),
+        pakaiPenyimpanan: false,
+      );
       final pertama = ConfiguratorProvider(repository: repo)
         ..pilih(_cpu)
         ..pilih(_mbGen4)
@@ -233,8 +248,10 @@ void main() {
     });
 
     test('komponen yang sudah hilang dari katalog dilewati', () async {
-      final repo =
-          ComponentRepository(awal: _katalog(), pakaiPenyimpanan: false);
+      final repo = ComponentRepository(
+        awal: _katalog(),
+        pakaiPenyimpanan: false,
+      );
       final p = ConfiguratorProvider(repository: repo);
       final cfg = BuildConfig.dariJson(
         {
@@ -260,21 +277,23 @@ void main() {
 
   group('Tata letak baris spesifikasi', () {
     testWidgets('semua nilai mulai pada posisi yang sama', (tester) async {
-      await tester.pumpWidget(MaterialApp(
-        theme: bangunTema(),
-        home: const Scaffold(
-          body: Column(
-            children: [
-              BarisSpesifikasi(label: 'Tipe', nilai: 'DDR5'),
-              BarisSpesifikasi(
-                label: 'Kecepatan memori yang didukung papan induk',
-                nilai: '6000',
-              ),
-              BarisSpesifikasi(label: 'CAS latency', nilai: '30'),
-            ],
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: bangunTema(),
+          home: const Scaffold(
+            body: Column(
+              children: [
+                BarisSpesifikasi(label: 'Tipe', nilai: 'DDR5'),
+                BarisSpesifikasi(
+                  label: 'Kecepatan memori yang didukung papan induk',
+                  nilai: '6000',
+                ),
+                BarisSpesifikasi(label: 'CAS latency', nilai: '30'),
+              ],
+            ),
           ),
         ),
-      ));
+      );
       await tester.pumpAndSettle();
 
       final x = tester
@@ -284,8 +303,11 @@ void main() {
           .toList();
       expect(x.length, 3);
       for (final dx in x) {
-        expect((dx - x.first).abs(), lessThan(0.5),
-            reason: 'nilai harus sejajar, bukan menempel setelah label');
+        expect(
+          (dx - x.first).abs(),
+          lessThan(0.5),
+          reason: 'nilai harus sejajar, bukan menempel setelah label',
+        );
       }
     });
   });

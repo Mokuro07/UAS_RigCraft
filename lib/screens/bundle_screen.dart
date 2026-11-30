@@ -208,21 +208,9 @@ class _KartuBundle extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  width: 42,
-                  height: 42,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: latar,
-                    borderRadius: BorderRadius.circular(AppRadius.xs),
-                  ),
-                  child: Icon(
-                    Icons.inventory_2_rounded,
-                    size: 22,
-                    color: aksen,
-                  ),
-                ),
+                _FotoRakitan(foto: _cariFoto(bundle, katalog), warna: aksen),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -286,6 +274,128 @@ class _KartuBundle extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Foto yang paling membedakan satu rakitan dari yang lain: kartu grafis
+/// (tiap bundle beda GPU), lalu casing, karena semua bundle memakai casing
+/// yang sama.
+PcComponent? _cariFoto(Bundle bundle, List<PcComponent> katalog) {
+  PcComponent? cari(ComponentType t) {
+    for (final id in bundle.komponenIds) {
+      for (final k in katalog) {
+        if (k.id == id && k.type == t) return k;
+      }
+    }
+    return null;
+  }
+
+  return cari(ComponentType.gpu) ?? cari(ComponentType.casing);
+}
+
+/// Gambar rakitan: ilustrasi menara PC (selalu tampil) dengan foto komponen
+/// sebagai lapisan atas bila asetnya tersedia.
+class _FotoRakitan extends StatelessWidget {
+  const _FotoRakitan({required this.foto, required this.warna});
+
+  final PcComponent? foto;
+  final Color warna;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 72,
+      height: 72,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: RgColors.surfaceRaised,
+          borderRadius: BorderRadius.circular(AppRadius.xs),
+          border: Border.all(color: RgColors.border),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(AppRadius.xs),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(10),
+                child: CustomPaint(painter: _MenaraPc(warna: warna)),
+              ),
+              if (foto != null)
+                Padding(
+                  padding: const EdgeInsets.all(2),
+                  child: Image.asset(
+                    foto!.imageAsset ?? '',
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Ilustrasi menara PC sederhana: bodi, panel kaca, dua kipas, dan lampu.
+class _MenaraPc extends CustomPainter {
+  const _MenaraPc({required this.warna});
+
+  final Color warna;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final badan = RRect.fromRectAndRadius(
+      Rect.fromLTWH(w * 0.20, h * 0.02, w * 0.60, h * 0.96),
+      Radius.circular(w * 0.10),
+    );
+    canvas.drawRRect(badan, Paint()..color = warna.withValues(alpha: 0.16));
+    canvas.drawRRect(
+      badan,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..color = warna.withValues(alpha: 0.55),
+    );
+
+    // panel kaca
+    final kaca = RRect.fromRectAndRadius(
+      Rect.fromLTWH(w * 0.26, h * 0.10, w * 0.34, h * 0.70),
+      Radius.circular(w * 0.05),
+    );
+    canvas.drawRRect(kaca, Paint()..color = warna.withValues(alpha: 0.10));
+
+    // kipas
+    for (final y in [0.24, 0.46, 0.66]) {
+      canvas.drawCircle(
+        Offset(w * 0.43, h * y),
+        w * 0.075,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.6
+          ..color = warna,
+      );
+    }
+
+    // lampu daya + strip
+    canvas.drawCircle(
+      Offset(w * 0.70, h * 0.10),
+      w * 0.035,
+      Paint()..color = warna,
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(w * 0.64, h * 0.18, w * 0.10, h * 0.52),
+        Radius.circular(w * 0.05),
+      ),
+      Paint()..color = warna.withValues(alpha: 0.25),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _MenaraPc old) => old.warna != warna;
 }
 
 class _SheetBundle extends StatelessWidget {

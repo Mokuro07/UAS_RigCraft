@@ -17,77 +17,77 @@ import 'package:rigcraft/theme/app_theme.dart';
 
 /// Katalog kecil yang cukup untuk menelusuri alur pemilihan.
 List<PcComponent> _katalog() => [
-      const PcComponent(
-        type: ComponentType.casing,
-        id: 'cs-atx',
-        nama: 'Casing ATX',
-        harga: 900000,
-        supportedFormFactors: 'ATX,Micro-ATX,Mini-ITX',
-        maxGpuLengthMm: 360,
-        maxCoolerHeightMm: 170,
-      ),
-      const PcComponent(
-        type: ComponentType.cpu,
-        id: 'cpu-a',
-        nama: 'Prosesor A',
-        harga: 3000000,
-        socketType: 'AM5',
-        coreCount: 6,
-        baseTdpWatt: 65,
-        peakTdpWatt: 88,
-      ),
-      const PcComponent(
-        type: ComponentType.motherboard,
-        id: 'mb-a',
-        nama: 'Papan A',
-        harga: 2500000,
-        socketType: 'AM5',
-        formFactor: 'ATX',
-        ramType: 'DDR5',
-        maxRamSpeed: 6000,
-      ),
-      const PcComponent(
-        type: ComponentType.gpu,
-        id: 'gpu-a',
-        nama: 'Kartu A',
-        harga: 5000000,
-        lengthMm: 300,
-        tdpWatt: 200,
-      ),
-      const PcComponent(
-        type: ComponentType.cooler,
-        id: 'cl-a',
-        nama: 'Pendingin A',
-        harga: 500000,
-        coolerType: 'Udara',
-        heightMm: 150,
-        maxTdpWatt: 200,
-      ),
-      const PcComponent(
-        type: ComponentType.ram,
-        id: 'ram-a',
-        nama: 'Memori A',
-        harga: 1200000,
-        ramType: 'DDR5',
-        capacityGb: 32,
-        speedMhz: 6000,
-      ),
-      const PcComponent(
-        type: ComponentType.storage,
-        id: 'st-a',
-        nama: 'Penyimpanan A',
-        harga: 800000,
-        capacityGb: 1000,
-        storageInterface: 'NVMe',
-      ),
-      const PcComponent(
-        type: ComponentType.psu,
-        id: 'psu-a',
-        nama: 'PSU A',
-        harga: 900000,
-        wattage: 750,
-      ),
-    ];
+  const PcComponent(
+    type: ComponentType.casing,
+    id: 'cs-atx',
+    nama: 'Casing ATX',
+    harga: 900000,
+    supportedFormFactors: 'ATX,Micro-ATX,Mini-ITX',
+    maxGpuLengthMm: 360,
+    maxCoolerHeightMm: 170,
+  ),
+  const PcComponent(
+    type: ComponentType.cpu,
+    id: 'cpu-a',
+    nama: 'Prosesor A',
+    harga: 3000000,
+    socketType: 'AM5',
+    coreCount: 6,
+    baseTdpWatt: 65,
+    peakTdpWatt: 88,
+  ),
+  const PcComponent(
+    type: ComponentType.motherboard,
+    id: 'mb-a',
+    nama: 'Papan A',
+    harga: 2500000,
+    socketType: 'AM5',
+    formFactor: 'ATX',
+    ramType: 'DDR5',
+    maxRamSpeed: 6000,
+  ),
+  const PcComponent(
+    type: ComponentType.gpu,
+    id: 'gpu-a',
+    nama: 'Kartu A',
+    harga: 5000000,
+    lengthMm: 300,
+    tdpWatt: 200,
+  ),
+  const PcComponent(
+    type: ComponentType.cooler,
+    id: 'cl-a',
+    nama: 'Pendingin A',
+    harga: 500000,
+    coolerType: 'Udara',
+    heightMm: 150,
+    maxTdpWatt: 200,
+  ),
+  const PcComponent(
+    type: ComponentType.ram,
+    id: 'ram-a',
+    nama: 'Memori A',
+    harga: 1200000,
+    ramType: 'DDR5',
+    capacityGb: 32,
+    speedMhz: 6000,
+  ),
+  const PcComponent(
+    type: ComponentType.storage,
+    id: 'st-a',
+    nama: 'Penyimpanan A',
+    harga: 800000,
+    capacityGb: 1000,
+    storageInterface: 'NVMe',
+  ),
+  const PcComponent(
+    type: ComponentType.psu,
+    id: 'psu-a',
+    nama: 'PSU A',
+    harga: 900000,
+    wattage: 750,
+  ),
+];
 
 Widget _bungkus({
   required Widget anak,
@@ -95,8 +95,8 @@ Widget _bungkus({
   ConfiguratorProvider? prov,
   AuthProvider? auth,
 }) {
-  final r = repo ??
-      ComponentRepository(awal: _katalog(), pakaiPenyimpanan: false);
+  final r =
+      repo ?? ComponentRepository(awal: _katalog(), pakaiPenyimpanan: false);
   return MultiProvider(
     providers: [
       ChangeNotifierProvider<AuthProvider>.value(value: auth ?? AuthProvider()),
@@ -132,7 +132,11 @@ void main() {
       p.pilih(_ambil(r, 'cs-atx'));
 
       expect(p.config.casing, isNotNull);
-      expect(p.langkah, 0, reason: 'langkah hanya berpindah lewat tombol Lanjut');
+      expect(
+        p.langkah,
+        0,
+        reason: 'langkah hanya berpindah lewat tombol Lanjut',
+      );
       expect(p.notifikasi, contains('Tekan Lanjut'));
     });
 
@@ -172,7 +176,10 @@ void main() {
   group('Urutan langkah', () {
     test('PSU selalu langkah terakhir di kedua mode', () {
       final p = ConfiguratorProvider(
-        repository: ComponentRepository(awal: _katalog(), pakaiPenyimpanan: false),
+        repository: ComponentRepository(
+          awal: _katalog(),
+          pakaiPenyimpanan: false,
+        ),
       );
       expect(p.langkahAktif.last, ComponentType.psu, reason: 'Mode Estetika');
 
@@ -185,7 +192,10 @@ void main() {
 
     test('casing tepat sebelum PSU pada Mode Kebutuhan', () {
       final p = ConfiguratorProvider(
-        repository: ComponentRepository(awal: _katalog(), pakaiPenyimpanan: false),
+        repository: ComponentRepository(
+          awal: _katalog(),
+          pakaiPenyimpanan: false,
+        ),
       )..gantiMode(BuildMode.cpuFirst);
       final urutan = p.langkahAktif;
       expect(urutan[urutan.length - 2], ComponentType.casing);
@@ -205,25 +215,30 @@ void main() {
   });
 
   group('Halaman PSU', () {
-    testWidgets('menampilkan tombol menuju halaman yang belum diisi',
-        (tester) async {
+    testWidgets('menampilkan tombol menuju halaman yang belum diisi', (
+      tester,
+    ) async {
       await layarTinggi(tester);
       final r = ComponentRepository(awal: _katalog(), pakaiPenyimpanan: false);
       final p = ConfiguratorProvider(repository: r)
         ..keLangkah(p0(r).length - 1);
 
       await tester.pumpWidget(
-          _bungkus(anak: const PenyusunScreen(), repo: r, prov: p));
+        _bungkus(anak: const PenyusunScreen(), repo: r, prov: p),
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('PSU BELUM BISA DIPILIH'), findsOneWidget);
       expect(find.text('Kembali ke langkah pertama'), findsOneWidget);
-      expect(find.textContaining('Kembali ke halaman yang belum diisi'),
-          findsOneWidget);
+      expect(
+        find.textContaining('Kembali ke halaman yang belum diisi'),
+        findsOneWidget,
+      );
     });
 
-    testWidgets('tombol tersebut melompat ke langkah kosong pertama',
-        (tester) async {
+    testWidgets('tombol tersebut melompat ke langkah kosong pertama', (
+      tester,
+    ) async {
       await layarTinggi(tester);
       final r = ComponentRepository(awal: _katalog(), pakaiPenyimpanan: false);
       final p = ConfiguratorProvider(repository: r);
@@ -231,10 +246,13 @@ void main() {
       p.keLangkah(p0(r).length - 1);
 
       await tester.pumpWidget(
-          _bungkus(anak: const PenyusunScreen(), repo: r, prov: p));
+        _bungkus(anak: const PenyusunScreen(), repo: r, prov: p),
+      );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.textContaining('Kembali ke halaman yang belum diisi'));
+      await tester.tap(
+        find.textContaining('Kembali ke halaman yang belum diisi'),
+      );
       await tester.pumpAndSettle();
 
       expect(p.langkah, 1);
@@ -258,43 +276,45 @@ void main() {
       },
     );
 
-    testWidgets('kartu jelajah menampilkan status stok, bukan tulisan estimasi',
-        (tester) async {
-      await layarTinggi(tester);
-      final r = ComponentRepository(awal: [ram], pakaiPenyimpanan: false);
-      await tester.pumpWidget(_bungkus(
-        anak: Scaffold(
-          body: Consumer<ConfiguratorProvider>(
-            builder: (ctx, prov, _) => DaftarKomponen(
-              tipe: ComponentType.ram,
-              modeJelajah: true,
+    testWidgets(
+      'kartu jelajah menampilkan status stok, bukan tulisan estimasi',
+      (tester) async {
+        await layarTinggi(tester);
+        final r = ComponentRepository(awal: [ram], pakaiPenyimpanan: false);
+        await tester.pumpWidget(
+          _bungkus(
+            anak: Scaffold(
+              body: Consumer<ConfiguratorProvider>(
+                builder: (ctx, prov, _) =>
+                    DaftarKomponen(tipe: ComponentType.ram, modeJelajah: true),
+              ),
             ),
+            repo: r,
           ),
-        ),
-        repo: r,
-      ));
-      await tester.pumpAndSettle();
+        );
+        await tester.pumpAndSettle();
 
-      expect(find.text('Habis'), findsOneWidget);
-      expect(find.text('estimasi'), findsNothing);
-      expect(find.text('harga toko'), findsNothing);
-      expect(find.text('Detail spesifikasi'), findsOneWidget);
-    });
+        expect(find.text('Habis'), findsOneWidget);
+        expect(find.text('estimasi'), findsNothing);
+        expect(find.text('harga toko'), findsNothing);
+        expect(find.text('Detail spesifikasi'), findsOneWidget);
+      },
+    );
 
     testWidgets('sheet detail menampilkan spesifikasi lengkap', (tester) async {
       await layarTinggi(tester);
       final r = ComponentRepository(awal: [ram], pakaiPenyimpanan: false);
-      await tester.pumpWidget(_bungkus(
-        anak: Scaffold(
-          body: Consumer<ConfiguratorProvider>(
-            builder: (ctx, prov, _) => DaftarKomponen(
-              tipe: ComponentType.ram,
-              modeJelajah: true,
+      await tester.pumpWidget(
+        _bungkus(
+          anak: Scaffold(
+            body: Consumer<ConfiguratorProvider>(
+              builder: (ctx, prov, _) =>
+                  DaftarKomponen(tipe: ComponentType.ram, modeJelajah: true),
             ),
           ),
+          repo: r,
         ),
-        repo: r,
-      ));
+      );
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Detail spesifikasi'));
@@ -308,8 +328,9 @@ void main() {
   });
 
   group('Pembatasan guest', () {
-    testWidgets('layar masuk tidak lagi menyediakan tombol guest',
-        (tester) async {
+    testWidgets('layar masuk tidak lagi menyediakan tombol guest', (
+      tester,
+    ) async {
       await tester.pumpWidget(_bungkus(anak: const MasukScreen()));
       await tester.pumpAndSettle();
       expect(find.text('Masuk sebagai Guest'), findsNothing);
@@ -326,8 +347,9 @@ void main() {
       expect(nav.item.map((e) => e.label), ['Beranda', 'Profil']);
     });
 
-    testWidgets('guest yang menekan Mulai rakit dipulangkan ke layar masuk',
-        (tester) async {
+    testWidgets('guest yang menekan Mulai rakit dipulangkan ke layar masuk', (
+      tester,
+    ) async {
       await layarTinggi(tester);
       final auth = AuthProvider()..masukTamu();
       await tester.pumpWidget(_bungkus(anak: const Kerangka(), auth: auth));
@@ -338,14 +360,23 @@ void main() {
 
       expect(auth.sudahMasuk, isFalse, reason: 'sesi guest ditutup');
       expect(auth.pesanGalat, contains('Masuk dulu'));
-      expect(find.text('Masuk'), findsWidgets, reason: 'kembali ke layar masuk');
+      expect(
+        find.text('Masuk'),
+        findsWidgets,
+        reason: 'kembali ke layar masuk',
+      );
     });
 
     testWidgets('pengguna biasa tetap bisa membuka perakitan', (tester) async {
       await layarTinggi(tester);
       final auth = AuthProvider()..masukTamu();
       // Naikkan peran menjadi pengguna biasa lewat jalur resmi.
-      await auth.daftar(nama: 'Seva', pengguna: 'seva', sandi: 'rahasia1', ulangiSandi: 'rahasia1');
+      await auth.daftar(
+        nama: 'Seva',
+        pengguna: 'seva',
+        sandi: 'rahasia1',
+        ulangiSandi: 'rahasia1',
+      );
       auth.masuk('seva', 'rahasia1');
 
       await tester.pumpWidget(_bungkus(anak: const Kerangka(), auth: auth));

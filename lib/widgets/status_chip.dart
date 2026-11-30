@@ -14,6 +14,8 @@ class StatusChip extends StatelessWidget {
     required this.status,
     this.judul,
     this.padat = true,
+    this.warna,
+    this.latar,
   });
 
   final CompatStatus status;
@@ -23,6 +25,10 @@ class StatusChip extends StatelessWidget {
 
   /// Padat = latar warna penuh; soft = latar tipis (di dalam kartu putih).
   final bool padat;
+
+  /// Menimpa warna bawaan status (mis. putih saat chip berada di atas gradien).
+  final Color? warna;
+  final Color? latar;
 
   ({Color warna, Color latar, IconData ikon, String label}) get _gaya =>
       switch (status) {
@@ -55,8 +61,9 @@ class StatusChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final g = _gaya;
-    final teks = padat ? Colors.white : g.warna;
-    final back = padat ? g.warna : g.latar;
+    final w = warna ?? g.warna;
+    final teks = padat ? Colors.white : w;
+    final back = padat ? w : (latar ?? g.latar);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
       decoration: BoxDecoration(

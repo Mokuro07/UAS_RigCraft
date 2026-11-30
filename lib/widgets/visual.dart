@@ -28,6 +28,9 @@ class GambarKomponen extends StatelessWidget {
     this.ukuran = RgSize.photoPlate,
     this.radius = RgRadius.sm,
     this.padding = 4,
+    this.latar,
+    this.fit = BoxFit.contain,
+    this.garis,
   });
 
   final PcComponent komponen;
@@ -35,13 +38,20 @@ class GambarKomponen extends StatelessWidget {
   final double radius;
   final double padding;
 
+  /// Latar pelat; null = paper (putih). Set ke surfaceRaised bila foto
+  /// berlatar putih menempel pada kartu putih supaya tetap terbaca sebagai
+  /// ubin.
+  final Color? latar;
+
+  /// contain (bawaan) atau cover untuk thumbnail kecil.
+  final BoxFit fit;
+
+  /// Garis tepi tipis; null = tanpa garis.
+  final Color? garis;
+
   Widget _dariBerkas(String? jalur) => jalur == null
       ? _pengganti()
-      : Image.asset(
-          jalur,
-          fit: BoxFit.contain,
-          errorBuilder: (_, _, _) => _pengganti(),
-        );
+      : Image.asset(jalur, fit: fit, errorBuilder: (_, _, _) => _pengganti());
 
   @override
   Widget build(BuildContext context) {
@@ -52,8 +62,9 @@ class GambarKomponen extends StatelessWidget {
       height: ukuran,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: RgColors.paper,
+          color: latar ?? RgColors.paper,
           borderRadius: BorderRadius.circular(radius),
+          border: garis == null ? null : Border.all(color: garis!),
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(radius),
@@ -62,7 +73,7 @@ class GambarKomponen extends StatelessWidget {
             child: alamat != null && alamat.isNotEmpty
                 ? Image.network(
                     alamat,
-                    fit: BoxFit.contain,
+                    fit: fit,
                     errorBuilder: (_, _, _) => _dariBerkas(jalur),
                     loadingBuilder: (_, anak, progres) =>
                         progres == null ? anak : _pengganti(),
