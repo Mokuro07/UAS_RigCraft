@@ -14,6 +14,7 @@ import 'package:rigcraft/screens/admin/admin_form_komponen_screen.dart';
 import 'package:rigcraft/screens/admin/admin_komponen_screen.dart';
 import 'package:rigcraft/screens/kerangka.dart';
 import 'package:rigcraft/theme/app_theme.dart';
+import 'package:rigcraft/widgets/floating_nav_bar.dart';
 import 'package:rigcraft/widgets/visual.dart';
 
 /// Katalog kecil yang pasti, supaya pengujian tidak bergantung berkas aset.
@@ -158,8 +159,11 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Beranda'), findsOneWidget);
-      expect(find.text('Rakit'), findsOneWidget);
-      expect(find.text('Siap Pakai'), findsOneWidget);
+      // Nav melayang hanya memberi label pada tab aktif; daftar tab diperiksa
+      // dari data nav-nya.
+      final nav = tester.widget<FloatingNavBar>(find.byType(FloatingNavBar));
+      expect(nav.item.map((e) => e.label),
+          ['Beranda', 'Rakit', 'Siap Pakai', 'Profil']);
     });
 
     testWidgets('layar masuk tidak menampilkan kredensial apa pun',
@@ -179,9 +183,9 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('ADMIN'), findsOneWidget);
-      expect(find.text('Ringkasan'), findsWidgets);
-      expect(find.text('Komponen'), findsWidgets);
-      expect(find.text('Bundle'), findsWidgets);
+      final nav = tester.widget<FloatingNavBar>(find.byType(FloatingNavBar));
+      expect(nav.item.map((e) => e.label),
+          containsAll(['Ringkasan', 'Komponen', 'Bundle', 'Profil']));
     });
 
     testWidgets('tamu tidak melihat menu admin', (tester) async {
@@ -191,9 +195,8 @@ void main() {
 
       // Guest hanya mendapat dua tab: Beranda dan Profil.
       expect(find.text('Beranda'), findsOneWidget);
-      expect(find.text('Profil'), findsOneWidget);
-      expect(find.text('Rakit'), findsNothing);
-      expect(find.text('Siap Pakai'), findsNothing);
+      final nav = tester.widget<FloatingNavBar>(find.byType(FloatingNavBar));
+      expect(nav.item.map((e) => e.label), ['Beranda', 'Profil']);
       expect(find.text('Ringkasan'), findsNothing);
     });
   });

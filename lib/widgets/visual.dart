@@ -7,15 +7,15 @@ import '../utils/currency_formatter.dart';
 
 /// Ikon pengganti bila berkas gambar komponen tidak ditemukan.
 IconData ikonTipe(ComponentType t) => switch (t) {
-      ComponentType.casing => Icons.inventory_2_outlined,
-      ComponentType.cpu => Icons.memory,
-      ComponentType.motherboard => Icons.developer_board_outlined,
-      ComponentType.gpu => Icons.videogame_asset_outlined,
-      ComponentType.cooler => Icons.ac_unit,
-      ComponentType.ram => Icons.memory_outlined,
-      ComponentType.storage => Icons.storage,
-      ComponentType.psu => Icons.bolt_outlined,
-    };
+  ComponentType.casing => Icons.inventory_2_outlined,
+  ComponentType.cpu => Icons.memory,
+  ComponentType.motherboard => Icons.developer_board_outlined,
+  ComponentType.gpu => Icons.videogame_asset_outlined,
+  ComponentType.cooler => Icons.ac_unit,
+  ComponentType.ram => Icons.memory_outlined,
+  ComponentType.storage => Icons.storage,
+  ComponentType.psu => Icons.bolt_outlined,
+};
 
 /// Foto komponen di atas pelat kertas.
 ///
@@ -75,37 +75,37 @@ class GambarKomponen extends StatelessWidget {
   }
 
   Widget _pengganti() => Center(
-        child: Icon(
-          ikonTipe(komponen.type),
-          size: ukuran * 0.4,
-          color: RgColors.textDisabled,
-        ),
-      );
+    child: Icon(
+      ikonTipe(komponen.type),
+      size: ukuran * 0.4,
+      color: RgColors.textSecondary,
+    ),
+  );
 }
 
 /// Warna dan ikon untuk satu status kecocokan.
 ({Color warna, IconData ikon, String label}) _gayaStatus(CompatStatus s) =>
     switch (s) {
       CompatStatus.kompatibel => (
-          warna: RgColors.success,
-          ikon: Icons.check,
-          label: 'Cocok'
-        ),
+        warna: RgColors.success,
+        ikon: Icons.check,
+        label: 'Cocok',
+      ),
       CompatStatus.terpilih => (
-          warna: RgColors.accent,
-          ikon: Icons.radio_button_checked,
-          label: 'Dipilih'
-        ),
+        warna: RgColors.accent,
+        ikon: Icons.radio_button_checked,
+        label: 'Dipilih',
+      ),
       CompatStatus.peringatan => (
-          warna: RgColors.warning,
-          ikon: Icons.warning_amber,
-          label: 'Perhatian'
-        ),
+        warna: RgColors.warning,
+        ikon: Icons.warning_amber,
+        label: 'Perhatian',
+      ),
       CompatStatus.tidakKompatibel => (
-          warna: RgColors.danger,
-          ikon: Icons.close,
-          label: 'Tidak cocok'
-        ),
+        warna: RgColors.danger,
+        ikon: Icons.close,
+        label: 'Tidak cocok',
+      ),
     };
 
 /// Status ringkas di dalam kartu: ikon + teks, tanpa latar.
@@ -193,11 +193,7 @@ class StripStatus extends StatelessWidget {
 
 /// Meter kebutuhan daya: rel + teks angka mono.
 class MeterDaya extends StatelessWidget {
-  const MeterDaya({
-    super.key,
-    required this.dipakai,
-    required this.kapasitas,
-  });
+  const MeterDaya({super.key, required this.dipakai, required this.kapasitas});
 
   final int dipakai;
   final int kapasitas;
@@ -282,7 +278,7 @@ class LabelDetail extends StatelessWidget {
             decorationColor: RgColors.accent,
           ),
         ),
-        const Icon(Icons.chevron_right, size: 14, color: RgColors.accent),
+        Icon(Icons.chevron_right, size: 14, color: RgColors.accent),
       ],
     );
   }
@@ -317,7 +313,8 @@ class KartuKomponen extends StatelessWidget {
     return Semantics(
       button: true,
       selected: terpilih,
-      label: '${komponen.nama}, ${Fmt.rupiah(komponen.harga)}, '
+      label:
+          '${komponen.nama}, ${Fmt.rupiah(komponen.harga)}, '
           '${_gayaStatus(status.status).label}',
       child: Material(
         color: terpilih ? RgColors.surfaceRaised : RgColors.surface,
@@ -361,7 +358,7 @@ class KartuKomponen extends StatelessWidget {
                               ),
                             ),
                             if (terpilih)
-                              const Padding(
+                              Padding(
                                 padding: EdgeInsets.only(left: 6),
                                 child: Icon(
                                   Icons.radio_button_checked,
@@ -391,18 +388,23 @@ class KartuKomponen extends StatelessWidget {
                                 status.status != CompatStatus.kompatibel)
                               InkWell(
                                 onTap: onKetukStatus,
-                                borderRadius:
-                                    BorderRadius.circular(RgRadius.xs),
+                                borderRadius: BorderRadius.circular(
+                                  RgRadius.xs,
+                                ),
                                 child: Padding(
                                   padding: const EdgeInsets.symmetric(
-                                      horizontal: 2, vertical: 2),
+                                    horizontal: 2,
+                                    vertical: 2,
+                                  ),
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       StatusInline(status: status.status),
-                                      const Icon(Icons.info_outline,
-                                          size: 12,
-                                          color: RgColors.textSecondary),
+                                      Icon(
+                                        Icons.info_outline,
+                                        size: 12,
+                                        color: RgColors.textSecondary,
+                                      ),
                                     ],
                                   ),
                                 ),
@@ -450,7 +452,10 @@ class JudulBagian extends StatelessWidget {
       child: Row(
         children: [
           if (nomor != null) ...[
-            Text(nomor!, style: RgType.overline.copyWith(color: RgColors.accent)),
+            Text(
+              nomor!,
+              style: RgType.overline.copyWith(color: RgColors.accent),
+            ),
             const SizedBox(width: 6),
             Text('—', style: RgType.overline),
             const SizedBox(width: 6),
@@ -496,10 +501,7 @@ class KeadaanKosong extends StatelessWidget {
             ),
             const SizedBox(height: RgSpace.s2),
             Text(pesan, style: RgType.caption, textAlign: TextAlign.center),
-            if (aksi != null) ...[
-              const SizedBox(height: RgSpace.s4),
-              aksi!,
-            ],
+            if (aksi != null) ...[const SizedBox(height: RgSpace.s4), aksi!],
           ],
         ),
       ),
@@ -535,43 +537,46 @@ class KartuStatistik extends StatelessWidget {
         decoration: BoxDecoration(
           border: sorot == null
               ? null
-              : Border(left: BorderSide(color: sorot!, width: RgSize.statusBarEdge)),
+              : Border(
+                  left: BorderSide(color: sorot!, width: RgSize.statusBarEdge),
+                ),
         ),
         child: Padding(
-              padding: const EdgeInsets.all(RgSpace.s4),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisSize: MainAxisSize.min,
+          padding: const EdgeInsets.all(RgSpace.s4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      if (sorot != null) ...[
-                        Icon(Icons.warning_amber, size: 14, color: sorot),
-                        const SizedBox(width: 4),
-                      ],
-                      Flexible(
-                        child: Text(
-                          label.toUpperCase(),
-                          style: RgType.overline,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                    ],
+                  if (sorot != null) ...[
+                    Icon(Icons.warning_amber, size: 14, color: sorot),
+                    const SizedBox(width: 4),
+                  ],
+                  Flexible(
+                    child: Text(
+                      label.toUpperCase(),
+                      style: RgType.overline,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                    ),
                   ),
-                  const SizedBox(height: RgSpace.s2),
-                  Text(nilai,
-                      style: RgType.numericLg, textAlign: TextAlign.center),
-                  const SizedBox(height: 2),
-                  Text(keterangan,
-                      style: RgType.caption,
-                      maxLines: 2,
-                      textAlign: TextAlign.center),
                 ],
               ),
-            ),
+              const SizedBox(height: RgSpace.s2),
+              Text(nilai, style: RgType.numericLg, textAlign: TextAlign.center),
+              const SizedBox(height: 2),
+              Text(
+                keterangan,
+                style: RgType.caption,
+                maxLines: 2,
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -605,7 +610,9 @@ class KotakPesan extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: Container(
         decoration: BoxDecoration(
-          border: Border(left: BorderSide(color: warna, width: RgSize.statusBarEdge)),
+          border: Border(
+            left: BorderSide(color: warna, width: RgSize.statusBarEdge),
+          ),
         ),
         child: Padding(
           padding: const EdgeInsets.all(RgSpace.s3),
@@ -706,7 +713,6 @@ class ChipSaring extends StatelessWidget {
   }
 }
 
-
 /// Baris label dan nilai dengan titik penuntun, seperti daftar isi manual.
 /// Baris label-nilai dua kolom. Label memakai lebar tetap supaya seluruh nilai
 /// mulai pada posisi x yang sama; nilai yang panjang turun ke baris baru di
@@ -739,11 +745,7 @@ class BarisSpesifikasi extends StatelessWidget {
           ),
           const SizedBox(width: RgSpace.s3),
           Expanded(
-            child: Text(
-              nilai,
-              style: RgType.body,
-              textAlign: TextAlign.left,
-            ),
+            child: Text(nilai, style: RgType.body, textAlign: TextAlign.left),
           ),
         ],
       ),

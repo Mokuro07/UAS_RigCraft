@@ -30,21 +30,21 @@ class Akun {
   final Peran peran;
 
   Map<String, dynamic> toJson() => {
-        'nama': nama,
-        'pengguna': pengguna,
-        'sandi': sandi,
-        'peran': peran.name,
-      };
+    'nama': nama,
+    'pengguna': pengguna,
+    'sandi': sandi,
+    'peran': peran.name,
+  };
 
   factory Akun.fromJson(Map<String, dynamic> j) => Akun(
-        nama: j['nama'] as String? ?? '',
-        pengguna: j['pengguna'] as String? ?? '',
-        sandi: j['sandi'] as String? ?? '',
-        peran: Peran.values.firstWhere(
-          (e) => e.name == j['peran'],
-          orElse: () => Peran.user,
-        ),
-      );
+    nama: j['nama'] as String? ?? '',
+    pengguna: j['pengguna'] as String? ?? '',
+    sandi: j['sandi'] as String? ?? '',
+    peran: Peran.values.firstWhere(
+      (e) => e.name == j['peran'],
+      orElse: () => Peran.user,
+    ),
+  );
 }
 
 /// Status sesi masuk dan daftar akun lokal.
@@ -154,7 +154,10 @@ class AuthProvider extends ChangeNotifier {
     if (sandi != ulangiSandi) return 'Kata sandi dan ulangannya tidak sama.';
     if (_cari(p) != null) return 'Nama pengguna sudah dipakai.';
 
-    _akun = [..._akun, Akun(nama: n, pengguna: p, sandi: sandi, peran: Peran.user)];
+    _akun = [
+      ..._akun,
+      Akun(nama: n, pengguna: p, sandi: sandi, peran: Peran.user),
+    ];
     _pesanGalat = null;
     notifyListeners();
     await _simpan();
@@ -180,7 +183,8 @@ class AuthProvider extends ChangeNotifier {
     _nama = '';
     _pengguna = '';
     _aktif = false;
-    _pesanGalat = 'Masuk dulu untuk $yangDiminta. Akun guest hanya bisa melihat '
+    _pesanGalat =
+        'Masuk dulu untuk $yangDiminta. Akun guest hanya bisa melihat '
         'beranda dan profil.';
     notifyListeners();
   }

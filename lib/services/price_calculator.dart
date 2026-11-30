@@ -5,8 +5,10 @@ class PriceCalculator {
   const PriceCalculator();
 
   /// total_harga = jumlah harga seluruh komponen terpilih.
-  int totalHarga(BuildConfig config) => config.semuaKomponen
-      .fold<int>(0, (jumlah, komponen) => jumlah + komponen.harga);
+  int totalHarga(BuildConfig config) => config.semuaKomponen.fold<int>(
+    0,
+    (jumlah, komponen) => jumlah + komponen.harga,
+  );
 
   bool melebihiAnggaran(BuildConfig config) {
     final int? budget = config.budget;

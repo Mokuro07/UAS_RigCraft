@@ -49,7 +49,9 @@ class _DaftarKomponenState extends State<DaftarKomponen> {
     final semua = prov.kandidatTerfilter(widget.tipe);
     final hasil = _kueri.isEmpty
         ? semua
-        : semua.where((k) => k.teksCari.contains(_kueri.toLowerCase())).toList();
+        : semua
+              .where((k) => k.teksCari.contains(_kueri.toLowerCase()))
+              .toList();
     final merek = prov.merekTersedia(widget.tipe);
     final faset = prov.fasetTersedia(widget.tipe);
 
@@ -58,7 +60,11 @@ class _DaftarKomponenState extends State<DaftarKomponen> {
         if (widget.header != null) widget.header!,
         Padding(
           padding: const EdgeInsets.fromLTRB(
-              RgSpace.s4, RgSpace.s3, RgSpace.s4, 0),
+            RgSpace.s4,
+            RgSpace.s3,
+            RgSpace.s4,
+            0,
+          ),
           child: _KotakCari(
             controller: _cari,
             onUbah: (v) => setState(() => _kueri = v),
@@ -82,13 +88,15 @@ class _DaftarKomponenState extends State<DaftarKomponen> {
                   ChipSaring(
                     label: m,
                     aktif: prov.merekAktif == m,
-                    onTap: () => prov.aturMerek(prov.merekAktif == m ? null : m),
+                    onTap: () =>
+                        prov.aturMerek(prov.merekAktif == m ? null : m),
                   ),
               ],
               if (merek.length > 1 && faset.length > 1) const _PemisahChip(),
               if (faset.length > 1) ...[
                 ChipSaring(
-                  label: 'Semua ${ConfiguratorProvider.labelFaset(widget.tipe).toLowerCase()}',
+                  label:
+                      'Semua ${ConfiguratorProvider.labelFaset(widget.tipe).toLowerCase()}',
                   aktif: prov.fasetAktif == null,
                   aktifTerang: true,
                   onTap: () => prov.aturFaset(null),
@@ -97,7 +105,8 @@ class _DaftarKomponenState extends State<DaftarKomponen> {
                   ChipSaring(
                     label: f,
                     aktif: prov.fasetAktif == f,
-                    onTap: () => prov.aturFaset(prov.fasetAktif == f ? null : f),
+                    onTap: () =>
+                        prov.aturFaset(prov.fasetAktif == f ? null : f),
                   ),
               ],
             ],
@@ -116,14 +125,19 @@ class _DaftarKomponenState extends State<DaftarKomponen> {
                 ChipSaring(
                   label: u.label,
                   aktif: prov.urutan == u,
+                  aktifTerang: true,
                   onTap: () => prov.aturUrutan(u),
                 ),
           ],
         ),
 
         Padding(
-          padding:
-              const EdgeInsets.fromLTRB(RgSpace.s4, RgSpace.s2, RgSpace.s4, 0),
+          padding: const EdgeInsets.fromLTRB(
+            RgSpace.s4,
+            RgSpace.s2,
+            RgSpace.s4,
+            0,
+          ),
           child: Align(
             alignment: Alignment.centerLeft,
             child: Text(
@@ -163,7 +177,8 @@ class _DaftarKomponenState extends State<DaftarKomponen> {
                     widget.paddingBawah,
                   ),
                   itemCount: hasil.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: RgSpace.s3),
+                  separatorBuilder: (_, _) =>
+                      const SizedBox(height: RgSpace.s3),
                   itemBuilder: (ctx, i) {
                     final k = hasil[i];
                     if (widget.modeJelajah) {
@@ -187,10 +202,10 @@ class _DaftarKomponenState extends State<DaftarKomponen> {
                       onKetukStatus: status.alasan.isEmpty
                           ? null
                           : () => tampilkanAlasan(
-                                ctx,
-                                komponen: k,
-                                alasan: status.alasan,
-                              ),
+                              ctx,
+                              komponen: k,
+                              alasan: status.alasan,
+                            ),
                     );
                   },
                 ),
@@ -236,7 +251,10 @@ class _BarisChip extends StatelessWidget {
       height: 44,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: RgSpace.s4, vertical: 4),
+        padding: const EdgeInsets.symmetric(
+          horizontal: RgSpace.s4,
+          vertical: 4,
+        ),
         itemCount: children.length,
         separatorBuilder: (_, _) => const SizedBox(width: RgSpace.s2),
         itemBuilder: (_, i) => children[i],
@@ -266,7 +284,9 @@ class _KartuJelajah extends StatelessWidget {
           borderRadius: BorderRadius.circular(RgRadius.sm),
           splashColor: RgColors.ripple,
           child: Container(
-            constraints: const BoxConstraints(minHeight: RgSize.componentCardMin),
+            constraints: const BoxConstraints(
+              minHeight: RgSize.componentCardMin,
+            ),
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(RgRadius.sm),
@@ -337,7 +357,7 @@ class _SheetRincian extends StatelessWidget {
         (
           'Kelas performa',
           '${komponen.tierGaming} dari 10'
-              '${komponen.tierPersen == null ? '' : ' (${komponen.tierPersen!.toStringAsFixed(0)}% dari tercepat)'}'
+              '${komponen.tierPersen == null ? '' : ' (${komponen.tierPersen!.toStringAsFixed(0)}% dari tercepat)'}',
         ),
       if (komponen.skorSingle != null)
         ('Cinebench R23 single', '${komponen.skorSingle}'),
@@ -349,13 +369,13 @@ class _SheetRincian extends StatelessWidget {
       ('Ketersediaan', komponen.ketersediaan),
       (
         'Sumber harga',
-        komponen.hargaSumber == 'toko' ? 'Harga toko' : 'Estimasi katalog'
+        komponen.hargaSumber == 'toko' ? 'Harga toko' : 'Estimasi katalog',
       ),
     ];
 
     return Container(
       constraints: BoxConstraints(maxHeight: tinggi * 0.8),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: RgColors.surfaceRaised,
         borderRadius: BorderRadius.vertical(top: Radius.circular(RgRadius.md)),
         border: Border(top: BorderSide(color: RgColors.border)),
@@ -397,7 +417,7 @@ class _SheetRincian extends StatelessWidget {
             ),
             Container(
               padding: const EdgeInsets.all(RgSpace.s4),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 border: Border(top: BorderSide(color: RgColors.border)),
               ),
               child: SizedBox(
@@ -437,8 +457,11 @@ class _KotakCariState extends State<_KotakCari> {
       decoration: InputDecoration(
         isDense: true,
         hintText: 'Cari komponen, mis. RTX 4060',
-        prefixIcon: const Icon(Icons.search,
-            size: RgSize.iconMd, color: RgColors.textSecondary),
+        prefixIcon: Icon(
+          Icons.search,
+          size: RgSize.iconMd,
+          color: RgColors.textSecondary,
+        ),
         suffixIcon: widget.controller.text.isEmpty
             ? null
             : IconButton(

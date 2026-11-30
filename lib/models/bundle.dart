@@ -39,30 +39,29 @@ class Bundle {
     String? deskripsi,
     String? kategori,
     List<String>? komponenIds,
-  }) =>
-      Bundle(
-        id: id,
-        nama: nama ?? this.nama,
-        deskripsi: deskripsi ?? this.deskripsi,
-        kategori: kategori ?? this.kategori,
-        komponenIds: komponenIds ?? this.komponenIds,
-      );
+  }) => Bundle(
+    id: id,
+    nama: nama ?? this.nama,
+    deskripsi: deskripsi ?? this.deskripsi,
+    kategori: kategori ?? this.kategori,
+    komponenIds: komponenIds ?? this.komponenIds,
+  );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'nama': nama,
-        'deskripsi': deskripsi,
-        'kategori': kategori,
-        'komponenIds': komponenIds,
-      };
+    'id': id,
+    'nama': nama,
+    'deskripsi': deskripsi,
+    'kategori': kategori,
+    'komponenIds': komponenIds,
+  };
 
   factory Bundle.fromJson(Map<String, dynamic> j) => Bundle(
-        id: j['id'] as String,
-        nama: j['nama'] as String? ?? '',
-        deskripsi: j['deskripsi'] as String? ?? '',
-        kategori: j['kategori'] as String? ?? 'Umum',
-        komponenIds: (j['komponenIds'] as List? ?? const [])
-            .map((e) => e.toString())
-            .toList(),
-      );
+    id: j['id'] as String,
+    nama: j['nama'] as String? ?? '',
+    deskripsi: j['deskripsi'] as String? ?? '',
+    kategori: j['kategori'] as String? ?? 'Umum',
+    komponenIds: (j['komponenIds'] as List? ?? const [])
+        .map((e) => e.toString())
+        .toList(),
+  );
 }

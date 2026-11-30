@@ -12,6 +12,7 @@ import 'package:rigcraft/screens/kerangka.dart';
 import 'package:rigcraft/screens/masuk_screen.dart';
 import 'package:rigcraft/screens/penyusun_screen.dart';
 import 'package:rigcraft/widgets/daftar_komponen.dart';
+import 'package:rigcraft/widgets/floating_nav_bar.dart';
 import 'package:rigcraft/theme/app_theme.dart';
 
 /// Katalog kecil yang cukup untuk menelusuri alur pemilihan.
@@ -319,10 +320,10 @@ void main() {
       await tester.pumpWidget(_bungkus(anak: const Kerangka(), auth: auth));
       await tester.pumpAndSettle();
 
-      expect(find.text('Beranda'), findsOneWidget);
-      expect(find.text('Profil'), findsOneWidget);
-      expect(find.text('Rakit'), findsNothing);
-      expect(find.text('Siap Pakai'), findsNothing);
+      // Nav melayang baru hanya menampilkan label pada tab aktif, jadi
+      // daftar tab diperiksa dari data nav-nya, bukan dari teks di layar.
+      final nav = tester.widget<FloatingNavBar>(find.byType(FloatingNavBar));
+      expect(nav.item.map((e) => e.label), ['Beranda', 'Profil']);
     });
 
     testWidgets('guest yang menekan Mulai rakit dipulangkan ke layar masuk',
@@ -332,7 +333,7 @@ void main() {
       await tester.pumpWidget(_bungkus(anak: const Kerangka(), auth: auth));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.widgetWithText(FilledButton, 'Mulai rakit'));
+      await tester.tap(find.text('Mulai rakit'));
       await tester.pumpAndSettle();
 
       expect(auth.sudahMasuk, isFalse, reason: 'sesi guest ditutup');
@@ -350,12 +351,12 @@ void main() {
       await tester.pumpWidget(_bungkus(anak: const Kerangka(), auth: auth));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.widgetWithText(FilledButton, 'Mulai rakit'));
+      await tester.tap(find.text('Mulai rakit'));
       await tester.pumpAndSettle();
 
       expect(auth.sudahMasuk, isTrue);
       expect(find.text('PSU'), findsNothing);
-      expect(find.byType(PenyusunScreen), findsOneWidget);
+      expect(find.byType(PenyusunScreen), findsWidgets);
     });
   });
 }

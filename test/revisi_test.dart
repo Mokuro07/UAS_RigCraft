@@ -149,15 +149,14 @@ void main() {
       expect(find.text('MULAI'), findsNothing);
       expect(find.text('KATEGORI'), findsNothing);
 
-      // Blok rakitan tersimpan dipertahankan dengan judul di tengah.
+      // Blok rakitan tersimpan dipertahankan; judul bagian sekarang rata kiri
+      // mengikuti design system baru (SectionHeader), bukan rata tengah.
       final judul = find.text('Rakitan Yang Tersimpan');
       expect(judul, findsOneWidget);
       final kotak = tester.getRect(judul);
       final layar = tester.getRect(find.byType(BerandaScreen));
-      final tengahJudul = kotak.center.dx;
-      final tengahLayar = layar.center.dx;
-      expect((tengahJudul - tengahLayar).abs(), lessThan(2),
-          reason: 'judul harus berada di tengah layar');
+      expect(kotak.left - layar.left, lessThan(40),
+          reason: 'judul menempel gutter kiri layar');
 
       expect(find.text('Lihat selengkapnya'), findsOneWidget);
       expect(find.byIcon(Icons.search), findsOneWidget);

@@ -37,9 +37,9 @@ class _MasukScreenState extends State<MasukScreen> {
   }
 
   Future<void> _bukaDaftar() async {
-    final pengguna = await Navigator.of(context).push<String>(
-      MaterialPageRoute(builder: (_) => const DaftarScreen()),
-    );
+    final pengguna = await Navigator.of(
+      context,
+    ).push<String>(MaterialPageRoute(builder: (_) => const DaftarScreen()));
     if (pengguna != null && mounted) {
       _nama.text = pengguna;
       _sandi.clear();
@@ -70,15 +70,20 @@ class _MasukScreenState extends State<MasukScreen> {
                             color: RgColors.accent,
                             borderRadius: BorderRadius.circular(RgRadius.sm),
                           ),
-                          child: const Icon(Icons.grid_view_rounded,
-                              color: RgColors.onAccent, size: 22),
+                          child: Icon(
+                            Icons.grid_view_rounded,
+                            color: RgColors.onAccent,
+                            size: 22,
+                          ),
                         ),
                         const SizedBox(width: RgSpace.s3),
-                        Text('RIGCRAFT',
-                            style: RgType.overline.copyWith(
-                              color: RgColors.textPrimary,
-                              letterSpacing: 2,
-                            )),
+                        Text(
+                          'RIGCRAFT',
+                          style: RgType.overline.copyWith(
+                            color: RgColors.textPrimary,
+                            letterSpacing: 2,
+                          ),
+                        ),
                       ],
                     ),
                     const SizedBox(height: RgSpace.s6),
@@ -96,9 +101,12 @@ class _MasukScreenState extends State<MasukScreen> {
                       textInputAction: TextInputAction.next,
                       autocorrect: false,
                       enableSuggestions: false,
-                      decoration: const InputDecoration(hintText: 'Nama pengguna'),
-                      validator: (v) =>
-                          (v == null || v.trim().isEmpty) ? 'Wajib diisi.' : null,
+                      decoration: const InputDecoration(
+                        hintText: 'Nama pengguna',
+                      ),
+                      validator: (v) => (v == null || v.trim().isEmpty)
+                          ? 'Wajib diisi.'
+                          : null,
                     ),
                     const SizedBox(height: RgSpace.s4),
                     Text('Kata sandi', style: RgType.label),
@@ -111,8 +119,9 @@ class _MasukScreenState extends State<MasukScreen> {
                       decoration: InputDecoration(
                         hintText: '••••••',
                         suffixIcon: IconButton(
-                          tooltip:
-                              _lihatSandi ? 'Sembunyikan sandi' : 'Lihat sandi',
+                          tooltip: _lihatSandi
+                              ? 'Sembunyikan sandi'
+                              : 'Lihat sandi',
                           icon: Icon(
                             _lihatSandi
                                 ? Icons.visibility_off_outlined

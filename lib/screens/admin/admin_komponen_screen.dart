@@ -111,7 +111,12 @@ class _AdminKomponenScreenState extends State<AdminKomponenScreen> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(RgSpace.s4, 0, RgSpace.s4, RgSpace.s2),
+            padding: const EdgeInsets.fromLTRB(
+              RgSpace.s4,
+              0,
+              RgSpace.s4,
+              RgSpace.s2,
+            ),
             child: Align(
               alignment: Alignment.centerLeft,
               child: Text('${hasil.length} komponen', style: RgType.caption),
@@ -204,9 +209,9 @@ class _AdminKomponenScreenState extends State<AdminKomponenScreen> {
     if (ya != true) return;
     await repo.hapusKomponen(k.id);
     if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('«${k.nama}» dihapus.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('«${k.nama}» dihapus.')));
     }
   }
 }
@@ -266,8 +271,11 @@ class _Baris extends StatelessWidget {
           ),
           IconButton(
             tooltip: 'Hapus ${komponen.nama}',
-            icon: const Icon(Icons.delete_outline,
-                size: RgSize.iconMd, color: RgColors.danger),
+            icon: Icon(
+              Icons.delete_outline,
+              size: RgSize.iconMd,
+              color: RgColors.danger,
+            ),
             onPressed: onHapus,
           ),
           const SizedBox(width: 4),
@@ -276,5 +284,3 @@ class _Baris extends StatelessWidget {
     );
   }
 }
-
-

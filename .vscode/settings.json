@@ -16,5 +16,6 @@
   },
   "dart.analysisExcludedFolders": [
     "build"
-  ]
+  ],
+  "cmake.sourceDirectory": "D:/Coding/TestApp/UAS_RigCraft/windows"
 }

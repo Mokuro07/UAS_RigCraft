@@ -25,7 +25,9 @@ class AdminBundleScreen extends StatelessWidget {
             tooltip: 'Tambah bundle',
             icon: const Icon(Icons.add),
             onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const AdminBundleBuilderScreen()),
+              MaterialPageRoute(
+                builder: (_) => const AdminBundleBuilderScreen(),
+              ),
             ),
           ),
           const SizedBox(width: 4),
@@ -35,7 +37,8 @@ class AdminBundleScreen extends StatelessWidget {
           ? KeadaanKosong(
               ikon: Icons.layers_outlined,
               judul: 'Belum ada bundle',
-              pesan: 'Bundle adalah rakitan siap pakai yang tampil ke pengguna.',
+              pesan:
+                  'Bundle adalah rakitan siap pakai yang tampil ke pengguna.',
               aksi: FilledButton(
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute(
@@ -85,7 +88,10 @@ class AdminBundleScreen extends StatelessWidget {
                       ),
                       IconButton(
                         tooltip: 'Ubah bundle ${b.nama}',
-                        icon: const Icon(Icons.edit_outlined, size: RgSize.iconMd),
+                        icon: const Icon(
+                          Icons.edit_outlined,
+                          size: RgSize.iconMd,
+                        ),
                         onPressed: () => Navigator.of(context).push(
                           MaterialPageRoute(
                             builder: (_) => AdminBundleBuilderScreen(awal: b),
@@ -94,8 +100,11 @@ class AdminBundleScreen extends StatelessWidget {
                       ),
                       IconButton(
                         tooltip: 'Hapus bundle ${b.nama}',
-                        icon: const Icon(Icons.delete_outline,
-                            size: RgSize.iconMd, color: RgColors.danger),
+                        icon: Icon(
+                          Icons.delete_outline,
+                          size: RgSize.iconMd,
+                          color: RgColors.danger,
+                        ),
                         onPressed: () => _hapus(context, repo, b),
                       ),
                       const SizedBox(width: 4),
@@ -138,9 +147,9 @@ class AdminBundleScreen extends StatelessWidget {
     if (ya != true) return;
     await repo.hapusBundle(b.id);
     if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('«${b.nama}» dihapus.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('«${b.nama}» dihapus.')));
     }
   }
 }

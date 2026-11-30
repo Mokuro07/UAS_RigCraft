@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../models/build_config.dart';
 import '../models/pc_component.dart';
 import '../providers/configurator_provider.dart';
+import '../theme/app_radius.dart';
 import '../theme/design_tokens.dart';
 import '../utils/currency_formatter.dart';
 import '../widgets/daftar_komponen.dart';
@@ -46,7 +47,12 @@ class PenyusunScreen extends StatelessWidget {
       ),
       body: Column(
         children: [
-          _KepalaLangkah(prov: prov, tipe: tipe, langkah: langkah, total: total),
+          _KepalaLangkah(
+            prov: prov,
+            tipe: tipe,
+            langkah: langkah,
+            total: total,
+          ),
           const Divider(height: 1),
           Expanded(
             child: psuTerkunci
@@ -90,8 +96,7 @@ class PenyusunScreen extends StatelessWidget {
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Bersihkan',
-                style: TextStyle(color: RgColors.danger)),
+            child: Text('Bersihkan', style: TextStyle(color: RgColors.danger)),
           ),
         ],
       ),
@@ -99,7 +104,6 @@ class PenyusunScreen extends StatelessWidget {
     if (ya == true) prov.bersihkan();
   }
 }
-
 
 /// Keadaan ketika langkah catu daya belum boleh diisi.
 class _PsuTerkunci extends StatelessWidget {
@@ -124,12 +128,14 @@ class _PsuTerkunci extends StatelessWidget {
         KeadaanKosong(
           ikon: Icons.bolt_outlined,
           judul: 'PSU belum bisa dipilih',
-          pesan: 'Lengkapi ${belum.join(', ')} lebih dulu. Kebutuhan daya baru '
+          pesan:
+              'Lengkapi ${belum.join(', ')} lebih dulu. Kebutuhan daya baru '
               'bisa dihitung setelah komponen lain terpasang.',
         ),
         const SizedBox(height: RgSpace.s4),
         KotakPesan(
-          pesan: 'Rekomendasi memakai cadangan daya 20-35 persen dari daya '
+          pesan:
+              'Rekomendasi memakai cadangan daya 20-35 persen dari daya '
               'terpakai, supaya catu daya tidak bekerja mendekati batas.',
         ),
         const SizedBox(height: RgSpace.s4),
@@ -198,16 +204,18 @@ class _KepalaLangkah extends StatelessWidget {
             children: [
               for (var i = 0; i < total; i++)
                 Expanded(
-                  child: Container(
-                    height: 4,
-                    margin: EdgeInsets.only(right: i == total - 1 ? 0 : 3),
+                  child: AnimatedContainer(
+                    duration: RgDur.base,
+                    curve: Curves.easeOutCubic,
+                    height: 7,
+                    margin: EdgeInsets.only(right: i == total - 1 ? 0 : 4),
                     decoration: BoxDecoration(
                       color: i < langkah
                           ? RgColors.accent
                           : (i == langkah
-                              ? RgColors.accent.withValues(alpha: 0.45)
-                              : RgColors.surfaceRaised),
-                      borderRadius: BorderRadius.circular(2),
+                                ? RgColors.brand
+                                : RgColors.surfaceRaised),
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
                     ),
                   ),
                 ),
@@ -223,10 +231,35 @@ class _KepalaLangkah extends StatelessWidget {
               const Spacer(),
               if (prov.config.budget != null)
                 InkWell(
+                  borderRadius: BorderRadius.circular(AppRadius.pill),
                   onTap: () => _aturAnggaran(context, prov),
-                  child: Text(
-                    'Anggaran ${Fmt.rupiahRingkas(prov.config.budget!)}',
-                    style: RgType.micro.copyWith(color: RgColors.accent),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: RgColors.brandSoft,
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.savings_rounded,
+                          size: 13,
+                          color: RgColors.brandDeep,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          'Anggaran ${Fmt.rupiahRingkas(prov.config.budget!)}',
+                          style: RgType.micro.copyWith(
+                            color: RgColors.brandDeep,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
             ],
@@ -240,33 +273,33 @@ class _KepalaLangkah extends StatelessWidget {
     final c = prov.config;
     return switch (tipe) {
       ComponentType.motherboard => [
-          if (c.cpu?.socketType != null) 'Socket ${c.cpu!.socketType}',
-          if (c.cpu?.ramType != null) c.cpu!.ramType!,
-          if (c.casing != null) 'Muat ${c.casing!.formFactors.join('/')}',
-        ],
+        if (c.cpu?.socketType != null) 'Socket ${c.cpu!.socketType}',
+        if (c.cpu?.ramType != null) c.cpu!.ramType!,
+        if (c.casing != null) 'Muat ${c.casing!.formFactors.join('/')}',
+      ],
       ComponentType.ram => [
-          if (c.motherboard?.ramType != null) c.motherboard!.ramType!,
-          if (c.motherboard?.ramSlots != null) '${c.motherboard!.ramSlots} slot',
-        ],
+        if (c.motherboard?.ramType != null) c.motherboard!.ramType!,
+        if (c.motherboard?.ramSlots != null) '${c.motherboard!.ramSlots} slot',
+      ],
       ComponentType.cooler => [
-          if (c.cpu?.peakTdpWatt != null) 'TDP ${c.cpu!.peakTdpWatt} W',
-          if (c.casing?.maxCoolerHeightMm != null)
-            'Tinggi maks ${c.casing!.maxCoolerHeightMm} mm',
-        ],
+        if (c.cpu?.peakTdpWatt != null) 'TDP ${c.cpu!.peakTdpWatt} W',
+        if (c.casing?.maxCoolerHeightMm != null)
+          'Tinggi maks ${c.casing!.maxCoolerHeightMm} mm',
+      ],
       ComponentType.gpu => [
-          if (c.casing?.maxGpuLengthMm != null)
-            'Panjang maks ${c.casing!.maxGpuLengthMm} mm',
-        ],
+        if (c.casing?.maxGpuLengthMm != null)
+          'Panjang maks ${c.casing!.maxGpuLengthMm} mm',
+      ],
       ComponentType.casing => [
-          if (c.motherboard?.formFactor != null)
-            'Papan ${c.motherboard!.formFactor}',
-          if (c.gpu?.lengthMm != null) 'GPU ${c.gpu!.lengthMm} mm',
-          if (c.cooler?.heightMm != null) 'Cooler ${c.cooler!.heightMm} mm',
-        ],
+        if (c.motherboard?.formFactor != null)
+          'Papan ${c.motherboard!.formFactor}',
+        if (c.gpu?.lengthMm != null) 'GPU ${c.gpu!.lengthMm} mm',
+        if (c.cooler?.heightMm != null) 'Cooler ${c.cooler!.heightMm} mm',
+      ],
       ComponentType.psu => [
-          'Terpakai ${prov.totalDaya} W',
-          'Butuh ${prov.rekomendasiPsu} W',
-        ],
+        'Terpakai ${prov.totalDaya} W',
+        'Butuh ${prov.rekomendasiPsu} W',
+      ],
       _ => const [],
     };
   }
@@ -281,25 +314,30 @@ class _ChipMode extends StatelessWidget {
     final estetika = prov.config.mode == BuildMode.casingFirst;
     return InkWell(
       borderRadius: BorderRadius.circular(RgRadius.xs),
-      onTap: () => prov.gantiMode(
-        estetika ? BuildMode.cpuFirst : BuildMode.casingFirst,
-      ),
+      onTap: () =>
+          prov.gantiMode(estetika ? BuildMode.cpuFirst : BuildMode.casingFirst),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(RgRadius.xs),
-          border: Border.all(color: RgColors.borderStrong),
+          color: RgColors.accentTint,
+          borderRadius: BorderRadius.circular(AppRadius.pill),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              estetika ? Icons.palette_outlined : Icons.tune,
+              estetika ? Icons.palette_rounded : Icons.tune_rounded,
               size: 14,
-              color: RgColors.textSecondary,
+              color: RgColors.accent,
             ),
             const SizedBox(width: 5),
-            Text(estetika ? 'Estetika' : 'Kebutuhan', style: RgType.micro),
+            Text(
+              estetika ? 'Estetika' : 'Kebutuhan',
+              style: RgType.micro.copyWith(
+                color: RgColors.accent,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
           ],
         ),
       ),
@@ -326,9 +364,17 @@ class _BarBawah extends StatelessWidget {
         RgSpace.s4,
         RgSpace.s3 + bawah,
       ),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: RgColors.surface,
-        border: Border(top: BorderSide(color: RgColors.border)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
+        boxShadow: [
+          BoxShadow(
+            color: Color(0x141E3A8A),
+            offset: Offset(0, -8),
+            blurRadius: 24,
+            spreadRadius: -4,
+          ),
+        ],
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -340,15 +386,28 @@ class _BarBawah extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text('TOTAL', style: RgType.overline),
+                    Text('Total rakitan', style: RgType.overline),
                     const SizedBox(height: 2),
                     Text(Fmt.rupiah(prov.totalHarga), style: RgType.numericLg),
                   ],
                 ),
               ),
-              Text(
-                '${prov.langkah + 1}/${prov.langkahAktif.length}',
-                style: RgType.numeric.copyWith(color: RgColors.textSecondary),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
+                decoration: BoxDecoration(
+                  color: RgColors.accentTint,
+                  borderRadius: BorderRadius.circular(AppRadius.pill),
+                ),
+                child: Text(
+                  '${prov.langkah + 1}/${prov.langkahAktif.length}',
+                  style: RgType.numeric.copyWith(
+                    fontSize: 13,
+                    color: RgColors.accent,
+                  ),
+                ),
               ),
             ],
           ),
@@ -391,9 +450,9 @@ class _BarBawah extends StatelessWidget {
 
   void _lanjut(BuildContext context, bool terakhir) {
     if (terakhir) {
-      Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => const RingkasanScreen()),
-      );
+      Navigator.of(
+        context,
+      ).push(MaterialPageRoute(builder: (_) => const RingkasanScreen()));
     } else {
       prov.maju();
     }

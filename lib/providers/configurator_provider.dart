@@ -57,10 +57,10 @@ class ConfiguratorProvider extends ChangeNotifier {
     if (!simpanOtomatis || _memuat) return;
     try {
       final sp = await SharedPreferences.getInstance();
-      await sp.setString(kunciRakitan(_akun), jsonEncode({
-        'langkah': _langkah,
-        'config': _config.toJson(),
-      }));
+      await sp.setString(
+        kunciRakitan(_akun),
+        jsonEncode({'langkah': _langkah, 'config': _config.toJson()}),
+      );
     } catch (e) {
       debugPrint('Rakitan gagal disimpan: $e');
     }
@@ -141,7 +141,8 @@ class ConfiguratorProvider extends ChangeNotifier {
 
   // ------------------------------------------------------------ turunan
   List<ComponentType> get langkahAktif => _config.langkah;
-  ComponentType get tipeSaatIni => langkahAktif[_langkah.clamp(0, langkahAktif.length - 1)];
+  ComponentType get tipeSaatIni =>
+      langkahAktif[_langkah.clamp(0, langkahAktif.length - 1)];
 
   int get totalHarga => harga.totalHarga(_config);
   int get totalDaya => engine.dayaTotal(cpu: _config.cpu, gpu: _config.gpu);
@@ -174,37 +175,37 @@ class ConfiguratorProvider extends ChangeNotifier {
   /// Merek yang benar-benar ada pada satu jenis komponen.
   /// Kunci faset untuk tiap jenis: yang membedakan bentuk atau platform.
   static String? kunciFaset(ComponentType t) => switch (t) {
-        ComponentType.casing => 'formFactors',
-        ComponentType.motherboard => 'formFactor',
-        ComponentType.ram => 'ramType',
-        ComponentType.storage => 'storageInterface',
-        ComponentType.psu => 'psuFormFactor',
-        ComponentType.cooler => 'coolerType',
-        ComponentType.cpu => 'socketType',
-        ComponentType.gpu => null,
-      };
+    ComponentType.casing => 'formFactors',
+    ComponentType.motherboard => 'formFactor',
+    ComponentType.ram => 'ramType',
+    ComponentType.storage => 'storageInterface',
+    ComponentType.psu => 'psuFormFactor',
+    ComponentType.cooler => 'coolerType',
+    ComponentType.cpu => 'socketType',
+    ComponentType.gpu => null,
+  };
 
   static String labelFaset(ComponentType t) => switch (t) {
-        ComponentType.casing => 'Ukuran',
-        ComponentType.motherboard => 'Form factor',
-        ComponentType.ram => 'Tipe memori',
-        ComponentType.storage => 'Antarmuka',
-        ComponentType.psu => 'Ukuran',
-        ComponentType.cooler => 'Jenis',
-        ComponentType.cpu => 'Socket',
-        ComponentType.gpu => 'Ukuran',
-      };
+    ComponentType.casing => 'Ukuran',
+    ComponentType.motherboard => 'Form factor',
+    ComponentType.ram => 'Tipe memori',
+    ComponentType.storage => 'Antarmuka',
+    ComponentType.psu => 'Ukuran',
+    ComponentType.cooler => 'Jenis',
+    ComponentType.cpu => 'Socket',
+    ComponentType.gpu => 'Ukuran',
+  };
 
   static List<String> nilaiFaset(PcComponent k) => switch (k.type) {
-        ComponentType.casing => k.formFactors,
-        ComponentType.motherboard => [?k.formFactor],
-        ComponentType.ram => [?k.ramType],
-        ComponentType.storage => [?k.storageInterface],
-        ComponentType.psu => [?k.psuFormFactor],
-        ComponentType.cooler => [?k.coolerType],
-        ComponentType.cpu => [?k.socketType],
-        ComponentType.gpu => const [],
-      };
+    ComponentType.casing => k.formFactors,
+    ComponentType.motherboard => [?k.formFactor],
+    ComponentType.ram => [?k.ramType],
+    ComponentType.storage => [?k.storageInterface],
+    ComponentType.psu => [?k.psuFormFactor],
+    ComponentType.cooler => [?k.coolerType],
+    ComponentType.cpu => [?k.socketType],
+    ComponentType.gpu => const [],
+  };
 
   String? get fasetAktif => _faset;
   String? _faset;
@@ -246,10 +247,10 @@ class ConfiguratorProvider extends ChangeNotifier {
     }).toList();
 
     int peringkat(PcComponent k) => switch (status(k).status) {
-          CompatStatus.kompatibel || CompatStatus.terpilih => 0,
-          CompatStatus.peringatan => 1,
-          CompatStatus.tidakKompatibel => 2,
-        };
+      CompatStatus.kompatibel || CompatStatus.terpilih => 0,
+      CompatStatus.peringatan => 1,
+      CompatStatus.tidakKompatibel => 2,
+    };
 
     switch (_urutan) {
       case UrutanKomponen.semua:
@@ -298,7 +299,9 @@ class ConfiguratorProvider extends ChangeNotifier {
     var hasil = CompatStatus.kompatibel;
     for (final k in _config.semuaKomponen) {
       final s = engine.periksa(k, _config).status;
-      if (s == CompatStatus.tidakKompatibel) return CompatStatus.tidakKompatibel;
+      if (s == CompatStatus.tidakKompatibel) {
+        return CompatStatus.tidakKompatibel;
+      }
       if (s == CompatStatus.peringatan) hasil = CompatStatus.peringatan;
     }
     return hasil;
@@ -310,9 +313,12 @@ class ConfiguratorProvider extends ChangeNotifier {
     final jumlah = _config.semuaKomponen.length;
     final s = statusKeseluruhan;
     return switch (s) {
-      CompatStatus.kompatibel => '$jumlah dari $jumlah komponen lolos pemeriksaan',
-      CompatStatus.peringatan => '$jumlah komponen, ada catatan daya atau termal',
-      CompatStatus.tidakKompatibel => '$jumlah komponen, ada yang tidak dapat dipasang',
+      CompatStatus.kompatibel =>
+        '$jumlah dari $jumlah komponen lolos pemeriksaan',
+      CompatStatus.peringatan =>
+        '$jumlah komponen, ada catatan daya atau termal',
+      CompatStatus.tidakKompatibel =>
+        '$jumlah komponen, ada yang tidak dapat dipasang',
       CompatStatus.terpilih => '$jumlah komponen siap',
     };
   }
@@ -320,12 +326,12 @@ class ConfiguratorProvider extends ChangeNotifier {
   /// Rincian daya yang menempel pada catu daya, termasuk periferal di luar
   /// komponen inti: monitor, keyboard, mouse, dan kipas casing.
   List<(String, int)> get rincianDaya => [
-        ('Prosesor', _config.cpu?.peakTdpWatt ?? 0),
-        ('Kartu grafis', _config.gpu?.tdpWatt ?? 0),
-        ('Motherboard, memori, penyimpanan, kipas', ConstraintEngine.dayaDasarWatt),
-        if (_config.periferalWatt > 0)
-          ('Monitor, keyboard, mouse', _config.periferalWatt),
-      ];
+    ('Prosesor', _config.cpu?.peakTdpWatt ?? 0),
+    ('Kartu grafis', _config.gpu?.tdpWatt ?? 0),
+    ('Motherboard, memori, penyimpanan, kipas', ConstraintEngine.dayaDasarWatt),
+    if (_config.periferalWatt > 0)
+      ('Monitor, keyboard, mouse', _config.periferalWatt),
+  ];
 
   /// Total daya seluruh sistem, termasuk periferal.
   int get dayaSistem =>
@@ -355,7 +361,8 @@ class ConfiguratorProvider extends ChangeNotifier {
     _config = _config.copyWith(mode: mode);
     _langkah = 0;
     _faset = null;
-    _notifikasi = 'Mode diubah ke ${mode.label}. Langkah pemilihan disusun ulang.';
+    _notifikasi =
+        'Mode diubah ke ${mode.label}. Langkah pemilihan disusun ulang.';
     notifyListeners();
   }
 
@@ -450,8 +457,8 @@ class ConfiguratorProvider extends ChangeNotifier {
   /// Aturan 7: validasi ulang komponen hilir setelah komponen hulu berubah.
   /// Mengembalikan true bila ada slot hilir yang direset.
   bool _jalankanAutoReset() {
-    final List<({ComponentType slot, String pesan})> reset =
-        engine.resolusiKonflik(_config);
+    final List<({ComponentType slot, String pesan})> reset = engine
+        .resolusiKonflik(_config);
     if (reset.isEmpty) return false;
     var kerja = _config;
     for (final r in reset) {
@@ -480,8 +487,11 @@ class ConfiguratorProvider extends ChangeNotifier {
   void maju() => keLangkah(_langkah + 1);
 
   void bersihkan() {
-    _config = BuildConfig(mode: _config.mode, kategoriId: _config.kategoriId,
-        budget: _config.budget);
+    _config = BuildConfig(
+      mode: _config.mode,
+      kategoriId: _config.kategoriId,
+      budget: _config.budget,
+    );
     _langkah = 0;
     _notifikasi = 'Pilihan dikosongkan.';
     notifyListeners();
@@ -500,14 +510,16 @@ class ConfiguratorProvider extends ChangeNotifier {
       notifyListeners();
       return false;
     }
-    repo.simpan(SavedBuild(
-      nama: nama,
-      config: _config,
-      totalHarga: totalHarga,
-      totalDayaWatt: totalDaya,
-      rekomendasiPsuWatt: rekomendasiPsu,
-      dibuatPada: DateTime.now(),
-    ));
+    repo.simpan(
+      SavedBuild(
+        nama: nama,
+        config: _config,
+        totalHarga: totalHarga,
+        totalDayaWatt: totalDaya,
+        rekomendasiPsuWatt: rekomendasiPsu,
+        dibuatPada: DateTime.now(),
+      ),
+    );
     _notifikasi = 'Rakitan "$nama" tersimpan.';
     notifyListeners();
     return true;
