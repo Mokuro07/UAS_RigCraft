@@ -39,11 +39,11 @@ class _DaftarScreenState extends State<DaftarScreen> {
       _galat = null;
     });
     final pesan = await context.read<AuthProvider>().daftar(
-          nama: _nama.text,
-          pengguna: _pengguna.text,
-          sandi: _sandi.text,
-          ulangiSandi: _ulangi.text,
-        );
+      nama: _nama.text,
+      pengguna: _pengguna.text,
+      sandi: _sandi.text,
+      ulangiSandi: _ulangi.text,
+    );
     if (!mounted) return;
     setState(() => _memproses = false);
     if (pesan != null) {
@@ -93,8 +93,9 @@ class _DaftarScreenState extends State<DaftarScreen> {
                       textInputAction: TextInputAction.next,
                       textCapitalization: TextCapitalization.words,
                       decoration: const InputDecoration(hintText: 'Nama kamu'),
-                      validator: (v) =>
-                          (v == null || v.trim().isEmpty) ? 'Wajib diisi.' : null,
+                      validator: (v) => (v == null || v.trim().isEmpty)
+                          ? 'Wajib diisi.'
+                          : null,
                     ),
                     const SizedBox(height: RgSpace.s4),
                     Text('Nama pengguna', style: RgType.label),
@@ -154,7 +155,9 @@ class _DaftarScreenState extends State<DaftarScreen> {
                       decoration: const InputDecoration(hintText: '••••••'),
                       validator: (v) {
                         if (v == null || v.isEmpty) return 'Wajib diisi.';
-                        if (v != _sandi.text) return 'Tidak sama dengan di atas.';
+                        if (v != _sandi.text) {
+                          return 'Tidak sama dengan di atas.';
+                        }
                         return null;
                       },
                     ),
@@ -162,14 +165,18 @@ class _DaftarScreenState extends State<DaftarScreen> {
                       const SizedBox(height: RgSpace.s3),
                       Row(
                         children: [
-                          const Icon(Icons.error_outline,
-                              size: 16, color: RgColors.danger),
+                          Icon(
+                            Icons.error_outline,
+                            size: 16,
+                            color: RgColors.danger,
+                          ),
                           const SizedBox(width: 6),
                           Expanded(
                             child: Text(
                               _galat!,
-                              style: RgType.caption
-                                  .copyWith(color: RgColors.danger),
+                              style: RgType.caption.copyWith(
+                                color: RgColors.danger,
+                              ),
                             ),
                           ),
                         ],

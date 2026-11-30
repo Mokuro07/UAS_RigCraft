@@ -20,7 +20,8 @@ class AdminFormKomponenScreen extends StatefulWidget {
   final ComponentType? tipeAwal;
 
   @override
-  State<AdminFormKomponenScreen> createState() => _AdminFormKomponenScreenState();
+  State<AdminFormKomponenScreen> createState() =>
+      _AdminFormKomponenScreenState();
 }
 
 class _AdminFormKomponenScreenState extends State<AdminFormKomponenScreen> {
@@ -29,12 +30,13 @@ class _AdminFormKomponenScreenState extends State<AdminFormKomponenScreen> {
   final Map<String, TextEditingController> _ctrl = {};
   Map<String, String> _galat = {};
   bool _kotor = false;
-  late final TextEditingController _foto =
-      TextEditingController(text: widget.awal?.imageUrl ?? '');
+  late final TextEditingController _foto = TextEditingController(
+    text: widget.awal?.imageUrl ?? '',
+  );
 
   /// Baris spesifikasi lengkap: label di kiri, nilai di kanan.
   final List<({TextEditingController label, TextEditingController nilai})>
-      _spes = [];
+  _spes = [];
 
   void _muatSpesifikasi() {
     for (final r in _spes) {
@@ -71,10 +73,10 @@ class _AdminFormKomponenScreenState extends State<AdminFormKomponenScreen> {
   }
 
   Map<String, String> get _spesifikasi => {
-        for (final r in _spes)
-          if (r.label.text.trim().isNotEmpty && r.nilai.text.trim().isNotEmpty)
-            r.label.text.trim(): r.nilai.text.trim(),
-      };
+    for (final r in _spes)
+      if (r.label.text.trim().isNotEmpty && r.nilai.text.trim().isNotEmpty)
+        r.label.text.trim(): r.nilai.text.trim(),
+  };
 
   bool get _ubah => widget.awal != null;
 
@@ -108,9 +110,9 @@ class _AdminFormKomponenScreenState extends State<AdminFormKomponenScreen> {
   }
 
   Map<String, String> get _nilai => {
-        for (final e in _ctrl.entries) e.key: e.value.text,
-        'imageUrl': _foto.text,
-      };
+    for (final e in _ctrl.entries) e.key: e.value.text,
+    'imageUrl': _foto.text,
+  };
 
   Future<void> _gantiTipe(ComponentType t) async {
     if (t == _tipe) return;
@@ -183,7 +185,9 @@ class _AdminFormKomponenScreenState extends State<AdminFormKomponenScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            _ubah ? '«${komponen.nama}» diperbarui.' : '«${komponen.nama}» ditambahkan.',
+            _ubah
+                ? '«${komponen.nama}» diperbarui.'
+                : '«${komponen.nama}» ditambahkan.',
           ),
         ),
       );
@@ -208,8 +212,7 @@ class _AdminFormKomponenScreenState extends State<AdminFormKomponenScreen> {
               ),
               TextButton(
                 onPressed: () => Navigator.of(ctx).pop(true),
-                child: const Text('Buang',
-                    style: TextStyle(color: RgColors.danger)),
+                child: Text('Buang', style: TextStyle(color: RgColors.danger)),
               ),
             ],
           ),
@@ -266,16 +269,25 @@ class _AdminFormKomponenScreenState extends State<AdminFormKomponenScreen> {
               const SizedBox(height: RgSpace.s4),
               Text('UMUM', style: RgType.overline),
               const SizedBox(height: RgSpace.s3),
-              for (final f in fieldUmum) _Field(f: f, ctrl: _ctrl, galat: _galat,
-                  onUbah: () => setState(() => _kotor = true)),
+              for (final f in fieldUmum)
+                _Field(
+                  f: f,
+                  ctrl: _ctrl,
+                  galat: _galat,
+                  onUbah: () => setState(() => _kotor = true),
+                ),
               const SizedBox(height: RgSpace.s5),
               const Divider(height: 1),
               const SizedBox(height: RgSpace.s4),
               Text('TEKNIS', style: RgType.overline),
               const SizedBox(height: RgSpace.s3),
               for (final f in [...fieldPerTipe[_tipe]!, ...fieldEkstra[_tipe]!])
-                _Field(f: f, ctrl: _ctrl, galat: _galat,
-                    onUbah: () => setState(() => _kotor = true)),
+                _Field(
+                  f: f,
+                  ctrl: _ctrl,
+                  galat: _galat,
+                  onUbah: () => setState(() => _kotor = true),
+                ),
               const SizedBox(height: RgSpace.s5),
               const Divider(height: 1),
               const SizedBox(height: RgSpace.s4),
@@ -337,8 +349,9 @@ class _AdminFormKomponenScreenState extends State<AdminFormKomponenScreen> {
                 spacing: RgSpace.s2,
                 runSpacing: RgSpace.s2,
                 children: [
-                  for (final label in labelSpesifikasiStandar[_tipe]!
-                      .where((l) => !_spes.any((r) => r.label.text == l)))
+                  for (final label in labelSpesifikasiStandar[_tipe]!.where(
+                    (l) => !_spes.any((r) => r.label.text == l),
+                  ))
                     ChipSaring(
                       label: label,
                       aktif: false,
@@ -371,13 +384,13 @@ class _AdminFormKomponenScreenState extends State<AdminFormKomponenScreen> {
   Widget _pratinjauFoto() {
     final alamat = _foto.text.trim();
     if (alamat.isEmpty) {
-      return const Icon(Icons.image_outlined, color: RgColors.textSecondary);
+      return Icon(Icons.image_outlined, color: RgColors.textSecondary);
     }
     return Image.network(
       alamat,
       fit: BoxFit.contain,
       errorBuilder: (_, _, _) =>
-          const Icon(Icons.broken_image_outlined, color: RgColors.textSecondary),
+          Icon(Icons.broken_image_outlined, color: RgColors.textSecondary),
     );
   }
 
@@ -449,7 +462,10 @@ class _Field extends StatelessWidget {
         ),
         items: [
           for (final p in f.pilihan)
-            DropdownMenuItem(value: p, child: Text(p, style: RgType.body)),
+            DropdownMenuItem(
+              value: p,
+              child: Text(p, style: RgType.body),
+            ),
         ],
         onChanged: (v) {
           c.text = v ?? '';
@@ -460,8 +476,9 @@ class _Field extends StatelessWidget {
       isian = TextFormField(
         controller: c,
         onChanged: (_) => onUbah(),
-        keyboardType:
-            f.jenis == JenisField.angka ? TextInputType.number : TextInputType.text,
+        keyboardType: f.jenis == JenisField.angka
+            ? TextInputType.number
+            : TextInputType.text,
         inputFormatters: f.jenis == JenisField.angka
             ? [FilteringTextInputFormatter.digitsOnly]
             : null,
@@ -471,13 +488,15 @@ class _Field extends StatelessWidget {
           // prefixText hanya muncul saat fokus/terisi; prefixIcon selalu tampil
           // sehingga mata uang Rupiah terlihat sebelum admin mulai mengetik.
           prefixIcon: f.satuan == 'Rp'
-              ? const Padding(
+              ? Padding(
                   padding: EdgeInsets.only(left: 12, right: 6),
                   child: Text('Rp', style: RgType.numeric),
                 )
               : null,
-          prefixIconConstraints:
-              const BoxConstraints(minWidth: 0, minHeight: 0),
+          prefixIconConstraints: const BoxConstraints(
+            minWidth: 0,
+            minHeight: 0,
+          ),
           suffixText: (f.satuan != null && f.satuan != 'Rp') ? f.satuan : null,
           errorText: pesan,
           helperText: f.bantuan,
@@ -495,7 +514,10 @@ class _Field extends StatelessWidget {
             children: [
               Text(f.label, style: RgType.label),
               if (f.wajib)
-                Text(' *', style: RgType.label.copyWith(color: RgColors.danger)),
+                Text(
+                  ' *',
+                  style: RgType.label.copyWith(color: RgColors.danger),
+                ),
             ],
           ),
           const SizedBox(height: 6),
@@ -505,5 +527,3 @@ class _Field extends StatelessWidget {
     );
   }
 }
-
-

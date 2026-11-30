@@ -46,13 +46,17 @@ void main() {
     });
 
     test('casing ITX menolak papan induk MATX', () {
-      expect(e.periksaFormFactor(c('mb-03'), c('cs-03')).status,
-          CompatStatus.tidakKompatibel);
+      expect(
+        e.periksaFormFactor(c('mb-03'), c('cs-03')).status,
+        CompatStatus.tidakKompatibel,
+      );
     });
 
     test('casing ATX menerima MATX', () {
-      expect(e.periksaFormFactor(c('mb-03'), c('cs-01')).status,
-          CompatStatus.kompatibel);
+      expect(
+        e.periksaFormFactor(c('mb-03'), c('cs-01')).status,
+        CompatStatus.kompatibel,
+      );
     });
   });
 
@@ -64,13 +68,20 @@ void main() {
     });
 
     test('305 mm lolos dengan ruang sisa 17 mm', () {
-      expect(e.periksaPanjangGpu(c('gpu-01'), c('cs-01')).status,
-          CompatStatus.kompatibel);
+      expect(
+        e.periksaPanjangGpu(c('gpu-01'), c('cs-01')).status,
+        CompatStatus.kompatibel,
+      );
     });
 
     test('ruang sisa di bawah ambang 15 mm menghasilkan peringatan', () {
       const gpu = PcComponent(
-          type: ComponentType.gpu, id: 'uji', nama: 'Uji', harga: 0, lengthMm: 312);
+        type: ComponentType.gpu,
+        id: 'uji',
+        nama: 'Uji',
+        harga: 0,
+        lengthMm: 312,
+      );
       final r = e.periksaPanjangGpu(gpu, c('cs-01'));
       expect(r.status, CompatStatus.peringatan);
       expect(r.alasanUtama!.pesan, 'Ruang tinggal 10 mm');
@@ -85,15 +96,21 @@ void main() {
     });
 
     test('soket AM5 diterima papan induk AM5', () {
-      expect(e.periksaSoket(c('mb-01'), c('cpu-01')).status,
-          CompatStatus.kompatibel);
+      expect(
+        e.periksaSoket(c('mb-01'), c('cpu-01')).status,
+        CompatStatus.kompatibel,
+      );
     });
 
     test('memori DDR4 tersaring dari papan induk DDR5', () {
-      expect(e.periksaTipeRam(c('ram-03'), c('mb-01')).status,
-          CompatStatus.tidakKompatibel);
-      expect(e.periksaTipeRam(c('ram-01'), c('mb-01')).status,
-          CompatStatus.kompatibel);
+      expect(
+        e.periksaTipeRam(c('ram-03'), c('mb-01')).status,
+        CompatStatus.tidakKompatibel,
+      );
+      expect(
+        e.periksaTipeRam(c('ram-01'), c('mb-01')).status,
+        CompatStatus.kompatibel,
+      );
     });
   });
 
@@ -115,34 +132,56 @@ void main() {
       // 291 W agar tidak berperingatan, sehingga pendingin 300 W dinyatakan
       // kompatibel dan kasus peringatan diuji memakai TDP 265 W.
       const cpu265 = PcComponent(
-          type: ComponentType.cpu, id: 'uji', nama: 'Uji 265 W', harga: 0,
-          socketType: 'AM5', peakTdpWatt: 265);
+        type: ComponentType.cpu,
+        id: 'uji',
+        nama: 'Uji 265 W',
+        harga: 0,
+        socketType: 'AM5',
+        peakTdpWatt: 265,
+      );
       final r = e.periksaTermal(c('cl-03'), cpu265);
-      expect(r.status, CompatStatus.peringatan, reason: '300/265 = 1,13 < 1,15');
+      expect(
+        r.status,
+        CompatStatus.peringatan,
+        reason: '300/265 = 1,13 < 1,15',
+      );
       expect(r.alasanUtama!.fatal, isFalse);
     });
 
     test('pendingin 300 W untuk TDP 170 W dinyatakan kompatibel', () {
-      expect(e.periksaTermal(c('cl-03'), c('cpu-03')).status,
-          CompatStatus.kompatibel);
+      expect(
+        e.periksaTermal(c('cl-03'), c('cpu-03')).status,
+        CompatStatus.kompatibel,
+      );
     });
 
-    test('radiator 360 mm ditolak casing yang hanya mendukung 120 dan 240 mm', () {
-      final r = e.periksaDimensiCooler(c('cl-03'), c('cs-03'));
-      expect(r.status, CompatStatus.tidakKompatibel);
-      expect(r.alasanUtama!.pesan, 'Radiator tidak didukung');
-    });
+    test(
+      'radiator 360 mm ditolak casing yang hanya mendukung 120 dan 240 mm',
+      () {
+        final r = e.periksaDimensiCooler(c('cl-03'), c('cs-03'));
+        expect(r.status, CompatStatus.tidakKompatibel);
+        expect(r.alasanUtama!.pesan, 'Radiator tidak didukung');
+      },
+    );
 
     test('pendingin udara setinggi 155 mm lolos pada batas 155 mm', () {
-      expect(e.periksaDimensiCooler(c('cl-01'), c('cs-03')).status,
-          CompatStatus.kompatibel);
+      expect(
+        e.periksaDimensiCooler(c('cl-01'), c('cs-03')).status,
+        CompatStatus.kompatibel,
+      );
     });
 
     test('casing tanpa braket menolak pendingin cairan', () {
       const tanpaBraket = PcComponent(
-          type: ComponentType.casing, id: 'uji', nama: 'Uji', harga: 0,
-          supportedFormFactors: 'ATX', maxGpuLengthMm: 300,
-          maxCoolerHeightMm: 160, psuFormFactor: 'ATX');
+        type: ComponentType.casing,
+        id: 'uji',
+        nama: 'Uji',
+        harga: 0,
+        supportedFormFactors: 'ATX',
+        maxGpuLengthMm: 300,
+        maxCoolerHeightMm: 160,
+        psuFormFactor: 'ATX',
+      );
       final r = e.periksaDimensiCooler(c('cl-03'), tanpaBraket);
       expect(r.status, CompatStatus.tidakKompatibel);
       expect(r.alasanUtama!.pesan, 'Tanpa braket radiator');
@@ -208,22 +247,40 @@ void main() {
     });
 
     test('ukuran catu daya wajib mengikuti casing', () {
-      expect(e.periksaPsuFormFactor(c('psu-03'), c('cs-03')).status,
-          CompatStatus.kompatibel, reason: 'SFX dengan SFX');
-      expect(e.periksaPsuFormFactor(c('psu-01'), c('cs-03')).status,
-          CompatStatus.tidakKompatibel, reason: 'ATX tidak muat casing SFX');
+      expect(
+        e.periksaPsuFormFactor(c('psu-03'), c('cs-03')).status,
+        CompatStatus.kompatibel,
+        reason: 'SFX dengan SFX',
+      );
+      expect(
+        e.periksaPsuFormFactor(c('psu-01'), c('cs-03')).status,
+        CompatStatus.tidakKompatibel,
+        reason: 'ATX tidak muat casing SFX',
+      );
     });
 
     group('kalkulasi harga dan anggaran', () {
       const p = PriceCalculator();
       test('total harga menjumlahkan seluruh komponen terpilih', () {
         final config = BuildConfig(
-          casing: c('cs-03'), cpu: c('cpu-03'), motherboard: c('mb-03'),
-          gpu: c('gpu-03'), cooler: c('cl-01'), ram: [c('ram-03')],
-          storage: [c('st-02')], psu: c('psu-03'),
+          casing: c('cs-03'),
+          cpu: c('cpu-03'),
+          motherboard: c('mb-03'),
+          gpu: c('gpu-03'),
+          cooler: c('cl-01'),
+          ram: [c('ram-03')],
+          storage: [c('st-02')],
+          psu: c('psu-03'),
         );
-        final int manual = 1549000 + 6900000 + 1650000 + 4700000 + 480000 +
-            520000 + 650000 + 1200000;
+        final int manual =
+            1549000 +
+            6900000 +
+            1650000 +
+            4700000 +
+            480000 +
+            520000 +
+            650000 +
+            1200000;
         expect(p.totalHarga(config), manual);
         expect(config.lengkap, isTrue);
         expect(config.progres, 100);
@@ -231,7 +288,10 @@ void main() {
 
       test('pemantauan batas anggaran', () {
         final config = BuildConfig(
-          budget: 1000000, casing: c('cs-01'), cpu: c('cpu-01'));
+          budget: 1000000,
+          casing: c('cs-01'),
+          cpu: c('cpu-01'),
+        );
         expect(p.melebihiAnggaran(config), isTrue);
         expect(p.selisihAnggaran(config), 1000000 - (1299000 + 2850000));
       });
@@ -239,20 +299,31 @@ void main() {
 
     test('analisis termal memberi label sesuai rasio cadangan', () {
       const t = ThermalAnalyzer();
-      expect(t.statusTermal(BuildConfig(cpu: c('cpu-02'), cooler: c('cl-01'))),
-          'Risiko throttling');
+      expect(
+        t.statusTermal(BuildConfig(cpu: c('cpu-02'), cooler: c('cl-01'))),
+        'Risiko throttling',
+      );
       expect(t.statusTermal(BuildConfig()), 'Belum lengkap');
-      expect(t.statusTermal(BuildConfig(cpu: c('cpu-03'), cooler: c('cl-02'))), 'Aman',
-          reason: '245/170 = 1,44');
-      expect(t.statusTermal(BuildConfig(cpu: c('cpu-01'), cooler: c('cl-02'))),
-          'Sangat lega', reason: '245/88 = 2,78');
+      expect(
+        t.statusTermal(BuildConfig(cpu: c('cpu-03'), cooler: c('cl-02'))),
+        'Aman',
+        reason: '245/170 = 1,44',
+      );
+      expect(
+        t.statusTermal(BuildConfig(cpu: c('cpu-01'), cooler: c('cl-02'))),
+        'Sangat lega',
+        reason: '245/88 = 2,78',
+      );
     });
   });
 
   group('BB-07 Aturan 7 resolusi konflik otomatis', () {
     test('papan induk ATX direset ketika casing diganti ke ITX', () {
       final config = BuildConfig(
-        casing: c('cs-03'), cpu: c('cpu-01'), motherboard: c('mb-01'));
+        casing: c('cs-03'),
+        cpu: c('cpu-01'),
+        motherboard: c('mb-01'),
+      );
       final r = e.resolusiKonflik(config);
       expect(r.length, 1);
       expect(r.first.slot, ComponentType.motherboard);
@@ -261,7 +332,10 @@ void main() {
 
     test('tidak ada reset bila seluruh komponen tetap kompatibel', () {
       final config = BuildConfig(
-        casing: c('cs-01'), cpu: c('cpu-01'), motherboard: c('mb-01'));
+        casing: c('cs-01'),
+        cpu: c('cpu-01'),
+        motherboard: c('mb-01'),
+      );
       expect(e.resolusiKonflik(config), isEmpty);
     });
 
@@ -285,8 +359,14 @@ void main() {
     test('rakitan lengkap tersimpan beserta nilai turunan', () {
       final p = ConfiguratorProvider();
       for (final k in [
-        c('cs-01'), c('cpu-01'), c('mb-01'), c('gpu-01'),
-        c('cl-02'), c('ram-01'), c('st-01'), c('psu-01'),
+        c('cs-01'),
+        c('cpu-01'),
+        c('mb-01'),
+        c('gpu-01'),
+        c('cl-02'),
+        c('ram-01'),
+        c('st-01'),
+        c('psu-01'),
       ]) {
         p.pilih(k);
       }
@@ -307,7 +387,11 @@ void main() {
       p.pilih(c('mb-01'));
       expect(p.config.motherboard!.id, 'mb-01');
       p.pilih(c('cs-03'));
-      expect(p.config.motherboard, isNull, reason: 'ATX tidak muat di casing ITX');
+      expect(
+        p.config.motherboard,
+        isNull,
+        reason: 'ATX tidak muat di casing ITX',
+      );
       expect(p.notifikasi, contains('Motherboard direset'));
     });
 

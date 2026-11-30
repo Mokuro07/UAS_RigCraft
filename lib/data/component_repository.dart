@@ -20,8 +20,8 @@ class ComponentRepository extends ChangeNotifier {
     List<PcComponent>? awal,
     List<Bundle>? bundleAwal,
     this.pakaiPenyimpanan = true,
-  })  : _all = List<PcComponent>.of(awal ?? seedKomponen),
-        _bundle = List<Bundle>.of(bundleAwal ?? const <Bundle>[]);
+  }) : _all = List<PcComponent>.of(awal ?? seedKomponen),
+       _bundle = List<Bundle>.of(bundleAwal ?? const <Bundle>[]);
 
   static const String _kunciKomponen = 'rigcraft.katalog.komponen';
   static const String _kunciBundle = 'rigcraft.katalog.bundle';
@@ -62,9 +62,9 @@ class ComponentRepository extends ChangeNotifier {
 
   /// Jumlah komponen per jenis, untuk kartu statistik admin.
   Map<ComponentType, int> get jumlahPerTipe => {
-        for (final t in ComponentType.values)
-          t: _all.where((c) => c.type == t).length,
-      };
+    for (final t in ComponentType.values)
+      t: _all.where((c) => c.type == t).length,
+  };
 
   /// Memuat katalog dari aset, lalu menimpa dengan tambalan admin bila ada.
   Future<void> muat() async {

@@ -49,8 +49,11 @@ class RakitanScreen extends StatelessWidget {
                       Text(Fmt.rupiah(b.totalHarga), style: RgType.numeric),
                       IconButton(
                         tooltip: 'Hapus rakitan ${b.nama}',
-                        icon: const Icon(Icons.delete_outline,
-                            size: RgSize.iconMd, color: RgColors.danger),
+                        icon: Icon(
+                          Icons.delete_outline,
+                          size: RgSize.iconMd,
+                          color: RgColors.danger,
+                        ),
                         onPressed: () => repo.hapus(b.nama),
                       ),
                     ],

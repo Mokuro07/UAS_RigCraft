@@ -133,15 +133,17 @@ class RingkasanScreen extends StatelessWidget {
       if (s.status == CompatStatus.tidakKompatibel ||
           s.status == CompatStatus.peringatan) {
         final alasan = s.alasan.isEmpty ? null : s.alasan.first;
-        hasil.add(Padding(
-          padding: const EdgeInsets.only(bottom: RgSpace.s2),
-          child: KotakPesan(
-            pesan: '${k.nama}: ${alasan?.pesan ?? 'perlu ditinjau'}',
-            jenis: s.status == CompatStatus.tidakKompatibel
-                ? JenisPesan.bahaya
-                : JenisPesan.peringatan,
+        hasil.add(
+          Padding(
+            padding: const EdgeInsets.only(bottom: RgSpace.s2),
+            child: KotakPesan(
+              pesan: '${k.nama}: ${alasan?.pesan ?? 'perlu ditinjau'}',
+              jenis: s.status == CompatStatus.tidakKompatibel
+                  ? JenisPesan.bahaya
+                  : JenisPesan.peringatan,
+            ),
           ),
-        ));
+        );
       }
     }
     if (prov.melebihiAnggaran) {
@@ -150,7 +152,8 @@ class RingkasanScreen extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(bottom: RgSpace.s2),
           child: KotakPesan(
-            pesan: 'Total melebihi batas anggaran '
+            pesan:
+                'Total melebihi batas anggaran '
                 '${Fmt.rupiah(prov.config.budget!)}.',
             jenis: JenisPesan.peringatan,
           ),
@@ -158,10 +161,12 @@ class RingkasanScreen extends StatelessWidget {
       );
     }
     if (hasil.isEmpty) {
-      hasil.add(Text(
-        'Tidak ada catatan. Seluruh komponen lolos pemeriksaan.',
-        style: RgType.caption,
-      ));
+      hasil.add(
+        Text(
+          'Tidak ada catatan. Seluruh komponen lolos pemeriksaan.',
+          style: RgType.caption,
+        ),
+      );
     }
     return hasil;
   }
@@ -173,7 +178,9 @@ class RingkasanScreen extends StatelessWidget {
       );
       return;
     }
-    final ctrl = TextEditingController(text: 'Rakitan ${prov.config.mode.label}');
+    final ctrl = TextEditingController(
+      text: 'Rakitan ${prov.config.mode.label}',
+    );
     final nama = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -198,9 +205,9 @@ class RingkasanScreen extends StatelessWidget {
     if (nama == null || nama.isEmpty) return;
     prov.simpan(nama);
     if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Rakitan «$nama» tersimpan.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Rakitan «$nama» tersimpan.')));
     }
   }
 
@@ -213,7 +220,9 @@ class RingkasanScreen extends StatelessWidget {
       baris.add('- ${t.label}: ${k.nama} (${Fmt.rupiah(k.harga)})');
     }
     baris.add('Total: ${Fmt.rupiah(prov.totalHarga)}');
-    baris.add('Daya: ${prov.totalDaya} W, PSU disarankan ${prov.rekomendasiPsu} W');
+    baris.add(
+      'Daya: ${prov.totalDaya} W, PSU disarankan ${prov.rekomendasiPsu} W',
+    );
     baris.add('Katalog: ${repo.semua.length} komponen');
     await showDialog<void>(
       context: context,
@@ -252,7 +261,11 @@ class _BarisSlot extends StatelessWidget {
         height: 64,
         child: Row(
           children: [
-            Icon(ikonTipe(tipe), size: RgSize.iconMd, color: RgColors.textDisabled),
+            Icon(
+              ikonTipe(tipe),
+              size: RgSize.iconMd,
+              color: RgColors.textDisabled,
+            ),
             const SizedBox(width: RgSpace.s3),
             Expanded(child: Text('BELUM DIPILIH', style: RgType.overline)),
             TextButton(
@@ -280,7 +293,11 @@ class _BarisSlot extends StatelessWidget {
       height: 64,
       child: Row(
         children: [
-          Icon(ikonTipe(tipe), size: RgSize.iconMd, color: RgColors.textSecondary),
+          Icon(
+            ikonTipe(tipe),
+            size: RgSize.iconMd,
+            color: RgColors.textSecondary,
+          ),
           const SizedBox(width: RgSpace.s3),
           Expanded(
             child: Column(

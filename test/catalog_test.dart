@@ -112,7 +112,11 @@ void main() {
         hilang.add(c.id);
       }
     }
-    expect(hilang, isEmpty, reason: 'gambar hilang: ${hilang.take(8).join(', ')}');
+    expect(
+      hilang,
+      isEmpty,
+      reason: 'gambar hilang: ${hilang.take(8).join(', ')}',
+    );
   });
 
   test('bundle lengkap delapan slot dan lolos Constraint Engine', () {
@@ -121,11 +125,18 @@ void main() {
     final peta = {for (final c in komponen) c.id: c};
 
     for (final b in bundle) {
-      expect(b.idHilang(komponen), isEmpty, reason: '${b.nama} menunjuk id hilang');
+      expect(
+        b.idHilang(komponen),
+        isEmpty,
+        reason: '${b.nama} menunjuk id hilang',
+      );
       final isi = b.komponenIds.map((id) => peta[id]!).toList();
       for (final t in ComponentType.values) {
-        expect(isi.where((c) => c.type == t).length, 1,
-            reason: '${b.nama} tidak punya tepat satu ${t.name}');
+        expect(
+          isi.where((c) => c.type == t).length,
+          1,
+          reason: '${b.nama} tidak punya tepat satu ${t.name}',
+        );
       }
 
       PcComponent? ambil(ComponentType t) {
@@ -147,9 +158,13 @@ void main() {
       );
       for (final k in cfg.semuaKomponen) {
         final r = engine.periksa(k, cfg);
-        expect(r.bolehDipilih, isTrue,
-            reason: '${b.nama}: ${k.nama} ditolak '
-                '${r.alasan.map((a) => a.kode).join(",")}');
+        expect(
+          r.bolehDipilih,
+          isTrue,
+          reason:
+              '${b.nama}: ${k.nama} ditolak '
+              '${r.alasan.map((a) => a.kode).join(",")}',
+        );
       }
     }
   });

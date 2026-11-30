@@ -36,7 +36,9 @@ class _PanelDayaState extends State<PanelDaya> {
             borderRadius: BorderRadius.circular(RgRadius.sm),
             child: Padding(
               padding: const EdgeInsets.symmetric(
-                  horizontal: RgSpace.s3, vertical: RgSpace.s2),
+                horizontal: RgSpace.s3,
+                vertical: RgSpace.s2,
+              ),
               child: Row(
                 children: [
                   Expanded(
@@ -82,7 +84,9 @@ class _PanelDayaState extends State<PanelDaya> {
                   const Divider(height: 14),
                   Row(
                     children: [
-                      Expanded(child: Text('Total terpakai', style: RgType.body)),
+                      Expanded(
+                        child: Text('Total terpakai', style: RgType.body),
+                      ),
                       Text('${prov.dayaSistem} W', style: RgType.numeric),
                     ],
                   ),
@@ -101,7 +105,9 @@ class _PanelDayaState extends State<PanelDaya> {
                     children: [
                       for (final pilihan in const [0, 25, 40, 60])
                         ChipSaring(
-                          label: pilihan == 0 ? 'Tanpa periferal' : '+$pilihan W',
+                          label: pilihan == 0
+                              ? 'Tanpa periferal'
+                              : '+$pilihan W',
                           aktif: prov.config.periferalWatt == pilihan,
                           onTap: () => prov.aturPeriferal(pilihan),
                         ),
@@ -116,4 +122,3 @@ class _PanelDayaState extends State<PanelDaya> {
     );
   }
 }
-

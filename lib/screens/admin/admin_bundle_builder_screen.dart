@@ -149,15 +149,18 @@ class _Kepala extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(RgSpace.s4, RgSpace.s3, RgSpace.s4, RgSpace.s3),
+      padding: const EdgeInsets.fromLTRB(
+        RgSpace.s4,
+        RgSpace.s3,
+        RgSpace.s4,
+        RgSpace.s3,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Expanded(
-                child: Text('Pilih ${tipe.label}', style: RgType.title),
-              ),
+              Expanded(child: Text('Pilih ${tipe.label}', style: RgType.title)),
               Text('$terisi dari $total', style: RgType.caption),
             ],
           ),
@@ -168,7 +171,7 @@ class _Kepala extends StatelessWidget {
               value: (langkah + 1) / total,
               minHeight: 3,
               backgroundColor: RgColors.border,
-              valueColor: const AlwaysStoppedAnimation(RgColors.accent),
+              valueColor: AlwaysStoppedAnimation(RgColors.accent),
             ),
           ),
         ],
@@ -198,7 +201,7 @@ class _BilahBawah extends StatelessWidget {
       top: false,
       child: Container(
         padding: const EdgeInsets.all(RgSpace.s3),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: RgColors.surface,
           border: Border(top: BorderSide(color: RgColors.border)),
         ),
@@ -222,9 +225,7 @@ class _BilahBawah extends StatelessWidget {
               width: 92,
               child: OutlinedButton(
                 onPressed: bisaMundur ? onMundur : null,
-                style: OutlinedButton.styleFrom(
-                  padding: EdgeInsets.zero,
-                ),
+                style: OutlinedButton.styleFrom(padding: EdgeInsets.zero),
                 child: const Text('Kembali', maxLines: 1, softWrap: false),
               ),
             ),
@@ -232,8 +233,11 @@ class _BilahBawah extends StatelessWidget {
             Expanded(
               child: FilledButton(
                 onPressed: onLanjut,
-                child: Text(terakhir ? 'Ringkasan' : 'Lanjut',
-                    maxLines: 1, softWrap: false),
+                child: Text(
+                  terakhir ? 'Ringkasan' : 'Lanjut',
+                  maxLines: 1,
+                  softWrap: false,
+                ),
               ),
             ),
           ],
@@ -284,9 +288,9 @@ class _AdminBundleIdentitasScreenState
 
   Future<void> _simpan() async {
     if (_nama.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Nama bundle wajib diisi.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Nama bundle wajib diisi.')));
       return;
     }
     final repo = context.read<ComponentRepository>();
@@ -306,9 +310,9 @@ class _AdminBundleIdentitasScreenState
     // Kembali ke daftar bundle, melewati halaman penyusun.
     Navigator.of(context).pop();
     Navigator.of(context).pop();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('«${bundle.nama}» tersimpan.')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text('«${bundle.nama}» tersimpan.')));
   }
 
   @override
@@ -334,7 +338,10 @@ class _AdminBundleIdentitasScreenState
         children: [
           Text('RINGKASAN', style: RgType.overline),
           const SizedBox(height: RgSpace.s2),
-          Text('${isi.length} komponen · ${Fmt.rupiah(total)}', style: RgType.numeric),
+          Text(
+            '${isi.length} komponen · ${Fmt.rupiah(total)}',
+            style: RgType.numeric,
+          ),
           const SizedBox(height: RgSpace.s4),
           for (final k in isi)
             Padding(
@@ -364,8 +371,9 @@ class _AdminBundleIdentitasScreenState
           TextField(
             controller: _nama,
             style: RgType.body,
-            decoration:
-                const InputDecoration(hintText: 'Contoh: Rakitan Gaming 1080p'),
+            decoration: const InputDecoration(
+              hintText: 'Contoh: Rakitan Gaming 1080p',
+            ),
           ),
           const SizedBox(height: RgSpace.s4),
           Text('Kategori', style: RgType.label),
@@ -375,7 +383,8 @@ class _AdminBundleIdentitasScreenState
             style: RgType.body,
             decoration: const InputDecoration(
               hintText: 'Gaming 1080p / Kerja & Kuliah',
-              helperText: 'Kategori dipakai sebagai penyaring di layar pengguna.',
+              helperText:
+                  'Kategori dipakai sebagai penyaring di layar pengguna.',
             ),
           ),
           const SizedBox(height: RgSpace.s4),

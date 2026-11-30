@@ -47,36 +47,45 @@ void main() {
       katalog.firstWhere(syarat);
 
   ConfiguratorProvider provBaru() => ConfiguratorProvider(
-        repository: ComponentRepository(awal: katalog, pakaiPenyimpanan: false),
-      );
+    repository: ComponentRepository(awal: katalog, pakaiPenyimpanan: false),
+  );
 
   group('Eliminasi casing pada Mode Kebutuhan', () {
     test('casing kecil diberi status tidak cocok bila motherboard ATX', () {
       final p = provBaru()..gantiMode(BuildMode.cpuFirst);
-      final atx = cari((k) =>
-          k.type == ComponentType.motherboard &&
-          k.formFactor == 'ATX' &&
-          k.socketType == 'AM5');
-      final kecil = cari((k) =>
-          k.type == ComponentType.casing && !k.formFactors.contains('ATX'));
+      final atx = cari(
+        (k) =>
+            k.type == ComponentType.motherboard &&
+            k.formFactor == 'ATX' &&
+            k.socketType == 'AM5',
+      );
+      final kecil = cari(
+        (k) => k.type == ComponentType.casing && !k.formFactors.contains('ATX'),
+      );
 
       p.pilih(atx);
       final s = p.status(kecil);
 
-      expect(s.status, CompatStatus.tidakKompatibel,
-          reason: 'kartu casing tidak boleh menulis Cocok');
+      expect(
+        s.status,
+        CompatStatus.tidakKompatibel,
+        reason: 'kartu casing tidak boleh menulis Cocok',
+      );
       expect(s.bolehDipilih, isFalse);
       expect(s.alasanUtama!.kode, 'R1');
     });
 
     test('casing besar tetap cocok untuk motherboard ATX', () {
       final p = provBaru()..gantiMode(BuildMode.cpuFirst);
-      final atx = cari((k) =>
-          k.type == ComponentType.motherboard &&
-          k.formFactor == 'ATX' &&
-          k.socketType == 'AM5');
-      final besar = cari((k) =>
-          k.type == ComponentType.casing && k.formFactors.contains('ATX'));
+      final atx = cari(
+        (k) =>
+            k.type == ComponentType.motherboard &&
+            k.formFactor == 'ATX' &&
+            k.socketType == 'AM5',
+      );
+      final besar = cari(
+        (k) => k.type == ComponentType.casing && k.formFactors.contains('ATX'),
+      );
 
       p.pilih(atx);
       expect(p.status(besar).status, isNot(CompatStatus.tidakKompatibel));
@@ -84,12 +93,15 @@ void main() {
 
     test('mengganti ke casing kecil melepas motherboard yang tidak muat', () {
       final p = provBaru()..gantiMode(BuildMode.cpuFirst);
-      final atx = cari((k) =>
-          k.type == ComponentType.motherboard &&
-          k.formFactor == 'ATX' &&
-          k.socketType == 'AM5');
-      final kecil = cari((k) =>
-          k.type == ComponentType.casing && !k.formFactors.contains('ATX'));
+      final atx = cari(
+        (k) =>
+            k.type == ComponentType.motherboard &&
+            k.formFactor == 'ATX' &&
+            k.socketType == 'AM5',
+      );
+      final kecil = cari(
+        (k) => k.type == ComponentType.casing && !k.formFactors.contains('ATX'),
+      );
 
       p.pilih(atx);
       expect(p.config.motherboard, isNotNull);
@@ -103,11 +115,14 @@ void main() {
 
     test('casing yang panjang kartunya kurang juga ditandai', () {
       final p = provBaru()..gantiMode(BuildMode.cpuFirst);
-      final gpu = cari((k) =>
-          k.type == ComponentType.gpu && (k.lengthMm ?? 0) > 300);
-      final sempit = cari((k) =>
-          k.type == ComponentType.casing &&
-          (k.maxGpuLengthMm ?? 999) < (gpu.lengthMm ?? 0));
+      final gpu = cari(
+        (k) => k.type == ComponentType.gpu && (k.lengthMm ?? 0) > 300,
+      );
+      final sempit = cari(
+        (k) =>
+            k.type == ComponentType.casing &&
+            (k.maxGpuLengthMm ?? 999) < (gpu.lengthMm ?? 0),
+      );
 
       p.pilih(gpu);
       final s = p.status(sempit);
@@ -127,7 +142,9 @@ void main() {
       // dayaSistem = TDP cpu + TDP gpu + 80 dasar + 40 periferal
       final total = p.dayaSistem;
       final bawah = p.rekomendasiPsuSistem;
-      final atas = int.parse(p.rentangPsuSistem.split('-').last.replaceAll(' W', ''));
+      final atas = int.parse(
+        p.rentangPsuSistem.split('-').last.replaceAll(' W', ''),
+      );
 
       expect(bawah, greaterThanOrEqualTo((total * 1.2).floor()));
       expect(atas, greaterThan(bawah));
@@ -160,16 +177,20 @@ void main() {
 
   group('Tampilan', () {
     testWidgets('judul bagian tanpa nomor', (tester) async {
-      await tester.pumpWidget(MaterialApp(
-        theme: bangunTema(),
-        home: const Scaffold(body: JudulBagian('Catatan')),
-      ));
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: bangunTema(),
+          home: const Scaffold(body: JudulBagian('Catatan')),
+        ),
+      );
       await tester.pumpAndSettle();
       expect(find.text('CATATAN'), findsOneWidget);
       expect(find.text('01'), findsNothing);
     });
 
-    testWidgets('profil: baris rakitan tersimpan sudah dihapus', (tester) async {
+    testWidgets('profil: baris rakitan tersimpan sudah dihapus', (
+      tester,
+    ) async {
       tester.view.physicalSize = const Size(900, 2200);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);

@@ -45,7 +45,7 @@ class _SheetAlasan extends StatelessWidget {
     final adaSaran = alasan.any((a) => a.saran != null);
     return Container(
       constraints: BoxConstraints(maxHeight: tinggi * 0.85),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: RgColors.surfaceRaised,
         borderRadius: BorderRadius.vertical(top: Radius.circular(RgRadius.md)),
         border: Border(top: BorderSide(color: RgColors.border)),
@@ -79,10 +79,11 @@ class _SheetAlasan extends StatelessWidget {
                   Text(komponen.nama, style: RgType.caption),
                   const SizedBox(height: RgSpace.s4),
                   for (var i = 0; i < alasan.length; i++) ...[
-                    if (i > 0) const Padding(
-                      padding: EdgeInsets.symmetric(vertical: RgSpace.s4),
-                      child: Divider(height: 1),
-                    ),
+                    if (i > 0)
+                      const Padding(
+                        padding: EdgeInsets.symmetric(vertical: RgSpace.s4),
+                        child: Divider(height: 1),
+                      ),
                     _BlokAlasan(alasan: alasan[i]),
                   ],
                 ],
@@ -90,7 +91,7 @@ class _SheetAlasan extends StatelessWidget {
             ),
             Container(
               padding: const EdgeInsets.all(RgSpace.s4),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 border: Border(top: BorderSide(color: RgColors.border)),
               ),
               child: Row(
@@ -150,11 +151,13 @@ class _BlokAlasan extends StatelessWidget {
             decoration: BoxDecoration(
               color: RgColors.surface,
               borderRadius: BorderRadius.circular(RgRadius.xs),
-              border: Border.all(color: RgColors.success.withValues(alpha: 0.4)),
+              border: Border.all(
+                color: RgColors.success.withValues(alpha: 0.4),
+              ),
             ),
             child: Row(
               children: [
-                const Icon(Icons.arrow_forward, size: 14, color: RgColors.success),
+                Icon(Icons.arrow_forward, size: 14, color: RgColors.success),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(

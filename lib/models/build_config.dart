@@ -72,18 +72,25 @@ class BuildConfig {
       mode == BuildMode.casingFirst ? stepCasingFirst : stepCpuFirst;
 
   PcComponent? slot(ComponentType t) => switch (t) {
-        ComponentType.casing => casing,
-        ComponentType.cpu => cpu,
-        ComponentType.motherboard => motherboard,
-        ComponentType.gpu => gpu,
-        ComponentType.cooler => cooler,
-        ComponentType.ram => ram.isEmpty ? null : ram.first,
-        ComponentType.storage => storage.isEmpty ? null : storage.first,
-        ComponentType.psu => psu,
-      };
+    ComponentType.casing => casing,
+    ComponentType.cpu => cpu,
+    ComponentType.motherboard => motherboard,
+    ComponentType.gpu => gpu,
+    ComponentType.cooler => cooler,
+    ComponentType.ram => ram.isEmpty ? null : ram.first,
+    ComponentType.storage => storage.isEmpty ? null : storage.first,
+    ComponentType.psu => psu,
+  };
 
   int get jumlahTerpilih =>
-      [casing, cpu, motherboard, gpu, cooler, psu].where((e) => e != null).length +
+      [
+        casing,
+        cpu,
+        motherboard,
+        gpu,
+        cooler,
+        psu,
+      ].where((e) => e != null).length +
       (ram.isEmpty ? 0 : 1) +
       (storage.isEmpty ? 0 : 1);
 
@@ -104,15 +111,15 @@ class BuildConfig {
       storage.isNotEmpty;
 
   List<PcComponent> get semuaKomponen => [
-        ?casing,
-        ?cpu,
-        ?motherboard,
-        ?gpu,
-        ?cooler,
-        ...ram,
-        ...storage,
-        ?psu,
-      ];
+    ?casing,
+    ?cpu,
+    ?motherboard,
+    ?gpu,
+    ?cooler,
+    ...ram,
+    ...storage,
+    ?psu,
+  ];
 
   BuildConfig copyWith({
     BuildMode? mode,
@@ -153,19 +160,19 @@ class BuildConfig {
   /// Menyimpan hanya id komponen; katalog bisa berubah sehingga objek utuh
   /// tidak aman disimpan mentah.
   Map<String, dynamic> toJson() => {
-        'mode': mode.name,
-        'kategoriId': kategoriId,
-        'budget': budget,
-        'periferalWatt': periferalWatt,
-        'casing': casing?.id,
-        'cpu': cpu?.id,
-        'motherboard': motherboard?.id,
-        'gpu': gpu?.id,
-        'cooler': cooler?.id,
-        'ram': ram.map((e) => e.id).toList(),
-        'storage': storage.map((e) => e.id).toList(),
-        'psu': psu?.id,
-      };
+    'mode': mode.name,
+    'kategoriId': kategoriId,
+    'budget': budget,
+    'periferalWatt': periferalWatt,
+    'casing': casing?.id,
+    'cpu': cpu?.id,
+    'motherboard': motherboard?.id,
+    'gpu': gpu?.id,
+    'cooler': cooler?.id,
+    'ram': ram.map((e) => e.id).toList(),
+    'storage': storage.map((e) => e.id).toList(),
+    'psu': psu?.id,
+  };
 
   /// Memulihkan rakitan. Komponen yang id-nya sudah tidak ada di katalog
   /// dilewati, bukan membuat pemulihan gagal seluruhnya.
@@ -195,7 +202,6 @@ class BuildConfig {
       psu: satu(j['psu']),
     );
   }
-
 }
 
 /// Rakitan yang sudah tersimpan pada basis data lokal (tabel rakitan).

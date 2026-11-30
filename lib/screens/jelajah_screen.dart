@@ -45,7 +45,9 @@ class _JelajahScreenState extends State<JelajahScreen> {
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(
-                  horizontal: RgSpace.s4, vertical: RgSpace.s2),
+                horizontal: RgSpace.s4,
+                vertical: RgSpace.s2,
+              ),
               itemCount: ComponentType.values.length,
               separatorBuilder: (_, _) => const SizedBox(width: RgSpace.s2),
               itemBuilder: (ctx, i) {

@@ -91,7 +91,8 @@ class AdminRingkasanScreen extends StatelessWidget {
           if (tanpaFoto > 0) ...[
             const SizedBox(height: RgSpace.s3),
             KotakPesan(
-              pesan: '$tanpaFoto komponen belum punya berkas gambar. Kartunya '
+              pesan:
+                  '$tanpaFoto komponen belum punya berkas gambar. Kartunya '
                   'tetap tampil dengan ikon kategori.',
               jenis: JenisPesan.peringatan,
             ),
@@ -136,10 +137,7 @@ class AdminRingkasanScreen extends StatelessWidget {
                   for (final t in ComponentType.values)
                     SizedBox(
                       width: lebar,
-                      child: _KartuKategori(
-                        tipe: t,
-                        jumlah: perTipe[t] ?? 0,
-                      ),
+                      child: _KartuKategori(tipe: t, jumlah: perTipe[t] ?? 0),
                     ),
                 ],
               );
@@ -160,7 +158,7 @@ class _BarisTerbaru extends StatelessWidget {
     return Container(
       constraints: const BoxConstraints(minHeight: 48),
       padding: const EdgeInsets.symmetric(vertical: 6),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: RgColors.border)),
       ),
       child: Row(
@@ -187,10 +185,13 @@ class _BarisTerbaru extends StatelessWidget {
               ],
             ),
           ),
-          Text(Fmt.rupiahRingkas(komponen.harga), style: RgType.numeric.copyWith(
-            fontSize: 13,
-            color: RgColors.textSecondary,
-          )),
+          Text(
+            Fmt.rupiahRingkas(komponen.harga),
+            style: RgType.numeric.copyWith(
+              fontSize: 13,
+              color: RgColors.textSecondary,
+            ),
+          ),
         ],
       ),
     );
@@ -245,8 +246,11 @@ class _KartuKategori extends StatelessWidget {
                   color: kosong ? RgColors.warning : RgColors.textPrimary,
                 ),
               ),
-              const Icon(Icons.chevron_right,
-                  size: 16, color: RgColors.textSecondary),
+              Icon(
+                Icons.chevron_right,
+                size: 16,
+                color: RgColors.textSecondary,
+              ),
             ],
           ),
         ),
